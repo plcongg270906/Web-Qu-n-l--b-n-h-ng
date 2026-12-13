@@ -100,39 +100,49 @@
                 <!-- Thông tin chi tiết -->
                 <div class="col-lg-8">
 
+                    <!-- Thông tin cơ bản -->
                     <div class="sp-delete-section">
 
                         <h6 class="sp-delete-section-title">
                             Thông tin cơ bản
                         </h6>
 
-                        <dl class="row sp-delete-list">
+                        <div class="row g-3">
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.MaSP)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        @Html.DisplayNameFor(model => model.MaSP)
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Html.DisplayFor(model => model.MaSP)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @Html.DisplayFor(model => model.MaSP)
-                            </dd>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        @Html.DisplayNameFor(model => model.TenSP)
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Html.DisplayFor(model => model.TenSP)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.TenSP)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        @Html.DisplayNameFor(model => model.DonGia)
+                                    </span>
+                                    <span class="sp-delete-field-value sp-delete-price">
+                                        @Model.DonGia.ToString("N0") đ
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @Html.DisplayFor(model => model.TenSP)
-                            </dd>
-
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.DonGia)
-                            </dt>
-
-                            <dd class="col-sm-8 sp-delete-price">
-                                @Model.DonGia.ToString("N0") đ
-                            </dd>
-
-                        </dl>
+                        </div>
 
                     </div>
 
@@ -145,53 +155,70 @@
                             Phân loại sản phẩm
                         </h6>
 
-                        <dl class="row sp-delete-list">
+                        <div class="row g-3">
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.LoaiSP.TenLSP)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Nhóm sản phẩm
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @(Model.LoaiSP?.NhomSP?.TenNSP ?? "Chưa có")
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @(Model.LoaiSP?.TenLSP ?? "Chưa phân loại")
-                            </dd>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        @Html.DisplayNameFor(model => model.LoaiSP.TenLSP)
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @(Model.LoaiSP?.TenLSP ?? "Chưa phân loại")
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.DonViTinh.TenDVT)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        @Html.DisplayNameFor(model => model.DonViTinh.TenDVT)
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @(Model.DonViTinh?.TenDVT ?? "Chưa có")
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @(Model.DonViTinh?.TenDVT ?? "Chưa có")
-                            </dd>
-
-                        </dl>
+                        </div>
 
                     </div>
 
-                </div>
+                    <hr class="sp-delete-divider" />
 
-            </div>
+                    <!-- Mô tả (nằm trong cột phải) -->
+                    <div class="sp-delete-section">
 
-            <hr class="sp-delete-divider" />
+                        <h6 class="sp-delete-section-title">
+                            @Html.DisplayNameFor(model => model.MoTaCT)
+                        </h6>
 
-            <!-- Mô tả -->
-            <div class="sp-delete-section">
+                        <div class="sp-delete-description">
 
-                <h6 class="sp-delete-section-title">
-                    @Html.DisplayNameFor(model => model.MoTaCT)
-                </h6>
+                            @if (!string.IsNullOrWhiteSpace(Model.MoTaCT))
+                            {
+                                <div class="sp-delete-description-text">@Model.MoTaCT.Trim()</div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    Chưa có mô tả cho sản phẩm này.
+                                </span>
+                            }
 
-                <div class="sp-delete-description">
+                        </div>
 
-                    @if (!string.IsNullOrWhiteSpace(Model.MoTaCT))
-                    {
-                        @Html.DisplayFor(model => model.MoTaCT)
-                    }
-                    else
-                    {
-                        <span class="text-muted">
-                            Chưa có mô tả cho sản phẩm này.
-                        </span>
-                    }
+                    </div>
 
                 </div>
 

@@ -108,39 +108,49 @@
                 <!-- Thông tin sản phẩm -->
                 <div class="col-lg-8">
 
+                    <!-- Thông tin cơ bản -->
                     <div class="sp-details-section">
 
                         <h6 class="sp-details-section-title">
                             Thông tin cơ bản
                         </h6>
 
-                        <dl class="row sp-details-list">
+                        <div class="row g-3">
+                            
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        @Html.DisplayNameFor(model => model.MaSP)
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Html.DisplayFor(model => model.MaSP)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.TenSP)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        @Html.DisplayNameFor(model => model.TenSP)
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Html.DisplayFor(model => model.TenSP)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @Html.DisplayFor(model => model.TenSP)
-                            </dd>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        @Html.DisplayNameFor(model => model.DonGia)
+                                    </span>
+                                    <span class="sp-details-field-value sp-details-price">
+                                        @Model.DonGia.ToString("N0") đ
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.DonGia)
-                            </dt>
-
-                            <dd class="col-sm-8 sp-details-price">
-                                @Model.DonGia.ToString("N0") đ
-                            </dd>
-
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.MaSP)
-                            </dt>
-
-                            <dd class="col-sm-8">
-                                @Html.DisplayFor(model => model.MaSP)
-                            </dd>
-
-                        </dl>
+                        </div>
 
                     </div>
 
@@ -153,53 +163,70 @@
                             Phân loại sản phẩm
                         </h6>
 
-                        <dl class="row sp-details-list">
+                        <div class="row g-3">
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.LoaiSP.TenLSP)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Nhóm sản phẩm
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @(Model.LoaiSP?.NhomSP?.TenNSP)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @Html.DisplayFor(model => model.LoaiSP.TenLSP)
-                            </dd>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        @Html.DisplayNameFor(model => model.LoaiSP.TenLSP)
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Html.DisplayFor(model => model.LoaiSP.TenLSP)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dt class="col-sm-4">
-                                @Html.DisplayNameFor(model => model.DonViTinh.TenDVT)
-                            </dt>
+                            <div class="col-sm-6 col-xxl-4">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        @Html.DisplayNameFor(model => model.DonViTinh.TenDVT)
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Html.DisplayFor(model => model.DonViTinh.TenDVT)
+                                    </span>
+                                </div>
+                            </div>
 
-                            <dd class="col-sm-8">
-                                @Html.DisplayFor(model => model.DonViTinh.TenDVT)
-                            </dd>
-
-                        </dl>
+                        </div>
 
                     </div>
 
-                </div>
+                    <hr class="sp-details-divider" />
 
-            </div>
+                    <!-- Mô tả sản phẩm (nằm trong cột phải) -->
+                    <div class="sp-details-section">
 
-            <hr class="sp-details-divider" />
+                        <h6 class="sp-details-section-title">
+                            @Html.DisplayNameFor(model => model.MoTaCT)
+                        </h6>
 
-            <!-- Mô tả sản phẩm -->
-            <div class="sp-details-section">
+                        <div class="sp-details-description">
 
-                <h6 class="sp-details-section-title">
-                    @Html.DisplayNameFor(model => model.MoTaCT)
-                </h6>
+                            @if (!string.IsNullOrWhiteSpace(Model.MoTaCT))
+                            {
+                                <div class="sp-details-description-text">@Model.MoTaCT.Trim()</div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    Chưa có mô tả cho sản phẩm này.
+                                </span>
+                            }
 
-                <div class="sp-details-description">
+                        </div>
 
-                    @if (!string.IsNullOrWhiteSpace(Model.MoTaCT))
-                    {
-                        @Html.DisplayFor(model => model.MoTaCT)
-                    }
-                    else
-                    {
-                        <span class="text-muted">
-                            Chưa có mô tả cho sản phẩm này.
-                        </span>
-                    }
+                    </div>
 
                 </div>
 

@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\css\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\css\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
@@ -25,10 +29,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\donvitinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -482,7 +482,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
@@ -496,18 +496,17 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T06:37:25.918Z",
               "IsPinned": true,
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Delete.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Delete.cshtml",
               "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Delete.cshtml",
               "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Delete.cshtml",
-              "ViewState": "AgIAALsAAAAAAAAAAAAswOAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAYwM0AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-13T18:42:50.985Z",
               "EditorCaption": "",
@@ -515,7 +514,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "sanphams-edit.js",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-edit.js",
               "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\js\\sanphams-edit.js",
@@ -524,12 +523,11 @@
               "ViewState": "AgIAAEAAAAAAAAAAAAAswGUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-13T18:41:27.678Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Edit.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Edit.cshtml",
@@ -538,18 +536,17 @@
               "ViewState": "AgIAAAwAAAAAAAAAAAAAAAwAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-13T18:35:05.729Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "Details.cshtml",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Details.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Details.cshtml",
               "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Details.cshtml",
               "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Details.cshtml",
-              "ViewState": "AgIAAEcAAAAAAAAAAAAAAOQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAYwHwAAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-13T18:13:37.498Z",
               "EditorCaption": "",
@@ -557,13 +554,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "admin.css",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\admin.css",
               "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\css\\admin.css",
               "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\admin.css",
               "RelativeToolTip": "WebQLBH\\wwwroot\\css\\admin.css",
-              "ViewState": "AgIAAI8HAAAAAAAAAAAQwKIHAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAFIHAAAAAAAAAAAuwF0HAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-12-07T08:54:15.689Z",
               "EditorCaption": "",
@@ -571,7 +568,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "SanPham.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\SanPham.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Models\\SanPham.cs",
@@ -580,7 +577,6 @@
               "ViewState": "AgIAACQAAAAAAAAAAAAIwDcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-26T06:06:05.626Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -594,12 +590,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-12T07:31:10.107Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "SanPhamsController.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\SanPhamsController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\SanPhamsController.cs",
@@ -608,7 +603,6 @@
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-26T06:31:28.263Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -622,7 +616,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-12T07:31:00.083Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -636,7 +629,6 @@
               "ViewState": "AgIAABUAAAAAAAAAAAAAADMBAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:35:46.849Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -650,7 +642,6 @@
               "ViewState": "AgIAADsAAAAAAAAAAAAQwEAAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:02:28.207Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -664,7 +655,6 @@
               "ViewState": "AgIAAB4AAAAAAAAAAAAAAEkAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:02:22.43Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -678,7 +668,6 @@
               "ViewState": "AgIAAK4AAAAAAAAAAAAAAJ8AAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-13T17:15:24.478Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -692,7 +681,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAM4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-13T16:37:12.001Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -706,7 +694,6 @@
               "ViewState": "AgIAABsAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-19T15:44:46.235Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -720,7 +707,6 @@
               "ViewState": "AgIAACQAAAAAAAAAAAAswEkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-13T18:05:53.053Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -734,7 +720,6 @@
               "ViewState": "AgIAAFgAAAAAAAAAAAAswJIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:10:11.57Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -748,7 +733,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T06:50:27.425Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -762,7 +746,6 @@
               "ViewState": "AgIAAAgAAAAAAAAAAAA0wBAAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T07:33:23.881Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -776,7 +759,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T07:09:25.116Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -790,7 +772,6 @@
               "ViewState": "AgIAAO0AAAAAAAAAAAAAAAgBAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:34:07.698Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -804,7 +785,6 @@
               "ViewState": "AgIAABsAAAAAAAAAAAAQwDcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:09:44.343Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -818,7 +798,6 @@
               "ViewState": "AgIAAOQAAAAAAAAAAAAswAkBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-13T16:56:10.478Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -832,7 +811,6 @@
               "ViewState": "AgIAAP4AAAAAAAAAAAAswCMBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-12-13T17:25:15.456Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -846,7 +824,6 @@
               "ViewState": "AgIAAG4AAAAAAAAAAAAYwCwAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:12:59.495Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -860,7 +837,6 @@
               "ViewState": "AgIAAFMAAAAAAAAAAAAYwNwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:13:18.883Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -874,7 +850,6 @@
               "ViewState": "AgIAAIMAAAAAAAAAAAAYwJ8AAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:13:25.844Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -888,7 +863,6 @@
               "ViewState": "AgIAAIsAAAAAAAAAAAAYwKoAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:13:32.602Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -902,7 +876,6 @@
               "ViewState": "AgIAADABAAAAAAAAAAApwCMBAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:58:30.85Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -916,7 +889,6 @@
               "ViewState": "AgIAAHIAAAAAAAAAAAAnwIQAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:35:29.01Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -930,7 +902,6 @@
               "ViewState": "AgIAAK0AAAAAAAAAAAAYwMoAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:36:03.734Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -944,7 +915,6 @@
               "ViewState": "AgIAAJUAAAAAAAAAAAAYwKUAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T07:35:12.457Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -958,7 +928,6 @@
               "ViewState": "AgIAACgAAAAAAAAAAAAQwEIAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:09:04.624Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -972,7 +941,6 @@
               "ViewState": "AgIAACMAAAAAAAAAAAAQwD0AAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:10:04.93Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -986,7 +954,6 @@
               "ViewState": "AgIAACYAAAAAAAAAAAAQwEAAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:10:22.122Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -1000,7 +967,6 @@
               "ViewState": "AgIAABgAAAAAAAAAAAAQwDQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:09:26.503Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -1014,7 +980,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:18:35.174Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -1028,7 +993,6 @@
               "ViewState": "AgIAAB4AAAAAAAAAAAAAADMAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:32:11.313Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -1042,7 +1006,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-07T08:19:09.041Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {

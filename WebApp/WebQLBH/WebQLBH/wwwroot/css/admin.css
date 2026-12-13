@@ -1520,7 +1520,7 @@ body.admin-page {
 
 .sp-details-section-title {
     color: #263445;
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 700;
     margin-bottom: 20px;
     padding-left: 11px;
@@ -1550,7 +1550,7 @@ body.admin-page {
 
 .sp-details-price {
     color: #2563eb !important;
-    font-size: 17px !important;
+    font-size: 26px !important;
     font-weight: 700 !important;
 }
 
@@ -1559,21 +1559,6 @@ body.admin-page {
 .sp-details-divider {
     border-color: #edf0f5;
     margin: 23px 0;
-}
-
-/* Mô tả */
-
-.sp-details-description {
-    background: #f8fafc;
-    border: 1px solid #edf0f5;
-    border-radius: 9px;
-    padding: 17px;
-    min-height: 85px;
-    color: #475569;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
 }
 
 /* Nút chức năng */
@@ -1655,27 +1640,21 @@ body.admin-page {
     padding: 7px 10px;
 }
 
-/* Chỉnh vùng mô tả luôn căn trên */
-
 .sp-details-description {
-    display: block !important;
-    min-height: 85px;
-    height: auto;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
     padding: 16px 18px;
-    text-align: left;
-    vertical-align: top;
-    line-height: 1.7;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-    align-self: flex-start;
+    min-height: 85px;
     color: #475569;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
-    .sp-details-description * {
-        margin-top: 0;
-        text-align: left;
-        vertical-align: top;
-    }
+.sp-details-description-text {
+    white-space: pre-line;
+}
 
 /* =====================================
    XÓA SẢN PHẨM
@@ -1863,7 +1842,7 @@ body.admin-page {
     margin-bottom: 20px;
     border-left: 3px solid #dc3545;
     color: #263445;
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 700;
 }
 
@@ -1890,7 +1869,7 @@ body.admin-page {
 
 .sp-delete-price {
     color: #dc3545 !important;
-    font-size: 16px !important;
+    font-size: 26px !important;
     font-weight: 700 !important;
 }
 
@@ -1901,24 +1880,21 @@ body.admin-page {
     border-color: #edf0f5;
 }
 
-/* Mô tả */
-
 .sp-delete-description {
-    display: block;
-    min-height: 85px;
-    padding: 16px 18px;
     background: #f8fafc;
     border: 1px solid #edf0f5;
     border-radius: 9px;
+    padding: 16px 18px;
+    min-height: 85px;
     color: #475569;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
-    text-align: left;
-    white-space: pre-line;
     overflow-wrap: anywhere;
-    vertical-align: top;
 }
 
+.sp-delete-description-text {
+    white-space: pre-line;
+}
 /* Nút chức năng */
 
 .sp-delete-actions {
@@ -1979,4 +1955,50 @@ body.admin-page {
         .sp-delete-actions form {
             width: 100%;
         }
+}
+.sp-details-field {
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    padding: 16px 18px;
+    height: 100%;
+}
+
+.sp-details-field-label {
+    display: block;
+    color: #8491a2;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.sp-details-field-value {
+    display: block;
+    color: #263445;
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.sp-delete-field {
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    padding: 16px 18px;
+    height: 100%;
+}
+
+.sp-delete-field-label {
+    display: block;
+    color: #8491a2;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.sp-delete-field-value {
+    display: block;
+    color: #263445;
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
