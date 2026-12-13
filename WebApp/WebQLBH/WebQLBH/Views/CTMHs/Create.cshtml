@@ -1,0 +1,237 @@
+﻿@model WebQLBH.Models.CTMH
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm mua hàng";
+}
+
+<div class="mb-4">
+
+    <h1 class="dashboard-title">
+        Thêm sản phẩm mua hàng
+    </h1>
+
+    <p class="dashboard-subtitle">
+        Chọn đơn mua hàng và sản phẩm cần nhập từ nhà cung cấp.
+    </p>
+
+</div>
+
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin chi tiết mua hàng
+                </h5>
+
+                <span class="badge bg-primary p-2">
+                    Thêm sản phẩm
+                </span>
+
+            </div>
+
+            @if (TempData["ThatBai"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ThatBai"]
+                </div>
+            }
+
+            <div class="alert alert-info mb-4">
+
+                <strong>Hướng dẫn:</strong>
+
+                <div class="small mt-1">
+                    Chọn đơn mua hàng chưa nhận, sau đó chọn sản phẩm,
+                    nhập số lượng và đơn giá mua.
+                    Thành tiền sẽ được tính khi lưu chi tiết đơn hàng.
+                </div>
+
+            </div>
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                @* THONG TIN DON MUA HANG *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin đơn mua hàng
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Lựa chọn đơn mua hàng cần thêm sản phẩm.
+                </p>
+
+                <div class="mb-4">
+
+                    <label asp-for="MaDMH"
+                           class="form-label fw-semibold">
+                        Mã đơn mua hàng
+                    </label>
+
+                    <select asp-for="MaDMH"
+                            asp-items="ViewBag.DonMHs"
+                            class="form-select form-select-lg"
+                            required>
+
+                        <option value="">
+                            -- Chọn đơn mua hàng --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="MaDMH"
+                          class="text-danger"></span>
+
+                    <div class="form-text">
+                        Chỉ hiển thị các đơn mua hàng đang chờ nhận hàng.
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* THONG TIN SAN PHAM *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin sản phẩm
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Chọn sản phẩm cần nhập vào đơn hàng.
+                </p>
+
+                <div class="mb-4">
+
+                    <label asp-for="MaSP"
+                           class="form-label fw-semibold">
+                        Sản phẩm
+                    </label>
+
+                    <select asp-for="MaSP"
+                            asp-items="ViewBag.SanPhams"
+                            class="form-select form-select-lg"
+                            required>
+
+                        <option value="">
+                            -- Chọn sản phẩm --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="MaSP"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="SLM"
+                               class="form-label fw-semibold">
+                            Số lượng mua
+                        </label>
+
+                        <input asp-for="SLM"
+                               type="number"
+                               min="1"
+                               max="32767"
+                               step="1"
+                               class="form-control form-control-lg"
+                               placeholder="Nhập số lượng mua"
+                               required />
+
+                        <span asp-validation-for="SLM"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DGM"
+                               class="form-label fw-semibold">
+                            Đơn giá mua (đ)
+                        </label>
+
+                        <input asp-for="DGM"
+                               type="number"
+                               asp-format="{0:0.####}"
+                               min="0"
+                               step="0.0001"
+                               class="form-control form-control-lg"
+                               placeholder="Nhập đơn giá mua"
+                               required />
+
+                        <span asp-validation-for="DGM"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-warning mt-4 mb-0">
+
+                    <strong>Lưu ý:</strong>
+
+                    <div class="small mt-1">
+                        Mỗi sản phẩm chỉ được xuất hiện một lần trong cùng
+                        một đơn mua hàng. Nếu sản phẩm đã tồn tại,
+                        hãy chỉnh sửa số lượng và đơn giá tại trang chi tiết.
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* CAC NUT THAO TAC *@
+
+                <div class="d-flex justify-content-between
+                            align-items-center flex-wrap gap-2">
+
+                    @if (ViewBag.MaDMH != null)
+                    {
+                        @Html.ActionLink(
+                            "Quay lại chi tiết đơn mua hàng",
+                            "Details",
+                            "DonMHs",
+                            new { MaDMH = ViewBag.MaDMH },
+                            new { @class = "btn btn-outline-secondary" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink(
+                            "Quay lại danh sách",
+                            "Index",
+                            "CTMHs",
+                            null,
+                            new { @class = "btn btn-outline-secondary" })
+                    }
+
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Thêm sản phẩm
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

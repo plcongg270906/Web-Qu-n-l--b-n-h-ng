@@ -1,0 +1,64 @@
+@model WebQLBH.Models.DonBH
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>DonBH</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="NgayDat" class="control-label"></label>
+                <input asp-for="NgayDat" type="datetime-local" class="form-control" required />
+                <span asp-validation-for="NgayDat" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NgayGiao" class="control-label"></label>
+                <input asp-for="NgayGiao" type="datetime-local" class="form-control" />
+                <span asp-validation-for="NgayGiao" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DCGH" class="control-label"></label>
+                <input asp-for="DCGH" class="form-control" />
+                <span asp-validation-for="DCGH" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Thuộc xã phường</label>
+                <select asp-for="MaXP" asp-items="ViewBag.XaPhuongs"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Nhân viên</label>
+                <select asp-for="MaNV" asp-items="ViewBag.NhanViens"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Khách hàng</label>
+                <select asp-for="MaKH" asp-items="ViewBag.KhachHangs"></select>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

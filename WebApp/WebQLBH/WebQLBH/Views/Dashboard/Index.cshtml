@@ -1,0 +1,320 @@
+﻿@model WebQLBH.Models.DashboardViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+
+    int phanTramDaGiao = Model.SoDonBH == 0
+        ? 0
+        : (int)Math.Round(
+            Model.SoDonDaGiao * 100.0 / Model.SoDonBH);
+}
+
+<h1 class="dashboard-title">
+    Tổng quan hệ thống
+</h1>
+
+<p class="dashboard-subtitle">
+    Chào mừng bạn trở lại hệ thống quản lý bán hàng.
+</p>
+
+@* CÁC THẺ THỐNG KÊ *@
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-blue">
+
+            <div class="stat-label">
+                Tổng số sản phẩm
+            </div>
+
+            <div class="stat-value text-primary">
+                @Model.SoSanPham
+            </div>
+
+            <a asp-controller="SanPhams"
+               asp-action="Index"
+               class="stat-link">
+                Xem danh sách →
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-green">
+
+            <div class="stat-label">
+                Tổng số khách hàng
+            </div>
+
+            <div class="stat-value text-success">
+                @Model.SoKhachHang
+            </div>
+
+            <a asp-controller="KhachHangs"
+               asp-action="Index"
+               class="stat-link">
+                Xem danh sách →
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-orange">
+
+            <div class="stat-label">
+                Tổng số đơn bán hàng
+            </div>
+
+            <div class="stat-value"
+                 style="color: #d97706;">
+                @Model.SoDonBH
+            </div>
+
+            <a asp-controller="DonBHs"
+               asp-action="Index"
+               class="stat-link">
+                Xem danh sách →
+            </a>
+
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-purple">
+
+            <div class="stat-label">
+                Tổng số nhân viên
+            </div>
+
+            <div class="stat-value"
+                 style="color: #7c3aed;">
+                @Model.SoNhanVien
+            </div>
+
+            <a asp-controller="NhanViens"
+               asp-action="Index"
+               class="stat-link">
+                Xem danh sách →
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+@* THỐNG KÊ GIÁ TRỊ ĐƠN BÁN VÀ TÌNH TRẠNG ĐƠN HÀNG *@
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-xl-6">
+
+        <div class="dashboard-panel">
+
+            <h5 class="panel-title">
+                Tổng giá trị đơn bán
+            </h5>
+
+            <div class="sales-value">
+                @Model.TongGiaTriDonBan.ToString("N0", vi) đ
+            </div>
+
+            <p class="text-muted mt-2">
+                Tổng giá trị của toàn bộ chi tiết bán hàng
+            </p>
+
+            <hr />
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>Số đơn bán hàng</span>
+                <strong>@Model.SoDonBH</strong>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>Đơn đã giao</span>
+                <strong class="text-success">
+                    @Model.SoDonDaGiao
+                </strong>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <span>Đơn chưa giao</span>
+                <strong style="color: #d97706;">
+                    @Model.SoDonChuaGiao
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-xl-6">
+
+        <div class="dashboard-panel">
+
+            <h5 class="panel-title">
+                Tình trạng đơn bán hàng
+            </h5>
+
+            <div class="d-flex align-items-center
+                justify-content-around gap-3 flex-wrap">
+
+                <div class="order-chart @(Model.SoDonBH == 0 ? "empty" : "")"
+                     style="--delivered: @(phanTramDaGiao)%;">
+
+                    <div class="chart-center">
+
+                        <strong>@Model.SoDonBH</strong>
+
+                        <small>Đơn hàng</small>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="mb-3">
+
+                        <span class="chart-dot dot-green"></span>
+
+                        Đã giao:
+                        <strong>@Model.SoDonDaGiao</strong>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <span class="chart-dot dot-orange"></span>
+
+                        Chưa giao:
+                        <strong>@Model.SoDonChuaGiao</strong>
+
+                    </div>
+
+                    <div class="text-muted">
+
+                        Tỷ lệ đã giao:
+                        <strong>@(phanTramDaGiao)%</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@* DANH SÁCH ĐƠN BÁN HÀNG GẦN ĐÂY *@
+
+<div class="dashboard-panel">
+
+    <div class="d-flex justify-content-between
+        align-items-center flex-wrap gap-2 mb-3">
+
+        <h5 class="panel-title mb-0">
+            Đơn bán hàng gần đây
+        </h5>
+
+        <a asp-controller="DonBHs"
+           asp-action="Index"
+           class="btn btn-outline-primary btn-sm">
+            Xem tất cả
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.DonBHGanDays)
+                {
+                    <tr>
+
+                        <td>
+                            #@item.MaDBH
+                        </td>
+
+                        <td>
+                            @item.HoTenKH
+                        </td>
+
+                        <td>
+                            @item.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td class="fw-semibold">
+                            @item.TongTien.ToString("N0", vi) đ
+                        </td>
+
+                        <td>
+
+                            @if (item.NgayGiao.HasValue)
+                            {
+                                <span class="badge bg-success">
+                                    Đã giao
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Chưa giao
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="DonBHs"
+                               asp-action="Details"
+                               asp-route-MaDBH="@item.MaDBH"
+                               class="btn btn-outline-primary btn-sm">
+                                Xem
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+                @if (Model.DonBHGanDays.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6"
+                            class="text-center text-muted py-4">
+                            Chưa có đơn bán hàng.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,35 @@
+@model IEnumerable<WebQLBH.Models.Tinh>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TenTinh)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.TenTinh)
+            </td>
+            <td>
+                    @Html.ActionLink("Edit", "Edit", new { MaTinh = item.MaTinh }) |
+                    @Html.ActionLink("Details", "Details", new { MaTinh = item.MaTinh }) |
+                    @Html.ActionLink("Delete", "Delete", new { MaTinh = item.MaTinh })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

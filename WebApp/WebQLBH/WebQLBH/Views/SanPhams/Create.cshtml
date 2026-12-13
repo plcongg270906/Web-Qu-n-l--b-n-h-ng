@@ -1,0 +1,269 @@
+@model WebQLBH.Models.SanPham
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<div class="sp-create-page">
+
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
+
+        <div>
+
+            <h1>Thêm sản phẩm</h1>
+
+            <p>
+                Nhập thông tin để thêm sản phẩm mới vào hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Form thêm sản phẩm -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin sản phẩm</h5>
+                <p>Vui lòng nhập đầy đủ các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                THÊM MỚI
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Create" enctype="multipart/form-data">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- Thông tin cơ bản -->
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin cơ bản
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên sản phẩm -->
+                        <div class="col-md-12">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenSP"
+                                       class="control-label sp-create-field-label">
+                                       Tên sản phẩm
+                                </label>
+
+                                <input asp-for="TenSP"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên sản phẩm..." />
+
+                                <span asp-validation-for="TenSP"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Đơn giá -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="DonGia"
+                                       class="control-label sp-create-field-label">
+                                       Đơn giá
+                                </label>
+
+                                <div class="sp-create-input-group">
+
+                                    <input asp-for="DonGia"
+                                           class="form-control sp-create-input"
+                                           placeholder="Nhập đơn giá..." />
+
+                                    <span class="sp-create-input-unit">
+                                        VNĐ
+                                    </span>
+
+                                </div>
+
+                                <span asp-validation-for="DonGia"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Ảnh sản phẩm -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label for="AnhFile"
+                                       class="control-label sp-create-field-label">
+                                    Ảnh sản phẩm
+                                </label>
+
+                                <input type="file"
+                                       id="AnhFile"
+                                       name="AnhFile"
+                                       class="form-control sp-create-input"
+                                       accept=".jpg,.jpeg,.png,.webp,.gif" />
+
+                                <small class="text-muted">
+                                    Chọn ảnh JPG, PNG, WEBP hoặc GIF (tối đa 5 MB).
+                                </small>
+
+                                <span id="spImageError" class="text-danger"></span>
+
+                                <!-- Xem trước ảnh -->
+                                <div id="spImagePreviewContainer"
+                                     class="sp-image-preview-container"
+                                     style="display:none;">
+
+                                    <img id="spImagePreview"
+                                         src=""
+                                         alt="Ảnh xem trước" />
+
+                                    <div id="spImageFileName"
+                                         class="text-muted small mt-2">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Mô tả chi tiết -->
+                        <div class="col-md-12">
+
+                            <div class="form-group">
+
+                                <label asp-for="MoTaCT"
+                                       class="control-label sp-create-field-label">
+                                       Mô tả chi tiết
+                                </label>
+
+                                <textarea asp-for="MoTaCT"
+                                          class="form-control sp-create-textarea"
+                                          rows="4"
+                                          placeholder="Nhập mô tả chi tiết sản phẩm...">
+                                </textarea>
+
+                                <span asp-validation-for="MoTaCT"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="sp-create-divider" />
+
+                <!-- Phân loại sản phẩm -->
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Phân loại sản phẩm
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Loại sản phẩm -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="MaLSP"
+                                       class="control-label sp-create-field-label">
+                                    Loại sản phẩm
+                                </label>
+
+                                <select asp-for="MaLSP"
+                                        class="form-select sp-create-input"
+                                        asp-items="ViewBag.LoaiSPs">
+
+                                    <option value="">
+                                        -- Chọn loại sản phẩm --
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Đơn vị tính -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="MaDVT"
+                                       class="control-label sp-create-field-label">
+                                    Đơn vị tính
+                                </label>
+
+                                <select asp-for="MaDVT"
+                                        class="form-select sp-create-input"
+                                        asp-items="ViewBag.DonViTinhs">
+
+                                    <option value="">
+                                        -- Chọn đơn vị tính --
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Thêm sản phẩm
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+@section Scripts {
+    <script src="~/js/sanphams-create.js"
+            asp-append-version="true"></script>
+}

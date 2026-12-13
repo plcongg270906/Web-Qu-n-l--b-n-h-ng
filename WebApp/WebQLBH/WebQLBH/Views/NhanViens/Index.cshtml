@@ -1,0 +1,116 @@
+@model IEnumerable<WebQLBH.Models.NhanVien>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ThanhCong"]
+    </div>
+}
+
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
+
+@if (ViewBag.CoQuyenQuanTri == true)
+{
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.HoNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DienThoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenDN)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnhNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhongBan.TenPB)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.HoNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TenNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DienThoai)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TenDN)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.AnhNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PhongBan.TenPB)
+            </td>
+                <td>
+                    @Html.ActionLink("Chi tiết", "Details",
+                        new { MaNV = item.MaNV })
+
+                    @if (ViewBag.CoQuyenQuanTri == true)
+                    {
+                        <span> | </span>
+
+                        @Html.ActionLink("Sửa", "Edit",
+                            new { MaNV = item.MaNV })
+
+                        <span> | </span>
+
+                        @Html.ActionLink("Xóa", "Delete",
+                            new { MaNV = item.MaNV })
+
+                        <span> | </span>
+
+                        <form asp-action="ResetMatKhau"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Bạn có chắc muốn reset mật khẩu nhân viên này không?');">
+
+                            <input type="hidden"
+                                   name="MaNV"
+                                   value="@item.MaNV" />
+
+                            <button type="submit"
+                                    class="btn btn-warning btn-sm">
+                                Reset mật khẩu
+                            </button>
+                        </form>
+                    }
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

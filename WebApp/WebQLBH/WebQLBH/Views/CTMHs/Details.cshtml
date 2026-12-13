@@ -1,0 +1,308 @@
+﻿@model WebQLBH.Models.CTMH
+
+@{
+    ViewData["Title"] = "Chi tiết mua hàng";
+
+    decimal thanhTien = Model.SLM * Model.DGM;
+
+    bool daNhanHang = Model.DonMH != null
+                      && Model.DonMH.NgayGiao.HasValue;
+}
+
+<div class="mb-4">
+
+    <h1 class="dashboard-title">
+        Chi tiết sản phẩm mua hàng
+    </h1>
+
+    <p class="dashboard-subtitle">
+        Xem thông tin sản phẩm và số lượng trong đơn mua hàng.
+    </p>
+
+</div>
+
+<div class="row g-4">
+
+    @* THONG TIN DON MUA HANG *@
+
+    <div class="col-12">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin đơn mua hàng
+                </h5>
+
+                @if (daNhanHang)
+                {
+                    <span class="badge bg-success p-2">
+                        Đã nhận hàng
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark p-2">
+                        Chờ nhận hàng
+                    </span>
+                }
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small mb-1">
+                        Mã đơn mua hàng
+                    </div>
+
+                    <div class="fs-5 fw-bold text-primary">
+                        #@Model.MaDMH.Trim()
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small mb-1">
+                        Ngày đặt
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.DonMH.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small mb-1">
+                        Nhân viên phụ trách
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.DonMH.NhanVien.HoNV
+                        @Model.DonMH.NhanVien.TenNV
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small mb-1">
+                        Nhà cung cấp
+                    </div>
+
+                    <div class="fw-semibold">
+                        @Model.DonMH.NhaCC.TenNCC
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small mb-1">
+                        Ngày nhận hàng
+                    </div>
+
+                    <div class="fw-semibold">
+                        @(Model.DonMH.NgayGiao?.ToString("dd/MM/yyyy HH:mm")
+                            ?? "Chưa nhận hàng")
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    @* THONG TIN SAN PHAM *@
+
+    <div class="col-12">
+
+        <div class="dashboard-panel">
+
+            <h5 class="panel-title">
+                Thông tin sản phẩm
+            </h5>
+
+            <div class="bg-light rounded p-4 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.MaSP.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Tên sản phẩm
+                        </div>
+
+                        <div class="fw-bold fs-5">
+                            @Model.SanPham.TenSP
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h6 class="fw-bold mb-3">
+                Thông tin số lượng và giá
+            </h6>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="stat-card stat-blue">
+
+                        <div class="stat-label">
+                            Số lượng mua
+                        </div>
+
+                        <div class="stat-value text-primary">
+                            @Model.SLM
+                        </div>
+
+                        <span class="stat-link">
+                            Số lượng sản phẩm
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="stat-card stat-orange">
+
+                        <div class="stat-label">
+                            Đơn giá mua
+                        </div>
+
+                        <div class="stat-value"
+                             style="color:#d97706;font-size:25px">
+
+                            @Model.DGM.ToString("N0") đ
+
+                        </div>
+
+                        <span class="stat-link">
+                            Giá mua một sản phẩm
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="stat-card stat-green">
+
+                        <div class="stat-label">
+                            Thành tiền
+                        </div>
+
+                        <div class="stat-value text-success"
+                             style="font-size:25px">
+
+                            @thanhTien.ToString("N0") đ
+
+                        </div>
+
+                        <span class="stat-link">
+                            Số lượng × Đơn giá
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@* THONG BAO VA CAC NUT THAO TAC *@
+
+@if (daNhanHang)
+{
+    <div class="alert alert-success mt-4 mb-0">
+
+        <strong>Đơn mua hàng đã được nhận.</strong>
+
+        <div class="small mt-1">
+            Chi tiết sản phẩm không thể chỉnh sửa hoặc xóa sau khi
+            đơn mua hàng đã được xác nhận nhận hàng.
+        </div>
+
+    </div>
+}
+
+<div class="d-flex justify-content-between
+    align-items-center flex-wrap gap-3 mt-4">
+
+    @Html.ActionLink(
+        "Quay lại đơn mua hàng",
+        "Details",
+        "DonMHs",
+        new { MaDMH = Model.MaDMH },
+        new { @class = "btn btn-outline-secondary" })
+
+    <div class="d-flex flex-wrap gap-2">
+
+        @if (!daNhanHang)
+        {
+            @Html.ActionLink(
+                "Sửa chi tiết",
+                "Edit",
+                new
+                {
+                    MaDMH = Model.MaDMH,
+                    MaSP = Model.MaSP
+                },
+                new { @class = "btn btn-outline-primary" })
+
+            @Html.ActionLink(
+                "Xóa chi tiết",
+                "Delete",
+                new
+                {
+                    MaDMH = Model.MaDMH,
+                    MaSP = Model.MaSP
+                },
+                new { @class = "btn btn-outline-danger" })
+        }
+
+        @Html.ActionLink(
+            "Danh sách chi tiết mua hàng",
+            "Index",
+            "CTMHs",
+            null,
+            new { @class = "btn btn-primary" })
+
+    </div>
+
+</div>

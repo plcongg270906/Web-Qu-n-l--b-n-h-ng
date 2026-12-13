@@ -1,0 +1,236 @@
+﻿@model WebQLBH.Models.CTMH
+
+@{
+    ViewData["Title"] = "Chỉnh sửa chi tiết mua hàng";
+}
+
+<div class="mb-4">
+
+    <h1 class="dashboard-title">
+        Chỉnh sửa chi tiết mua hàng
+    </h1>
+
+    <p class="dashboard-subtitle">
+        Cập nhật số lượng và đơn giá của sản phẩm trong đơn mua hàng.
+    </p>
+
+</div>
+
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
+
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin chi tiết
+                </h5>
+
+                <span class="badge bg-warning text-dark">
+                    Chỉnh sửa
+                </span>
+
+            </div>
+
+            @* THÔNG TIN ĐƠN MUA HÀNG *@
+
+            <div class="p-3 rounded bg-light mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã đơn mua hàng
+                        </div>
+
+                        <div class="fw-semibold text-primary">
+                            #@Model.MaDMH.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.MaSP.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="text-muted small mb-1">
+                            Tên sản phẩm
+                        </div>
+
+                        <div class="fw-semibold fs-5">
+                            @Model.SanPham.TenSP
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* FORM CHỈNH SỬA *@
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="MaDMH" />
+
+                <input type="hidden" asp-for="MaSP" />
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="SLM"
+                               class="form-label fw-semibold">
+                            Số lượng mua
+                        </label>
+
+                        <input asp-for="SLM"
+                               type="number"
+                               min="1"
+                               max="32767"
+                               step="1"
+                               class="form-control form-control-lg" />
+
+                        <span asp-validation-for="SLM"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DGM"
+                               class="form-label fw-semibold">
+                            Đơn giá mua (đ)
+                        </label>
+
+                        <input asp-for="DGM"
+                               type="number"
+                               asp-format="{0:0.####}"
+                               min="0"
+                               step="0.0001"
+                               class="form-control form-control-lg" />
+
+                        <span asp-validation-for="DGM"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                @* XEM TRƯỚC THÀNH TIỀN *@
+
+                <div class="bg-light rounded p-3 mt-4">
+
+                    <div class="text-muted small mb-1">
+                        Thành tiền tạm tính
+                    </div>
+
+                    <div class="fs-3 fw-bold text-primary"
+                         id="thanhTienTamTinh">
+                        @((Model.SLM * Model.DGM).ToString("N0")) đ
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info mt-4 mb-4">
+
+                    <strong>Lưu ý:</strong>
+
+                    Chỉ được chỉnh sửa số lượng và đơn giá mua.
+                    Mã đơn mua hàng và sản phẩm không thể thay đổi.
+
+                </div>
+
+                @* CÁC NÚT CHỨC NĂNG *@
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Lưu thay đổi
+                    </button>
+
+                    <a asp-controller="DonMHs"
+                       asp-action="Details"
+                       asp-route-MaDMH="@Model.MaDMH"
+                       class="btn btn-outline-secondary">
+                        Quay lại chi tiết đơn mua hàng
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const soLuong = document.getElementById("SLM");
+        const donGia = document.getElementById("DGM");
+        const thanhTien = document.getElementById("thanhTienTamTinh");
+
+        function capNhatThanhTien() {
+
+            if (
+                !(soLuong instanceof HTMLInputElement) ||
+                !(donGia instanceof HTMLInputElement) ||
+                thanhTien === null
+            ) {
+                return;
+            }
+
+            const sl = Number(soLuong.value) || 0;
+            const dg = Number(donGia.value) || 0;
+
+            const tong = sl * dg;
+
+            thanhTien.textContent =
+                new Intl.NumberFormat("vi-VN").format(tong) + " đ";
+        }
+
+        if (
+            soLuong instanceof HTMLInputElement &&
+            donGia instanceof HTMLInputElement &&
+            thanhTien !== null
+        ) {
+            soLuong.addEventListener("input", capNhatThanhTien);
+            donGia.addEventListener("input", capNhatThanhTien);
+
+            capNhatThanhTien();
+        }
+    </script>
+
+}

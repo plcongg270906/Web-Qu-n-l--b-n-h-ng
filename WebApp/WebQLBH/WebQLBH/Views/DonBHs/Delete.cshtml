@@ -1,0 +1,77 @@
+@model WebQLBH.Models.DonBH
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+
+<div>
+    <h4>DonBH</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MaDBH)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaDBH)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NgayDat)
+        </dt>
+        <dd class="col-sm-10">
+            @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NgayGiao)
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.NgayGiao?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa giao hàng")
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DCGH)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DCGH)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.XaPhuong.TenXP)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.XaPhuong.Tinh.TenTinh)
+        </dd>
+
+        <dt class="col-sm-2">
+            Họ tên nhân viên
+        </dt>
+        <dd class="col-sm-10">
+            @Model.NhanVien.HoNV @Model.NhanVien.TenNV
+        </dd>
+
+        <dt class="col-sm-2">
+            Họ tên khách hàng
+        </dt>
+        <dd class="col-sm-10">
+            @Model.KhachHang.HoKH @Model.KhachHang.TenKH
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="MaDBH" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

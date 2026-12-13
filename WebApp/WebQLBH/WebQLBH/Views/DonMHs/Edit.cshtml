@@ -1,0 +1,221 @@
+@model WebQLBH.Models.DonMH
+
+@{
+    ViewData["Title"] = "Chỉnh sửa đơn mua hàng";
+}
+
+<div class="mb-4">
+    <h1 class="dashboard-title">
+        Chỉnh sửa đơn mua hàng
+    </h1>
+
+    <p class="dashboard-subtitle">
+        Cập nhật thông tin đơn đặt hàng và nhà cung cấp.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin đơn mua hàng
+                </h5>
+
+                @if (Model.NgayGiao.HasValue)
+                {
+                    <span class="badge bg-success p-2">
+                        Đã nhận hàng
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark p-2">
+                        Chờ nhận hàng
+                    </span>
+                }
+
+            </div>
+
+            @* THONG TIN MA DON *@
+
+            <div class="bg-light rounded p-3 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã đơn mua hàng
+                        </div>
+
+                        <div class="fw-bold fs-5 text-primary">
+                            #@Model.MaDMH.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Ngày nhận hàng
+                        </div>
+
+                        <div class="fw-semibold">
+                            @(Model.NgayGiao?.ToString("dd/MM/yyyy HH:mm")
+                                ?? "Chưa nhận hàng")
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* FORM CHINH SUA *@
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="MaDMH" />
+
+                <div class="row g-4">
+
+                    <div class="col-12">
+
+                        <h6 class="fw-bold mb-1">
+                            Thông tin thời gian
+                        </h6>
+
+                        <div class="text-muted small mb-3">
+                            Điều chỉnh ngày đặt đơn mua hàng.
+                        </div>
+
+                        <label asp-for="NgayDat"
+                               class="form-label fw-semibold">
+                            Ngày đặt hàng
+                        </label>
+
+                        <input asp-for="NgayDat"
+                               type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}"
+                               class="form-control form-control-lg"
+                               required />
+
+                        <span asp-validation-for="NgayDat"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="alert alert-info mb-0">
+
+                            <strong>Thông tin ngày nhận hàng</strong>
+
+                            <div class="small mt-1">
+                                Ngày nhận hàng sẽ được hệ thống tự động
+                                cập nhật khi xác nhận đã nhận hàng.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <hr />
+
+                        <h6 class="fw-bold mb-1">
+                            Thông tin phụ trách
+                        </h6>
+
+                        <div class="text-muted small mb-3">
+                            Chọn nhân viên và nhà cung cấp cho đơn hàng.
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="MaNV"
+                               class="form-label fw-semibold">
+                            Nhân viên phụ trách
+                        </label>
+
+                        <select asp-for="MaNV"
+                                asp-items="ViewBag.NhanViens"
+                                class="form-select form-select-lg">
+                        </select>
+
+                        <span asp-validation-for="MaNV"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="MaNCC"
+                               class="form-label fw-semibold">
+                            Nhà cung cấp
+                        </label>
+
+                        <select asp-for="MaNCC"
+                                asp-items="ViewBag.NhaCCs"
+                                class="form-select form-select-lg">
+                        </select>
+
+                        <span asp-validation-for="MaNCC"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Quay lại danh sách
+                    </a>
+
+                    <div class="d-flex gap-2">
+
+                        <a asp-action="Details"
+                           asp-route-MaDMH="@Model.MaDMH"
+                           class="btn btn-light border">
+                            Hủy
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary px-4">
+                            Lưu thay đổi
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

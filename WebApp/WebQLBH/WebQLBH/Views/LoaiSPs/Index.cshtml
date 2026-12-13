@@ -1,0 +1,41 @@
+@model IEnumerable<WebQLBH.Models.LoaiSP>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TenLSP)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NhomSP.TenNSP)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.TenLSP)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NhomSP.TenNSP)
+            </td>
+            <td>
+                @Html.ActionLink("Sửa", "Edit", new { MaLSP = item.MaLSP}) |
+                @Html.ActionLink("Chi tiết", "Details", new { MaLSP = item.MaLSP }) |
+                @Html.ActionLink("Xóa", "Delete", new { MaLSP = item.MaLSP })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

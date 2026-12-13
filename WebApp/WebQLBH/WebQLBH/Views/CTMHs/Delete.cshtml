@@ -1,0 +1,203 @@
+﻿@model WebQLBH.Models.CTMH
+
+@{
+    ViewData["Title"] = "Xóa chi tiết mua hàng";
+}
+
+<div class="mb-4">
+
+    <h1 class="dashboard-title">
+        Xóa chi tiết mua hàng
+    </h1>
+
+    <p class="dashboard-subtitle">
+        Kiểm tra thông tin sản phẩm trước khi xóa khỏi đơn mua hàng.
+    </p>
+
+</div>
+
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            @* CẢNH BÁO *@
+
+            <div class="alert alert-danger">
+
+                <h5 class="alert-heading">
+                    Xác nhận xóa sản phẩm?
+                </h5>
+
+                <p class="mb-0">
+                    Bạn đang thực hiện xóa sản phẩm khỏi đơn mua hàng.
+                    Thao tác này không thể hoàn tác.
+                </p>
+
+            </div>
+
+            @* THÔNG TIN ĐƠN HÀNG *@
+
+            <h5 class="panel-title mt-4">
+                Thông tin đơn mua hàng
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        Mã đơn mua hàng
+                    </div>
+
+                    <div class="fw-semibold text-primary fs-5">
+                        #@Model.MaDMH.Trim()
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        Trạng thái đơn
+                    </div>
+
+                    <span class="badge bg-warning text-dark">
+                        Chờ nhận hàng
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            @* THÔNG TIN SẢN PHẨM *@
+
+            <h5 class="panel-title mt-4">
+                Thông tin sản phẩm cần xóa
+            </h5>
+
+            <div class="bg-light rounded p-3 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.MaSP.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Tên sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.SanPham.TenSP
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* THÔNG TIN SỐ LƯỢNG VÀ GIÁ *@
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Số lượng mua</th>
+                            <th>Đơn giá mua</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+
+                            <td class="fw-semibold">
+                                @Model.SLM
+                            </td>
+
+                            <td>
+                                @Model.DGM.ToString("N0") đ
+                            </td>
+
+                            <td class="fw-semibold text-primary">
+                                @((Model.SLM * Model.DGM).ToString("N0")) đ
+                            </td>
+
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="alert alert-warning mt-4">
+
+                <strong>Lưu ý:</strong>
+
+                <ul class="mb-0 mt-2">
+
+                    <li>
+                        Chỉ xóa dòng chi tiết sản phẩm này,
+                        không xóa toàn bộ đơn mua hàng.
+                    </li>
+
+                    <li>
+                        Tổng tiền đơn mua hàng sẽ giảm tương ứng.
+                    </li>
+
+                    <li>
+                        Sau khi xóa, bạn sẽ quay lại chi tiết đơn mua hàng.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            @* NÚT XÓA VÀ HỦY *@
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="MaDMH" />
+
+                <input type="hidden" asp-for="MaSP" />
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Xác nhận xóa sản phẩm
+                    </button>
+
+                    <a asp-controller="DonMHs"
+                       asp-action="Details"
+                       asp-route-MaDMH="@Model.MaDMH"
+                       class="btn btn-outline-secondary">
+                        Hủy và quay lại chi tiết đơn hàng
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,228 @@
+@model WebQLBH.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<div class="sp-details-page">
+
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết sản phẩm</h1>
+
+            <p>
+                Xem thông tin chi tiết của sản phẩm trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin sản phẩm</h5>
+                <p>Thông tin nhận diện và thuộc tính của sản phẩm.</p>
+            </div>
+
+            <span class="sp-details-code">
+                @Html.DisplayNameFor(model => model.MaSP):
+                @Html.DisplayFor(model => model.MaSP)
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="row g-4">
+
+                <!-- Hình ảnh và tồn kho -->
+                <div class="col-lg-4">
+
+                    <div class="sp-details-image-section">
+
+                        <div class="sp-details-image">
+
+                            @if (!string.IsNullOrEmpty(Model.AnhSP))
+                            {
+                                <img src="@Url.Content("~/images/products/" + Model.AnhSP)"
+                                     alt="@Model.TenSP" />
+                            }
+                            else
+                            {
+                                <div class="sp-details-no-image">
+                                    Không có hình ảnh
+                                </div>
+                            }
+
+                        </div>
+
+                        <h5>
+                            @Html.DisplayFor(model => model.TenSP)
+                        </h5>
+
+                        <p>
+                            @Html.DisplayFor(model => model.LoaiSP.TenLSP)
+                        </p>
+
+                        <!-- Tồn kho -->
+                        <div class="sp-details-stock">
+
+                            <span class="sp-details-stock-label">
+                                Tồn kho
+                            </span>
+
+                            @if (Model.TonKho > 5)
+                            {
+                                <span class="badge bg-success">
+                                    @Model.TonKho sản phẩm
+                                </span>
+                            }
+                            else if (Model.TonKho > 0)
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    @Model.TonKho sản phẩm
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    @Model.TonKho sản phẩm
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Thông tin sản phẩm -->
+                <div class="col-lg-8">
+
+                    <div class="sp-details-section">
+
+                        <h6 class="sp-details-section-title">
+                            Thông tin cơ bản
+                        </h6>
+
+                        <dl class="row sp-details-list">
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.TenSP)
+                            </dt>
+
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.TenSP)
+                            </dd>
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.DonGia)
+                            </dt>
+
+                            <dd class="col-sm-8 sp-details-price">
+                                @Model.DonGia.ToString("N0") đ
+                            </dd>
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.MaSP)
+                            </dt>
+
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.MaSP)
+                            </dd>
+
+                        </dl>
+
+                    </div>
+
+                    <hr class="sp-details-divider" />
+
+                    <!-- Phân loại sản phẩm -->
+                    <div class="sp-details-section">
+
+                        <h6 class="sp-details-section-title">
+                            Phân loại sản phẩm
+                        </h6>
+
+                        <dl class="row sp-details-list">
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.LoaiSP.TenLSP)
+                            </dt>
+
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.LoaiSP.TenLSP)
+                            </dd>
+
+                            <dt class="col-sm-4">
+                                @Html.DisplayNameFor(model => model.DonViTinh.TenDVT)
+                            </dt>
+
+                            <dd class="col-sm-8">
+                                @Html.DisplayFor(model => model.DonViTinh.TenDVT)
+                            </dd>
+
+                        </dl>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <!-- Mô tả sản phẩm -->
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    @Html.DisplayNameFor(model => model.MoTaCT)
+                </h6>
+
+                <div class="sp-details-description">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.MoTaCT))
+                    {
+                        @Html.DisplayFor(model => model.MoTaCT)
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            Chưa có mô tả cho sản phẩm này.
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-masp="@Model.MaSP"
+               class="btn btn-primary">
+                Chỉnh sửa sản phẩm
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

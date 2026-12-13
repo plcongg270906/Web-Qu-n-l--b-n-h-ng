@@ -1,0 +1,62 @@
+﻿@model WebQLBH.Models.CTBH
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>CTBH</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MaDBH)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaDBH)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MaSP)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaSP)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.SanPham.TenSP)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SanPham.TenSP)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.SLB)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SLB)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DGB)
+        </dt>
+        <dd class="col-sm-10">
+            @Model.DGB.ToString("N0") đ
+        </dd>
+
+        <dt class="col-sm-2">
+            Thành tiền
+        </dt>
+        <dd class="col-sm-10">
+            @((Model.SLB * Model.DGB).ToString("N0")) đ
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit"
+       asp-route-MaDBH="@Model.MaDBH"
+       asp-route-MaSP="@Model.MaSP">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

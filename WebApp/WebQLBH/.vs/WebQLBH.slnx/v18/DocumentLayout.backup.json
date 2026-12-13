@@ -1,0 +1,2067 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\css\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\css\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\sanphamscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\sanphamscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\js\\sanphams-edit.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\js\\sanphams-edit.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\donvitinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\donvitinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\loaisp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\loaisp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctmhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctmhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donbhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donbhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donbhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donbhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\sanphams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\sanphams\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\js\\sanphams-create.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\js\\sanphams-create.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donmhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donmhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\nhaccscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\nhaccscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\ctmhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\ctmhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\donmhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\donmhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctmhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctmhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctbhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctbhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\js\\sanphams-index.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\js\\sanphams-index.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\js\\table-pagination.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\js\\table-pagination.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donmhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donmhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donmhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donmhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donmhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donmhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donmhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donmhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctmhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctmhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctmhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctmhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctmhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctmhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctbhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctbhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctbhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctbhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctbhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctbhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\ctbhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\ctbhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\account\\doimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\account\\doimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\webqlbh.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\webqlbh.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\tonkhoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\tonkhoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\nhomsp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\nhomsp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\ctmh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\ctmh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\donmh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\donmh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\donvitinhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\donvitinhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\donmhchitietviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\donmhchitietviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhanviens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhanviens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\nhanvienscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\nhanvienscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\donbhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\donbhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\ctbhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\ctbhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\khachhangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\khachhangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\phanquyenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\phanquyenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\quyenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\quyenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\phongbanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\phongbanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\xaphuongscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\xaphuongscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\tinhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\tinhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\loaispscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\loaispscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\nhomspscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\nhomspscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\filters\\sessionauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\filters\\sessionauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\ctbh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\ctbh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donbhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donbhs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donbhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donbhs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\donbhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\donbhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\donbh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\donbh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\khachhangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\khachhangs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\khachhangs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\khachhangs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\khachhangs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhaccs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhaccs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhaccs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhaccs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhaccs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhaccs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhaccs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhaccs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhaccs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhaccs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\nhacc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\nhacc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\phanquyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\phanquyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phanquyens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phanquyens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phanquyens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phanquyens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phanquyens\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phanquyens\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phanquyens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phanquyens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phanquyens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phanquyens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\quyens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\quyens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\quyens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\quyens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\quyens\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\quyens\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\quyens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\quyens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\quyens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\quyens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\quyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\quyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhanviens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhanviens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhanviens\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhanviens\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhanviens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhanviens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\nhanviens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\nhanviens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\phongban.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\phongban.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\xaphuong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\xaphuong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\models\\tinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\models\\tinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phongbans\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phongbans\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phongbans\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phongbans\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phongbans\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phongbans\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phongbans\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phongbans\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\phongbans\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\phongbans\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\tinhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\tinhs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\xaphuongs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\xaphuongs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\xaphuongs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\xaphuongs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\xaphuongs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\xaphuongs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\xaphuongs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\xaphuongs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\xaphuongs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\xaphuongs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\tinhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\tinhs\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\tinhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\tinhs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Data\\AppDbContext.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "WebQLBH\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T06:37:25.918Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Delete.cshtml",
+              "ViewState": "AgIAALsAAAAAAAAAAAAswOAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-13T18:42:50.985Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "sanphams-edit.js",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-edit.js",
+              "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\js\\sanphams-edit.js",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-edit.js",
+              "RelativeToolTip": "WebQLBH\\wwwroot\\js\\sanphams-edit.js",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAswGUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-13T18:41:27.678Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Edit.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-13T18:35:05.729Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Details.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAAAOQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-13T18:13:37.498Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "admin.css",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\admin.css",
+              "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\css\\admin.css",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\admin.css",
+              "RelativeToolTip": "WebQLBH\\wwwroot\\css\\admin.css",
+              "ViewState": "AgIAAJgHAAAAAAAAAAAQwKIHAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-07T08:54:15.689Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SanPham.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\SanPham.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\SanPham.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\SanPham.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\SanPham.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAIwDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-26T06:06:05.626Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DonViTinh.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonViTinh.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\DonViTinh.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonViTinh.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\DonViTinh.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:31:10.107Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SanPhamsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\SanPhamsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\SanPhamsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\SanPhamsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\SanPhamsController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-26T06:31:28.263Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "LoaiSP.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\LoaiSP.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\LoaiSP.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\LoaiSP.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\LoaiSP.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:31:00.083Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTMHs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTMHs\\Details.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAADMBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:35:46.849Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonBHs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonBHs\\Delete.cshtml",
+              "ViewState": "AgIAADsAAAAAAAAAAAAQwEAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:02:28.207Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonBHs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonBHs\\Details.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAEkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:02:22.43Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Create.cshtml",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAJ8AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-13T17:15:24.478Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\SanPhams\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\SanPhams\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\SanPhams\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAM4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-13T16:37:12.001Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Program.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Program.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Program.cs",
+              "RelativeToolTip": "WebQLBH\\Program.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T15:44:46.235Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "sanphams-create.js",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-create.js",
+              "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\js\\sanphams-create.js",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-create.js",
+              "RelativeToolTip": "WebQLBH\\wwwroot\\js\\sanphams-create.js",
+              "ViewState": "AgIAACQAAAAAAAAAAAAswEkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-13T18:05:53.053Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonMHs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonMHs\\Index.cshtml",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAswJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:10:11.57Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "NhaCCsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\NhaCCsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\NhaCCsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\NhaCCsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\NhaCCsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:50:27.425Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CTMHsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\CTMHsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\CTMHsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\CTMHsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\CTMHsController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAA0wBAAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:33:23.881Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "DonMHsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonMHsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DonMHsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonMHsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\DonMHsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:09:25.116Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTMHs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTMHs\\Index.cshtml",
+              "ViewState": "AgIAAO0AAAAAAAAAAAAAAAgBAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:34:07.698Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTBHs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTBHs\\Edit.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAQwDcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:09:44.343Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "sanphams-index.js",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-index.js",
+              "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\js\\sanphams-index.js",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\sanphams-index.js",
+              "RelativeToolTip": "WebQLBH\\wwwroot\\js\\sanphams-index.js",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAswAkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-13T16:56:10.478Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "table-pagination.js",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\table-pagination.js",
+              "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\js\\table-pagination.js",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\js\\table-pagination.js",
+              "RelativeToolTip": "WebQLBH\\wwwroot\\js\\table-pagination.js",
+              "ViewState": "AgIAAP4AAAAAAAAAAAAswCMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-13T17:25:15.456Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonMHs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonMHs\\Create.cshtml",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAYwCwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:12:59.495Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonMHs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonMHs\\Edit.cshtml",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAYwNwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:13:18.883Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonMHs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonMHs\\Details.cshtml",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAYwJ8AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:13:25.844Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonMHs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonMHs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonMHs\\Delete.cshtml",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAYwKoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:13:32.602Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAADABAAAAAAAAAAApwCMBAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:58:30.85Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTMHs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTMHs\\Edit.cshtml",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAnwIQAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:35:29.01Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTMHs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTMHs\\Delete.cshtml",
+              "ViewState": "AgIAAK0AAAAAAAAAAAAYwMoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:36:03.734Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTMHs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTMHs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTMHs\\Create.cshtml",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAYwKUAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:35:12.457Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTBHs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTBHs\\Index.cshtml",
+              "ViewState": "AgIAACgAAAAAAAAAAAAQwEIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:09:04.624Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTBHs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTBHs\\Details.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAQwD0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:10:04.93Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTBHs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTBHs\\Delete.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAQwEAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:10:22.122Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\CTBHs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\CTBHs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\CTBHs\\Create.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAQwDQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:09:26.503Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:18:35.174Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "DoiMatKhau.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\DoiMatKhau.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\DoiMatKhau.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\DoiMatKhau.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Account\\DoiMatKhau.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADMAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:32:11.313Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\AccessDenied.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Account\\AccessDenied.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:19:09.041Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAiwCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:22:13.55Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "TonKhoViewModel.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\TonKhoViewModel.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\TonKhoViewModel.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\TonKhoViewModel.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\TonKhoViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T09:28:12.784Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "WebQLBH",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\WebQLBH.csproj",
+              "RelativeDocumentMoniker": "WebQLBH\\WebQLBH.csproj",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\WebQLBH.csproj",
+              "RelativeToolTip": "WebQLBH\\WebQLBH.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-13T16:21:13.348Z",
+              "OwnerCaption": "WebQLBH"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "CTMH.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\CTMH.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\CTMH.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\CTMH.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\CTMH.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAYwBEAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:31:39.311Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "NhomSP.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\NhomSP.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\NhomSP.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\NhomSP.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\NhomSP.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T17:57:03.842Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T17:38:14.569Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "DonMH.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonMH.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\DonMH.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonMH.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\DonMH.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAQwBsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:07:26.665Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "DonViTinhsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonViTinhsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DonViTinhsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonViTinhsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\DonViTinhsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T15:45:34.655Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "DonMHChiTietViewModel.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonMHChiTietViewModel.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\DonMHChiTietViewModel.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonMHChiTietViewModel.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\DonMHChiTietViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T15:35:49.412Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAkwEAAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:17:41.027Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "NhanViensController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\NhanViensController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\NhanViensController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\NhanViensController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\NhanViensController.cs",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAmwIcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T17:54:26.327Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "DonBHsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonBHsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DonBHsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonBHsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\DonBHsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:01:26.362Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "CTBHsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\CTBHsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\CTBHsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\CTBHsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\CTBHsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:08:34.777Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhanViens\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhanViens\\Index.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAiwFQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T17:55:41.766Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "KhachHangsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\KhachHangsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\KhachHangsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\KhachHangsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\KhachHangsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:49:25.102Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "PhanQuyensController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\PhanQuyensController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\PhanQuyensController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\PhanQuyensController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\PhanQuyensController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:29:18.845Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "QuyensController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\QuyensController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\QuyensController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\QuyensController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\QuyensController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:11:35.816Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "PhongBansController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\PhongBansController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\PhongBansController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\PhongBansController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\PhongBansController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T16:04:02.36Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "XaPhuongsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\XaPhuongsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\XaPhuongsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\XaPhuongsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\XaPhuongsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:32:36.183Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "TinhsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\TinhsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\TinhsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\TinhsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\TinhsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:23:15.598Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "LoaiSPsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\LoaiSPsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\LoaiSPsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\LoaiSPsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\LoaiSPsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:44:01.125Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "NhomSPsController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\NhomSPsController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\NhomSPsController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\NhomSPsController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\NhomSPsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-12T07:44:40.649Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "SessionAuthorizeAttribute.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Filters\\SessionAuthorizeAttribute.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Filters\\SessionAuthorizeAttribute.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Filters\\SessionAuthorizeAttribute.cs",
+              "RelativeToolTip": "WebQLBH\\Filters\\SessionAuthorizeAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:16:50.03Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\DashboardViewModel.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DashboardViewModel.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\DashboardViewModel.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA/wCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:56:41.787Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:58:03.323Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "CTBH.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\CTBH.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\CTBH.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\CTBH.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\CTBH.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:07:34.588Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonBHs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonBHs\\Edit.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAQwEMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:02:16.231Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonBHs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonBHs\\Create.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAQwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:02:07.191Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\DonBHs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\DonBHs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\DonBHs\\Index.cshtml",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAQwF4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:01:51.928Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "DonBH.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonBH.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\DonBH.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonBH.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\DonBH.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAzwCYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:00:21.94Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\css\\site.css",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "WebQLBH\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-07T07:56:37.502Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\KhachHangs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\KhachHangs\\Delete.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAQwEkAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:51:20.591Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\KhachHangs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\KhachHangs\\Details.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAQwFcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:51:13.969Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\KhachHangs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\KhachHangs\\Edit.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAQwEkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:50:20.36Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\KhachHangs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\KhachHangs\\Create.cshtml",
+              "ViewState": "AgIAACsAAAAAAAAAAAAQwEcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:50:09.176Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\KhachHangs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\KhachHangs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\KhachHangs\\Index.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwFoAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T07:50:00.727Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "KhachHang.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\KhachHang.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\KhachHang.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\KhachHang.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\KhachHang.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAQwCsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T07:46:52.826Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhaCCs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhaCCs\\Delete.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAD8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:55:58.974Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhaCCs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhaCCs\\Details.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADQAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:54:09.072Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhaCCs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhaCCs\\Edit.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAACYAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:54:09.403Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhaCCs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhaCCs\\Create.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:53:20.39Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhaCCs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhaCCs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhaCCs\\Index.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAD0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:51:07.563Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "NhaCC.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\NhaCC.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\NhaCC.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\NhaCC.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\NhaCC.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAowCEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:47:30.21Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhanQuyens\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhanQuyens\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:33:05.99Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhanQuyens\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhanQuyens\\Details.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAQwC8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:32:48.819Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhanQuyens\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhanQuyens\\Edit.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAQwCsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:32:18.37Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhanQuyens\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhanQuyens\\Create.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAQwCgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:31:54.791Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhanQuyens\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhanQuyens\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhanQuyens\\Index.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:31:18.625Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "PhanQuyen.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\PhanQuyen.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\PhanQuyen.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\PhanQuyen.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\PhanQuyen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:22:10.59Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Quyens\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Quyens\\Delete.cshtml",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAACEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:14:51.907Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Quyens\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Quyens\\Details.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAB0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:14:10.956Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Quyens\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Quyens\\Edit.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:13:30.194Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Quyens\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Quyens\\Create.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABoAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:12:58.197Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 93,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Quyens\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Quyens\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Quyens\\Index.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACMAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T06:12:33.136Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 94,
+              "Title": "Quyen.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\Quyen.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\Quyen.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\Quyen.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\Quyen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:05:44.517Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 95,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhanViens\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhanViens\\Delete.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAEQAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T18:00:56.736Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 97,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhanViens\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhanViens\\Details.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADoAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T17:59:07.693Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 96,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhanViens\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhanViens\\Edit.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADEAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T17:58:38.118Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 98,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\NhanViens\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\NhanViens\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\NhanViens\\Create.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T17:57:24.104Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 101,
+              "Title": "XaPhuong.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\XaPhuong.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\XaPhuong.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\XaPhuong.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\XaPhuong.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:27:27.293Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 100,
+              "Title": "PhongBan.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\PhongBan.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\PhongBan.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\PhongBan.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\PhongBan.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T16:01:21.65Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 99,
+              "Title": "NhanVien.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\NhanVien.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\NhanVien.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\NhanVien.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\NhanVien.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwBwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T17:11:27.608Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 102,
+              "Title": "Tinh.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\Tinh.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Models\\Tinh.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\Tinh.cs",
+              "RelativeToolTip": "WebQLBH\\Models\\Tinh.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T10:10:26.065Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 107,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhongBans\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhongBans\\Index.cshtml",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwCMAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T16:28:23.27Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 106,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhongBans\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhongBans\\Create.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAQwB0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T16:28:34.256Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 105,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhongBans\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhongBans\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T16:28:47.729Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 104,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhongBans\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhongBans\\Details.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAQwB0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T16:28:58.873Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 103,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\PhongBans\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\PhongBans\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\PhongBans\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T16:29:07.177Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 110,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\XaPhuongs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\XaPhuongs\\Delete.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAQwBAAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T15:38:12.354Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 111,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\XaPhuongs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\XaPhuongs\\Details.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAQwCkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T15:38:01.915Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 109,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\XaPhuongs\\Edit.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Edit.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\XaPhuongs\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T15:37:47.034Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 112,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\XaPhuongs\\Create.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Create.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\XaPhuongs\\Create.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAQwBEAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T15:37:30.496Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 113,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\XaPhuongs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\XaPhuongs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\XaPhuongs\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T15:36:52.658Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 108,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Tinhs\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Tinhs\\Index.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Tinhs\\Index.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Tinhs\\Index.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T10:39:51.549Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 114,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Tinhs\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Tinhs\\Details.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Tinhs\\Details.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Tinhs\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T10:49:20.133Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 115,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Tinhs\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Tinhs\\Delete.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Tinhs\\Delete.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Tinhs\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T10:46:13.019Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 116,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\appsettings.json",
+              "RelativeDocumentMoniker": "WebQLBH\\appsettings.json",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\appsettings.json",
+              "RelativeToolTip": "WebQLBH\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-20T03:41:59.968Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 117,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "WebQLBH\\appsettings.Development.json",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\appsettings.Development.json",
+              "RelativeToolTip": "WebQLBH\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-02T09:22:05.622Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

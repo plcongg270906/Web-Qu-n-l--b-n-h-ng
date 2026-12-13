@@ -1,0 +1,41 @@
+﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    // Lay jQuery tu cua so trinh duyet
+    const jquery = Reflect.get(window, "$");
+
+    if (jquery && jquery.validator) {
+
+        jquery.extend(jquery.validator.messages, {
+            required: "Vui lòng nhập thông tin này.",
+            remote: "Vui lòng kiểm tra lại thông tin.",
+            email: "Vui lòng nhập địa chỉ email hợp lệ.",
+            url: "Vui lòng nhập đường dẫn hợp lệ.",
+            date: "Vui lòng nhập ngày hợp lệ.",
+            number: "Vui lòng nhập số hợp lệ.",
+            digits: "Vui lòng chỉ nhập chữ số.",
+            equalTo: "Vui lòng nhập lại đúng giá trị.",
+
+            maxlength: jquery.validator.format(
+                "Vui lòng nhập không quá {0} ký tự."),
+
+            minlength: jquery.validator.format(
+                "Vui lòng nhập ít nhất {0} ký tự."),
+
+            rangelength: jquery.validator.format(
+                "Vui lòng nhập từ {0} đến {1} ký tự."),
+
+            range: jquery.validator.format(
+                "Vui lòng nhập giá trị từ {0} đến {1}."),
+
+            max: jquery.validator.format(
+                "Giá trị không được lớn hơn {0}."),
+
+            min: jquery.validator.format(
+                "Giá trị phải lớn hơn hoặc bằng {0}."),
+
+            step: jquery.validator.format(
+                "Vui lòng nhập bội số của {0}.")
+        });
+    }
+</script>

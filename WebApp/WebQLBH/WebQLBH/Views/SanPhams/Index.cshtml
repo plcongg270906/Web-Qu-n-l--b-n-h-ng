@@ -1,0 +1,392 @@
+@model IEnumerable<WebQLBH.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+
+    var danhSachLoaiSP = ViewBag.LoaiSPs as List<WebQLBH.Models.LoaiSP>
+        ?? new List<WebQLBH.Models.LoaiSP>();
+}
+
+<div class="sp-page">
+
+    <!-- Thống kê sản phẩm -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-xl-3 col-sm-6">
+            <button type="button"
+                    class="sp-stat-card sp-stat-blue"
+                    data-stock-filter="all"
+                    aria-pressed="false">
+
+                <div class="sp-stat-icon">
+                    <span>◇</span>
+                </div>
+
+                <h3>@ViewBag.TongSanPham</h3>
+                <p>Tổng sản phẩm</p>
+
+            </button>
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+            <button type="button"
+                    class="sp-stat-card sp-stat-green"
+                    data-stock-filter="in"
+                    aria-pressed="false">
+
+                <div class="sp-stat-icon">
+                    <span>✓</span>
+                </div>
+
+                <h3>@ViewBag.ConHang</h3>
+                <p>Còn hàng</p>
+
+            </button>
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+            <button type="button"
+                    class="sp-stat-card sp-stat-yellow"
+                    data-stock-filter="low"
+                    aria-pressed="false">
+
+                <div class="sp-stat-icon">
+                    <span>!</span>
+                </div>
+
+                <h3>@ViewBag.SapHet</h3>
+                <p>Sắp hết</p>
+
+            </button>
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+            <button type="button"
+                    class="sp-stat-card sp-stat-red"
+                    data-stock-filter="out"
+                    aria-pressed="false">
+
+                <div class="sp-stat-icon">
+                    <span>×</span>
+                </div>
+
+                <h3>@ViewBag.HetHang</h3>
+                <p>Hết hàng</p>
+
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
+
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">◇</span>
+            <h1>Quản lý sản phẩm</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm sản phẩm
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm và phân loại -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm tên sản phẩm -->
+            <div class="col-lg-5 col-md-6">
+
+                <label for="spSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="spSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên sản phẩm..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Phân loại theo tên loại sản phẩm -->
+            <div class="col-lg-4 col-md-6">
+
+                <label for="spCategory" class="sp-filter-label">
+                    Phân loại (Tên loại sản phẩm)
+                </label>
+
+                <select id="spCategory"
+                        class="form-select sp-filter-control">
+
+                    <option value="">Tất cả loại sản phẩm</option>
+
+                    @foreach (var loai in danhSachLoaiSP)
+                    {
+                        <option value="@loai.TenLSP">
+                            @loai.TenLSP
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-12">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="spFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc sản phẩm
+                    </button>
+
+                    <button type="button"
+                            id="spResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng sản phẩm -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách sản phẩm</h5>
+                <p>Thông tin các sản phẩm hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @ViewBag.TongSanPham sản phẩm
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 sp-table"
+                   id="spTable">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th class="text-center" style="width: 100px;">
+                            Hình ảnh
+                        </th>
+
+                        <th style="min-width: 200px;">
+                            Tên sản phẩm
+                        </th>
+
+                        <th style="min-width: 160px;">
+                            Loại sản phẩm
+                        </th>
+
+                        <th style="min-width: 110px;">
+                            Đơn vị tính
+                        </th>
+
+                        <th class="text-end" style="min-width: 150px;">
+                            Đơn giá
+                        </th>
+
+                        <th class="text-center" style="min-width: 100px;">
+                            Tồn kho
+                        </th>
+
+                        <th class="text-center" style="min-width: 210px;">
+                            Thao tác
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            var trangThaiTonKho = item.TonKho > 5
+                                ? "in"
+                                : item.TonKho > 0
+                                    ? "low"
+                                    : "out";
+
+                            <tr data-name="@item.TenSP"
+                                data-category="@(item.LoaiSP?.TenLSP ?? "")"
+                                data-stock="@trangThaiTonKho">
+
+                                <!-- Hình ảnh -->
+                                <td class="text-center">
+
+                                    <div class="sp-product-image">
+
+                                        @if (!string.IsNullOrEmpty(item.AnhSP))
+                                        {
+                                            <img src="@Url.Content("~/images/products/" + item.AnhSP)"
+                                                 alt="@item.TenSP" />
+                                        }
+                                        else
+                                        {
+                                            <span>Không có ảnh</span>
+                                        }
+
+                                    </div>
+
+                                </td>
+
+                                <!-- Tên sản phẩm -->
+                                <td>
+
+                                    <div class="sp-product-name">
+                                        @Html.DisplayFor(model => item.TenSP)
+                                    </div>
+
+                                    <small class="text-muted">
+                                        Mã SP: @item.MaSP
+                                    </small>
+
+                                </td>
+
+                                <!-- Loại sản phẩm -->
+                                <td>
+                                    @(item.LoaiSP?.TenLSP ?? "Chưa phân loại")
+                                </td>
+
+                                <!-- Đơn vị tính -->
+                                <td>
+                                    @(item.DonViTinh?.TenDVT ?? "Chưa có")
+                                </td>
+
+                                <!-- Đơn giá -->
+                                <td class="text-end fw-semibold text-nowrap">
+                                    @item.DonGia.ToString("N0") đ
+                                </td>
+
+                                <!-- Tồn kho -->
+                                <td class="text-center">
+
+                                    @if (item.TonKho > 5)
+                                    {
+                                        <span class="badge bg-success sp-stock-badge">
+                                            @item.TonKho
+                                        </span>
+                                    }
+                                    else if (item.TonKho > 0)
+                                    {
+                                        <span class="badge bg-warning text-dark sp-stock-badge">
+                                            @item.TonKho
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger sp-stock-badge">
+                                            @item.TonKho
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaSP = item.MaSP },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaSP = item.MaSP },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaSP = item.MaSP },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có sản phẩm nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm sản phẩm để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm sản phẩm
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="spNoResult" style="display: none;">
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Không tìm thấy sản phẩm phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="spResultCount">
+                Hiển thị @Math.Min(5, (int)ViewBag.TongSanPham)
+                / @ViewBag.TongSanPham sản phẩm
+            </span>
+
+            <nav aria-label="Phân trang sản phẩm">
+                <ul class="pagination sp-pagination mb-0"
+                    id="spPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/sanphams-index.js" asp-append-version="true"></script>
+}

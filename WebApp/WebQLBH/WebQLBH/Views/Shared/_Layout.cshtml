@@ -1,0 +1,232 @@
+﻿@using Microsoft.AspNetCore.Http
+@using System
+@using System.Linq
+
+@{
+    bool daDangNhap =
+        !string.IsNullOrEmpty(Context.Session.GetString("Username"));
+
+    string controllerHienTai =
+        ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+
+    //Lay danh sach quyen cua nhan vien
+    var dsQuyen = (Context.Session.GetString("DanhSachQuyen") ?? "")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries)
+        .Select(byte.Parse)
+        .ToHashSet();
+
+    //Kiem tra co phai quan tri vien khong
+    bool laQuanTri = dsQuyen.Contains((byte)1);
+
+    //Khai bao menu va quyen truy cap
+    var menu = new (string Title,
+        (string Controller, string Label, byte[] Quyen)[] Items)[]
+    {
+        ("Quản lý sản phẩm", new[]
+        {
+            ("SanPhams", "Sản phẩm", new byte[] { 2 }),
+            ("NhomSPs", "Nhóm sản phẩm", new byte[] { 2, 6 }),
+            ("LoaiSPs", "Loại sản phẩm", new byte[] { 2, 6 }),
+            ("DonViTinhs", "Đơn vị tính", new byte[] { 2, 6 })
+        }),
+
+        ("Quản lý mua hàng", new[]
+        {
+            ("NhaCCs", "Nhà cung cấp", new byte[] { 4 }),
+            ("DonMHs", "Đơn mua hàng", new byte[] { 4 }),
+            ("CTMHs", "Chi tiết mua hàng", new byte[] { 4 })
+        }),
+
+        ("Quản lý bán hàng", new[]
+        {
+            ("KhachHangs", "Khách hàng", new byte[] { 5 }),
+            ("DonBHs", "Đơn bán hàng", new byte[] { 5 }),
+            ("CTBHs", "Chi tiết bán hàng", new byte[] { 5 })
+        }),
+
+        ("Quản lý nhân sự", new[]
+        {
+            ("NhanViens", "Nhân viên", new byte[] { 3 }),
+            ("PhongBans", "Phòng ban", new byte[] { 3 })
+        }),
+
+        ("Quản lý địa danh", new[]
+        {
+            ("Tinhs", "Tỉnh", new byte[] { 6 }),
+            ("XaPhuongs", "Xã phường", new byte[] { 6 })
+        }),
+
+        ("Quản trị hệ thống", new[]
+        {
+            ("Quyens", "Quyền", new byte[] { 1 }),
+            ("PhanQuyens", "Phân quyền", new byte[] { 1 })
+        })
+    };
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebQLBH</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/WebQLBH.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+</head>
+
+<body class="admin-page">
+
+    <div class="admin-shell">
+
+        @if (daDangNhap)
+        {
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-md-block">
+
+                <a class="sidebar-brand"
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+                    <strong>WebQLBH</strong>
+                    <small>ADMIN PANEL</small>
+                </a>
+
+                <div class="sidebar-menu">
+
+                    <a asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="admin-link @(controllerHienTai == "Dashboard" ? "active" : "")">
+                        Tổng quan
+                    </a>
+
+                    @foreach (var group in menu)
+                    {
+                        //Loc cac chuc nang nhan vien duoc phep truy cap
+                        var itemsDuocPhep = group.Items
+                            .Where(item =>
+                                laQuanTri ||
+                                item.Quyen.Any(q => dsQuyen.Contains(q)))
+                            .ToList();
+
+                        //Chi hien thi nhom menu neu co chuc nang duoc phep
+                        if (itemsDuocPhep.Count > 0)
+                        {
+                            <div class="menu-title">
+                                @group.Title
+                            </div>
+
+                            @foreach (var item in itemsDuocPhep)
+                            {
+                                <a asp-controller="@item.Controller"
+                                   asp-action="Index"
+                                   class="admin-link @(controllerHienTai == item.Controller ? "active" : "")">
+                                    @item.Label
+                                </a>
+                            }
+                        }
+                    }
+
+                </div>
+            </aside>
+        }
+
+        <div class="admin-main">
+
+            <header class="admin-navbar">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    @if (daDangNhap)
+                    {
+                        <button type="button"
+                                class="btn btn-outline-secondary d-md-none"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#adminSidebar"
+                                aria-controls="adminSidebar"
+                                aria-expanded="false"
+                                aria-label="Mở menu">
+                            ☰
+                        </button>
+                    }
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="navbar-home">
+                        Trang chủ
+                    </a>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                    @if (daDangNhap)
+                    {
+                        <span class="admin-username">
+                            Xin chào,
+                            <strong>
+                                @Context.Session.GetString("DisplayName")
+                            </strong>
+                        </span>
+
+                        <a asp-controller="Account"
+                           asp-action="DoiMatKhau"
+                           class="btn btn-outline-primary btn-sm">
+                            Đổi mật khẩu
+                        </a>
+
+                        <form asp-controller="Account"
+                              asp-action="Logout"
+                              method="post"
+                              class="m-0">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="btn btn-primary btn-sm">
+                            Đăng nhập
+                        </a>
+                    }
+                </div>
+
+            </header>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+
+            <footer class="admin-footer">
+                &copy; 2026 - WebQLBH
+                | Hệ thống quản lý bán hàng
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

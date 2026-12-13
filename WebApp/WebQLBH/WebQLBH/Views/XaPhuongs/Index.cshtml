@@ -1,0 +1,42 @@
+@model IEnumerable<WebQLBH.Models.XaPhuong>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TenXP)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tinh.TenTinh)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.TenXP)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Tinh.TenTinh)
+                </td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { MaXP = item.MaXP }) |
+                    @Html.ActionLink("Chi tiết", "Details", new { MaXP = item.MaXP }) |
+                    @Html.ActionLink("Xóa", "Delete", new { MaXP = item.MaXP })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

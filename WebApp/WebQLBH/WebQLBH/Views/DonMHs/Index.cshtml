@@ -1,0 +1,146 @@
+
+@model IEnumerable<WebQLBH.Models.DonMH>
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Danh sách đơn mua hàng";
+
+    var tongDon = Model?.Count() ?? 0;
+}
+
+<h1>Danh sách đơn mua hàng</h1>
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ThanhCong"]
+    </div>
+}
+
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Tạo đơn mua hàng
+    </a>
+</p>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover text-nowrap"
+           id="donMHTable"
+           data-pagination-table="true"
+           data-page-size="5"
+           data-pagination-info="donMHResultCount"
+           data-pagination-controls="donMHPagination"
+           data-pagination-label="đơn mua hàng">
+
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Ngày nhận hàng</th>
+                <th>Trạng thái</th>
+                <th>Nhân viên</th>
+                <th>Nhà cung cấp</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr data-page-item="true">
+
+                    <td>@item.MaDMH</td>
+
+                    <td>
+                        @item.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        @(item.NgayGiao?.ToString("dd/MM/yyyy HH:mm")
+                            ?? "Chưa nhận")
+                    </td>
+
+                    <td>
+                        @if (item.NgayGiao.HasValue)
+                        {
+                            <span class="badge bg-success">
+                                Đã nhận hàng
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Chờ nhận hàng
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        @item.NhanVien.HoNV @item.NhanVien.TenNV
+                    </td>
+
+                    <td>
+                        @item.NhaCC.TenNCC
+                    </td>
+
+                    <td>
+                        <div class="d-flex align-items-center gap-2 flex-nowrap">
+
+                            @Html.ActionLink(
+                                "Chi tiết",
+                                "Details",
+                                new { MaDMH = item.MaDMH },
+                                new { @class = "btn btn-sm btn-outline-info" })
+
+                            @Html.ActionLink(
+                                "Sửa",
+                                "Edit",
+                                new { MaDMH = item.MaDMH },
+                                new { @class = "btn btn-sm btn-outline-primary" })
+
+                            @Html.ActionLink(
+                                "Xóa",
+                                "Delete",
+                                new { MaDMH = item.MaDMH },
+                                new { @class = "btn btn-sm btn-outline-danger" })
+
+                        </div>
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Phân trang -->
+<div class="purchase-pagination-footer">
+
+    <span id="donMHResultCount">
+        Hiển thị @Math.Min(5, tongDon) / @tongDon đơn mua hàng
+    </span>
+
+    <nav aria-label="Phân trang đơn mua hàng">
+        <ul class="pagination purchase-pagination mb-0"
+            id="donMHPagination">
+        </ul>
+    </nav>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/table-pagination.js"
+            asp-append-version="true"></script>
+}
