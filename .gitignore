@@ -1,0 +1,40 @@
+
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local configuration / secrets
+appsettings.Development.json
+
+# SQL Server database files
+*.mdf
+*.ldf
+*.ndf
+
+# SQL Server backup files
+*.bak
+*.trn
+
+# Database credentials and local configuration
+appsettings.Development.json
