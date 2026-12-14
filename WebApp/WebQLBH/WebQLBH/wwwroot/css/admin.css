@@ -2002,3 +2002,183 @@ body.admin-page {
     font-weight: 700;
     overflow-wrap: anywhere;
 }
+
+.dm-table {
+    width: 100%;
+    min-width: 640px;
+}
+
+    .dm-table thead th {
+        padding: 15px 14px;
+        font-size: 13px;
+        font-weight: 650;
+        color: #344054;
+        background: #f8fafc;
+        white-space: nowrap;
+    }
+
+    .dm-table tbody td {
+        padding: 14px;
+        font-size: 14px;
+        color: #344054;
+        vertical-align: middle;
+    }
+
+    .dm-table tbody tr {
+        transition: background 0.15s ease;
+    }
+
+        .dm-table tbody tr:hover {
+            background: #f7faff;
+        }
+
+.dm-col-code {
+    width: 120px;
+}
+
+.dm-col-actions {
+    width: 240px;
+}
+
+.dm-code {
+    display: inline-block;
+    min-width: 44px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+}
+
+.dm-name {
+    color: #202b3c;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.dm-line {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.dm-sub {
+    display: block;
+    margin-top: 3px;
+    color: #8491a2;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dm-table td .btn {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* Khối nhận diện ở đầu trang Chi tiết và Xóa */
+
+.dm-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+}
+
+.dm-hero-avatar {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.dm-hero-info {
+    min-width: 0;
+}
+
+    .dm-hero-info h5 {
+        margin: 0 0 8px;
+        color: #263445;
+        font-size: 21px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+.dm-hero-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dm-hero-danger .dm-hero-avatar,
+.dm-hero-danger .dm-hero-tag {
+    background: #fef2f2;
+    color: #dc3545;
+}
+
+/* Ô thông tin (dùng chung cho trang Chi tiết và Xóa) */
+
+.dm-field,
+.sp-delete-field {
+    height: 100%;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+}
+
+.dm-field-label,
+.sp-delete-field-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #8491a2;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dm-field-value,
+.sp-delete-field-value {
+    display: block;
+    color: #263445;
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.dm-field-empty {
+    color: #98a2b3;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Bổ sung cho trang Xóa sản phẩm (cùng kiểu trang Chi tiết) */
+
+.sp-delete-description {
+    white-space: normal;
+}
+
+.sp-delete-description-text {
+    white-space: pre-line;
+}
+
+@media (max-width: 576px) {
+
+    .dm-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+}

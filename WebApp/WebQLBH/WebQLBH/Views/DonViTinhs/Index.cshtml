@@ -1,37 +1,209 @@
 @model IEnumerable<WebQLBH.Models.DonViTinh>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý đơn vị tính";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.DonViTinh>();
+
+    int tong = danhSach.Count;
 }
 
-<h1>Index</h1>
+<div class="sp-page">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.TenDVT)
-        </th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.TenDVT)
-            </td>
-            <td>
-                    @Html.ActionLink("Edit", "Edit", new { MaDVT = item.MaDVT }) |
-                    @Html.ActionLink("Details", "Details", new { MaDVT = item.MaDVT }) |
-                    @Html.ActionLink("Delete", "Delete", new { MaDVT = item.MaDVT })
-            </td>
-            <td>
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
 
-            </td>
-        </tr>
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">◎</span>
+            <h1>Quản lý đơn vị tính</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm đơn vị tính
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm -->
+            <div class="col-lg-9 col-md-8">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên đơn vị tính..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-4">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng đơn vị tính -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách đơn vị tính</h5>
+                <p>Thông tin các đơn vị tính hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong đơn vị tính
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="đơn vị tính">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="dm-col-code">Mã ĐVT</th>
+                        <th>Tên đơn vị tính</th>
+                        <th class="text-center dm-col-actions">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.TenDVT">
+
+                                <!-- Mã -->
+                                <td>
+                                    <span class="dm-code">@item.MaDVT</span>
+                                </td>
+
+                                <!-- Tên -->
+                                <td>
+                                    <div class="dm-name">
+                                        @item.TenDVT
+                                    </div>
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaDVT = item.MaDVT },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaDVT = item.MaDVT },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaDVT = item.MaDVT },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có đơn vị tính nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm đơn vị tính để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm đơn vị tính
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="3" class="text-center text-muted py-4">
+                            Không tìm thấy đơn vị tính phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong đơn vị tính
+            </span>
+
+            <nav aria-label="Phân trang đơn vị tính">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
 }
-    </tbody>
-</table>

@@ -1,31 +1,119 @@
 @model WebQLBH.Models.DonViTinh
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết đơn vị tính";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenDVT)
+        ? "?"
+        : char.ToUpper(Model.TenDVT.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>DonViTinh</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDVT)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaDVT)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenDVT)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenDVT)
-        </dd>
-        
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaDVT">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết đơn vị tính</h1>
+
+            <p>
+                Xem thông tin chi tiết của đơn vị tính trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin đơn vị tính</h5>
+                <p>Thông tin nhận diện và thuộc tính của đơn vị tính.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã ĐVT: @Model.MaDVT
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.TenDVT</h5>
+                    <span class="dm-hero-tag">Đơn vị tính</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Mã đơn vị tính
+                            </span>
+                            <span class="dm-field-value">
+                                @Model.MaDVT
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Tên đơn vị tính
+                            </span>
+                            <span class="dm-field-value">
+                                @Model.TenDVT
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaDVT="@Model.MaDVT"
+               class="btn btn-primary">
+                Chỉnh sửa đơn vị tính
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

@@ -1,42 +1,154 @@
 @model WebQLBH.Models.LoaiSP
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa loại sản phẩm";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenLSP)
+        ? "?"
+        : char.ToUpper(Model.TenLSP.Trim()[0]).ToString();
 }
 
-<h1>Delete</h1>
+<div class="sp-delete-page">
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>WebQLBH.Models.LoaiSP</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenLSP)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenLSP)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaNSP)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MaNSP)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhomSP.TenNSP)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NhomSP.TenNSP)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="MaLSP" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+    <!-- Tiêu đề -->
+    <div class="sp-delete-header">
+
+        <div>
+            <span class="sp-delete-subtitle">QUẢN LÝ SẢN PHẨM</span>
+
+            <h1>Xóa loại sản phẩm</h1>
+
+            <p>
+                Kiểm tra thông tin trước khi xác nhận xóa loại sản phẩm.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Khung xác nhận xóa -->
+    <div class="sp-delete-card">
+
+        <div class="sp-delete-card-header">
+
+            <div>
+                <h5>Thông tin loại sản phẩm</h5>
+                <p>Thông tin loại sản phẩm sẽ được xóa khỏi hệ thống.</p>
+            </div>
+
+            <span class="sp-delete-code">
+                Mã loại: @Model.MaLSP
+            </span>
+
+        </div>
+
+        <div class="sp-delete-card-body">
+
+            <!-- Cảnh báo -->
+            <div class="sp-delete-warning">
+
+                <div class="sp-delete-warning-icon">
+                    !
+                </div>
+
+                <div>
+                    <h6>Xác nhận xóa loại sản phẩm?</h6>
+
+                    <p>
+                        Bạn có chắc chắn muốn xóa loại sản phẩm này không?
+                        Loại sản phẩm đang có sản phẩm sẽ không thể xóa.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero dm-hero-danger">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.TenLSP</h5>
+                    <span class="dm-hero-tag">Nhóm: @(Model.NhomSP?.TenNSP ?? "Chưa có nhóm")</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Mã loại sản phẩm
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.MaLSP
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Tên loại sản phẩm
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.TenLSP
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Thuộc nhóm sản phẩm
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @(Model.NhomSP?.TenNSP ?? "Chưa có nhóm")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút xác nhận -->
+        <div class="sp-delete-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Hủy
+            </a>
+
+            <form asp-action="Delete">
+
+                <input type="hidden" asp-for="MaLSP" />
+
+                <button type="submit" class="btn btn-danger">
+                    Xác nhận xóa
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>

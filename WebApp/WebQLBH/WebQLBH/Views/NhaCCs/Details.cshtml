@@ -1,54 +1,177 @@
 @model WebQLBH.Models.NhaCC
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết nhà cung cấp";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenNCC)
+        ? "?"
+        : char.ToUpper(Model.TenNCC.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>NhaCC</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenNCC)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenNCC)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DienThoai)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DienThoai)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DiaChi)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DiaChi)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.TenXP)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-MaNCC="@Model?.MaNCC">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết nhà cung cấp</h1>
+
+            <p>
+                Xem thông tin chi tiết của nhà cung cấp trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin nhà cung cấp</h5>
+                <p>Thông tin nhận diện và thuộc tính của nhà cung cấp.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã NCC: @Model.MaNCC
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.TenNCC</h5>
+                    <span class="dm-hero-tag">Nhà cung cấp</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin liên hệ
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Tên nhà cung cấp
+                            </span>
+                            <span class="dm-field-value">
+                                @Model.TenNCC
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Điện thoại
+                            </span>
+                            <span class="dm-field-value @(string.IsNullOrWhiteSpace(Model.DienThoai) ? "dm-field-empty" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.DienThoai) ? "Chưa cập nhật" : Model.DienThoai)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Email
+                            </span>
+                            <span class="dm-field-value @(string.IsNullOrWhiteSpace(Model.Email) ? "dm-field-empty" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.Email) ? "Chưa cập nhật" : Model.Email)
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Địa chỉ
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Địa chỉ
+                            </span>
+                            <span class="dm-field-value">
+                                @Model.DiaChi
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Xã phường
+                            </span>
+                            <span class="dm-field-value">
+                                @(Model.XaPhuong?.TenXP ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Tỉnh / thành phố
+                            </span>
+                            <span class="dm-field-value">
+                                @(Model.XaPhuong?.Tinh?.TenTinh ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaNCC="@Model.MaNCC"
+               class="btn btn-primary">
+                Chỉnh sửa nhà cung cấp
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

@@ -1,34 +1,119 @@
 @model WebQLBH.Models.NhomSP
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa nhóm sản phẩm";
 }
 
-<h1>Edit</h1>
+<div class="sp-create-page">
 
-<h4>NhomSP</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MaNSP" />
-            <div class="form-group">
-                <label asp-for="TenNSP" class="control-label"></label>
-                <input asp-for="TenNSP" class="form-control" />
-                <span asp-validation-for="TenNSP" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
+
+        <div>
+
+            <h1>Chỉnh sửa nhóm sản phẩm</h1>
+
+            <p>
+                Cập nhật thông tin nhóm sản phẩm trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+    <!-- Form nhóm sản phẩm -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin nhóm sản phẩm</h5>
+                <p>Kiểm tra và cập nhật các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                CHỈNH SỬA
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <input type="hidden" asp-for="MaNSP" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin nhóm sản phẩm
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên nhóm sản phẩm -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenNSP"
+                                       class="control-label sp-create-field-label">
+                                    Tên nhóm sản phẩm
+                                </label>
+
+                                <input asp-for="TenNSP"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên nhóm sản phẩm..." />
+
+                                <small class="text-muted">
+                                    Tối đa 45 ký tự.
+                                </small>
+
+                                <span asp-validation-for="TenNSP"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

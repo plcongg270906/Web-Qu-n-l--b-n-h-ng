@@ -250,4 +250,5 @@ D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\2i47m
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\ax6zidxukv-{0}-ejxx8g2bi9-ejxx8g2bi9.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\dd5hlstros-{0}-01xv05vq5y-01xv05vq5y.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\WebQLBH.sourcelink.json
-D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\0bnizgx2u8-{0}-emckazyydg-emckazyydg.gz
+D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\wvukj5tygd-{0}-03p4jvzdn7-03p4jvzdn7.gz
+D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\0bnizgx2u8-{0}-rsj5yjfv88-rsj5yjfv88.gz

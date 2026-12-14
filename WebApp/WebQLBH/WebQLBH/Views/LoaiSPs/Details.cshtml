@@ -1,42 +1,130 @@
 @model WebQLBH.Models.LoaiSP
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết loại sản phẩm";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenLSP)
+        ? "?"
+        : char.ToUpper(Model.TenLSP.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>LoaiSP</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaLSP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaLSP)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenLSP)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenLSP)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaNSP)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MaNSP)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhomSP.TenNSP)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NhomSP.TenNSP)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaLSP">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết loại sản phẩm</h1>
+
+            <p>
+                Xem thông tin chi tiết của loại sản phẩm trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin loại sản phẩm</h5>
+                <p>Thông tin nhận diện và thuộc tính của loại sản phẩm.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã loại: @Model.MaLSP
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.TenLSP</h5>
+                    <span class="dm-hero-tag">Nhóm: @(Model.NhomSP?.TenNSP ?? "Chưa có nhóm")</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Mã loại sản phẩm
+                            </span>
+                            <span class="dm-field-value">
+                                @Model.MaLSP
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Tên loại sản phẩm
+                            </span>
+                            <span class="dm-field-value">
+                                @Model.TenLSP
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dm-field">
+                            <span class="dm-field-label">
+                                Thuộc nhóm sản phẩm
+                            </span>
+                            <span class="dm-field-value">
+                                @(Model.NhomSP?.TenNSP ?? "Chưa có nhóm")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaLSP="@Model.MaLSP"
+               class="btn btn-primary">
+                Chỉnh sửa loại sản phẩm
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

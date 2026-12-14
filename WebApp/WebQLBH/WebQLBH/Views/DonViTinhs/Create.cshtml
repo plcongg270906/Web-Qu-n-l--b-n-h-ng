@@ -1,30 +1,117 @@
 @model WebQLBH.Models.DonViTinh
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm đơn vị tính";
 }
 
-<h1>Create</h1>
+<div class="sp-create-page">
 
-<h4>DonViTinh</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
 
-            <div class="form-group">
-                <label asp-for="TenDVT" class="control-label"></label>
-                <input asp-for="TenDVT" class="form-control" />
-                <span asp-validation-for="TenDVT" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        <div>
+
+            <h1>Thêm đơn vị tính</h1>
+
+            <p>
+                Nhập thông tin để thêm đơn vị tính mới vào hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
+
+    <!-- Form đơn vị tính -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin đơn vị tính</h5>
+                <p>Vui lòng nhập đầy đủ các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                THÊM MỚI
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin đơn vị tính
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên đơn vị tính -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenDVT"
+                                       class="control-label sp-create-field-label">
+                                    Tên đơn vị tính
+                                </label>
+
+                                <input asp-for="TenDVT"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên đơn vị tính..." />
+
+                                <small class="text-muted">
+                                    Tối đa 20 ký tự.
+                                </small>
+
+                                <span asp-validation-for="TenDVT"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Thêm đơn vị tính
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

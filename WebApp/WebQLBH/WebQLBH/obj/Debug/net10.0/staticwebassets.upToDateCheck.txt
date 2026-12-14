@@ -27,6 +27,7 @@ wwwroot\images\products\samsung-galaxy-s26.jpg
 wwwroot\images\products\samsungs25.jpg
 wwwroot\images\products\tufa15.jpg
 wwwroot\images\products\zenbook.jpg
+wwwroot\js\danhmuc-index.js
 wwwroot\js\sanphams-create.js
 wwwroot\js\sanphams-edit.js
 wwwroot\js\sanphams-index.js
@@ -155,7 +156,8 @@ D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\site.js
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\favicon.ico
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\css\site.css
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\sanphams-index.js
-D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\css\admin.css
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\table-pagination.js
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\sanphams-create.js
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\sanphams-edit.js
+D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\danhmuc-index.js
+D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\css\admin.css

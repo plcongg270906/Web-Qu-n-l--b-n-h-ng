@@ -1,35 +1,209 @@
 @model IEnumerable<WebQLBH.Models.NhomSP>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý nhóm sản phẩm";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.NhomSP>();
+
+    int tong = danhSach.Count;
 }
 
-<h1>Index</h1>
+<div class="sp-page">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.TenNSP)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.TenNSP)
-            </td>
-            <td>
-                    @Html.ActionLink("Edit", "Edit", new { MaNSP = item.MaNSP }) |
-                    @Html.ActionLink("Details", "Details", new { MaNSP = item.MaNSP }) |
-                    @Html.ActionLink("Delete", "Delete", new { MaNSP = item.MaNSP })
-            </td>
-        </tr>
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
+
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">▣</span>
+            <h1>Quản lý nhóm sản phẩm</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm nhóm sản phẩm
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm -->
+            <div class="col-lg-9 col-md-8">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên nhóm sản phẩm..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-4">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng nhóm sản phẩm -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách nhóm sản phẩm</h5>
+                <p>Thông tin các nhóm sản phẩm hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong nhóm sản phẩm
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="nhóm sản phẩm">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="dm-col-code">Mã nhóm</th>
+                        <th>Tên nhóm sản phẩm</th>
+                        <th class="text-center dm-col-actions">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.TenNSP">
+
+                                <!-- Mã -->
+                                <td>
+                                    <span class="dm-code">@item.MaNSP</span>
+                                </td>
+
+                                <!-- Tên -->
+                                <td>
+                                    <div class="dm-name">
+                                        @item.TenNSP
+                                    </div>
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaNSP = item.MaNSP },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaNSP = item.MaNSP },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaNSP = item.MaNSP },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có nhóm sản phẩm nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm nhóm sản phẩm để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm nhóm sản phẩm
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="3" class="text-center text-muted py-4">
+                            Không tìm thấy nhóm sản phẩm phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong nhóm sản phẩm
+            </span>
+
+            <nav aria-label="Phân trang nhóm sản phẩm">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
 }
-    </tbody>
-</table>

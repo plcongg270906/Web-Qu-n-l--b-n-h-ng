@@ -1,41 +1,246 @@
 @model IEnumerable<WebQLBH.Models.LoaiSP>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý loại sản phẩm";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.LoaiSP>();
+
+    int tong = danhSach.Count;
+
+    var danhSachNhom = danhSach
+        .Select(x => x.NhomSP?.TenNSP)
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
 }
 
-<h1>Index</h1>
+<div class="sp-page">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.TenLSP)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NhomSP.TenNSP)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.TenLSP)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.NhomSP.TenNSP)
-            </td>
-            <td>
-                @Html.ActionLink("Sửa", "Edit", new { MaLSP = item.MaLSP}) |
-                @Html.ActionLink("Chi tiết", "Details", new { MaLSP = item.MaLSP }) |
-                @Html.ActionLink("Xóa", "Delete", new { MaLSP = item.MaLSP })
-            </td>
-        </tr>
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
+
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">◈</span>
+            <h1>Quản lý loại sản phẩm</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm loại sản phẩm
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm -->
+            <div class="col-lg-5 col-md-6">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên loại sản phẩm..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Phân loại -->
+            <div class="col-lg-4 col-md-6">
+
+                <label for="dmCategory" class="sp-filter-label">
+                    Phân loại (Nhóm sản phẩm)
+                </label>
+
+                <select id="dmCategory"
+                        class="form-select sp-filter-control">
+
+                    <option value="">Tất cả nhóm sản phẩm</option>
+
+                    @foreach (var ten in danhSachNhom)
+                    {
+                        <option value="@ten">
+                            @ten
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-12">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng loại sản phẩm -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách loại sản phẩm</h5>
+                <p>Thông tin các loại sản phẩm hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong loại sản phẩm
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="loại sản phẩm">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="dm-col-code">Mã loại</th>
+                        <th>Tên loại sản phẩm</th>
+                        <th>Nhóm sản phẩm</th>
+                        <th class="text-center dm-col-actions">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.TenLSP"
+                                data-category="@(item.NhomSP?.TenNSP)">
+
+                                <!-- Mã -->
+                                <td>
+                                    <span class="dm-code">@item.MaLSP</span>
+                                </td>
+
+                                <!-- Tên loại sản phẩm -->
+                                <td>
+                                    <div class="dm-name">
+                                        @item.TenLSP
+                                    </div>
+                                </td>
+
+                                <!-- Nhóm sản phẩm -->
+                                <td>
+                                    @(item.NhomSP?.TenNSP ?? "Chưa có nhóm")
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaLSP = item.MaLSP },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaLSP = item.MaLSP },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaLSP = item.MaLSP },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có loại sản phẩm nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm loại sản phẩm để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm loại sản phẩm
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="4" class="text-center text-muted py-4">
+                            Không tìm thấy loại sản phẩm phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong loại sản phẩm
+            </span>
+
+            <nav aria-label="Phân trang loại sản phẩm">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
 }
-    </tbody>
-</table>
