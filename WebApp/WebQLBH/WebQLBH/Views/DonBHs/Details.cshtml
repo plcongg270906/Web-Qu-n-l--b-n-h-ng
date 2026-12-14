@@ -1,74 +1,300 @@
-@model WebQLBH.Models.DonBH
+@model WebQLBH.Models.DonBHChiTietViewModel
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết đơn bán hàng";
+
+    bool daGiao = Model.DonBH.NgayGiao.HasValue;
 }
 
-<h1>Details</h1>
+<h1>Chi tiết đơn bán hàng</h1>
 
-<div>
-    <h4>DonBH</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDBH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaDBH)
-        </dd>
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ThanhCong"]
+    </div>
+}
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.NgayDat)
-        </dt>
-        <dd class="col-sm-10">
-            @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
-        </dd>
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.NgayGiao)
-        </dt>
-        <dd class="col-sm-10">
-            @(Model.NgayGiao?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa giao hàng")
-        </dd>
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Thông tin đơn bán hàng</h5>
+    </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DCGH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DCGH)
-        </dd>
+    <div class="card-body">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.TenXP)
-        </dd>
+        <dl class="row mb-0">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dd>
+            <dt class="col-sm-3">Mã đơn bán hàng</dt>
+            <dd class="col-sm-9">
+                @Model.DonBH.MaDBH
+            </dd>
 
-        <dt class="col-sm-2">
-            Họ tên nhân viên
-        </dt>
-        <dd class="col-sm-10">
-            @Model.NhanVien.HoNV @Model.NhanVien.TenNV
-        </dd>
+            <dt class="col-sm-3">Ngày đặt</dt>
+            <dd class="col-sm-9">
+                @Model.DonBH.NgayDat.ToString("dd/MM/yyyy HH:mm")
+            </dd>
 
-        <dt class="col-sm-2">
-            Họ tên khách hàng
-        </dt>
-        <dd class="col-sm-10">
-            @Model.KhachHang.HoKH @Model.KhachHang.TenKH
-        </dd>
-    </dl>
+            <dt class="col-sm-3">Ngày giao hàng</dt>
+            <dd class="col-sm-9">
+                @(Model.DonBH.NgayGiao?.ToString("dd/MM/yyyy HH:mm")
+                    ?? "Chưa giao hàng")
+            </dd>
+
+            <dt class="col-sm-3">Nhân viên</dt>
+            <dd class="col-sm-9">
+                @Model.DonBH.NhanVien.HoNV
+                @Model.DonBH.NhanVien.TenNV
+            </dd>
+
+            <dt class="col-sm-3">Khách hàng</dt>
+            <dd class="col-sm-9">
+                @Model.DonBH.KhachHang.HoKH
+                @Model.DonBH.KhachHang.TenKH
+            </dd>
+
+            <dt class="col-sm-3">Địa chỉ giao hàng</dt>
+            <dd class="col-sm-9">
+                @Model.DonBH.DCGH,
+                @Model.DonBH.XaPhuong.TenXP,
+                @Model.DonBH.XaPhuong.Tinh.TenTinh
+            </dd>
+
+            <dt class="col-sm-3">Trạng thái</dt>
+            <dd class="col-sm-9">
+                @if (daGiao)
+                {
+                    <span class="badge bg-success">
+                        Đã giao hàng
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">
+                        Chờ giao hàng
+                    </span>
+                }
+            </dd>
+
+        </dl>
+    </div>
 </div>
 
-<div>
-    <a asp-action="Edit" asp-route-MaDBH="@Model?.MaDBH">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h4>Danh sách sản phẩm bán</h4>
+
+    @if (!daGiao)
+    {
+        <a asp-controller="CTBHs"
+           asp-action="Create"
+           asp-route-MaDBH="@Model.DonBH.MaDBH"
+           class="btn btn-primary">
+            Thêm sản phẩm
+        </a>
+    }
+
+</div>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover text-nowrap">
+
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Mã sản phẩm</th>
+                <th>Tên sản phẩm</th>
+                <th>Số lượng bán</th>
+                <th>Đơn giá bán</th>
+                <th>Thành tiền</th>
+                @if (!daGiao)
+                {
+                    <th>Thao tác</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model.ChiTietDonBH.Count > 0)
+            {
+                int stt = 1;
+
+                @foreach (var item in Model.ChiTietDonBH)
+                {
+                    <tr>
+                        <td>@stt</td>
+
+                        <td>@item.MaSP</td>
+
+                        <td>@item.SanPham.TenSP</td>
+
+                        <td>@item.SLB</td>
+
+                        <td>@item.DGB.ToString("N0") đ</td>
+
+                        <td>
+                            @((item.SLB * item.DGB).ToString("N0")) đ
+                        </td>
+
+                        @if (!daGiao)
+                        {
+                            <td>
+                                <div class="d-flex align-items-center gap-2 flex-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        "CTBHs",
+                                        new
+                                        {
+                                            MaDBH = item.MaDBH,
+                                            MaSP = item.MaSP
+                                        },
+                                        new { @class = "btn btn-sm btn-outline-primary" }
+                                    )
+
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        "CTBHs",
+                                        new
+                                        {
+                                            MaDBH = item.MaDBH,
+                                            MaSP = item.MaSP
+                                        },
+                                        new { @class = "btn btn-sm btn-outline-danger" }
+                                    )
+
+                                </div>
+                            </td>
+                        }
+                    </tr>
+
+                    stt++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="@(daGiao ? 6 : 7)"
+                        class="text-center text-muted">
+                        Đơn bán hàng chưa có sản phẩm.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@* TỔNG TIỀN ĐƠN BÁN HÀNG *@
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-3">
+
+            <div>
+                <div class="text-muted mb-1">
+                    Tổng tiền đơn bán hàng
+                </div>
+
+                <div class="fs-3 fw-bold text-primary">
+                    @Model.TongTien.ToString("N0") đ
+                </div>
+            </div>
+
+            <span class="badge bg-light text-dark border p-2">
+                @Model.ChiTietDonBH.Count sản phẩm
+            </span>
+
+        </div>
+
+    </div>
+</div>
+
+
+@* THÔNG BÁO KHI ĐƠN CHƯA CÓ SẢN PHẨM *@
+
+@if (!daGiao && Model.ChiTietDonBH.Count == 0)
+{
+    <div class="alert alert-info mt-4 mb-0">
+
+        <strong>Đơn bán hàng chưa có sản phẩm.</strong>
+
+        <div class="small mt-1">
+            Hãy thêm ít nhất một sản phẩm trước khi xác nhận giao hàng.
+        </div>
+
+    </div>
+}
+
+
+@* NHÓM NÚT THAO TÁC *@
+
+<div class="d-flex justify-content-between
+    align-items-center flex-wrap gap-3 mt-4">
+
+    @* NÚT QUAY LẠI *@
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+        Quay lại danh sách
+    </a>
+
+    @* CÁC NÚT XỬ LÝ ĐƠN HÀNG *@
+
+    <div class="d-flex flex-wrap gap-2">
+
+        @if (!daGiao)
+        {
+            <a asp-action="Edit"
+               asp-route-MaDBH="@Model.DonBH.MaDBH"
+               class="btn btn-outline-primary">
+                Sửa thông tin đơn
+            </a>
+
+            @if (Model.ChiTietDonBH.Count > 0)
+            {
+                <form asp-action="XacNhanGiao"
+                      method="post"
+                      class="m-0"
+                      onsubmit="return confirm('Bạn xác nhận đã giao đầy đủ hàng cho khách?');">
+
+                    <input type="hidden"
+                           name="MaDBH"
+                           value="@Model.DonBH.MaDBH" />
+
+                    <input type="hidden"
+                           name="veChiTiet"
+                           value="true" />
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Xác nhận giao hàng
+                    </button>
+
+                </form>
+            }
+        }
+        else
+        {
+            <span class="badge bg-success d-flex align-items-center p-2">
+                Đơn hàng đã được giao
+            </span>
+        }
+
+    </div>
+
 </div>

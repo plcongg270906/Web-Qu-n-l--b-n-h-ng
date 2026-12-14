@@ -1,77 +1,199 @@
 @model WebQLBH.Models.DonBH
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa đơn bán hàng";
 }
 
-<h1>Delete</h1>
+<div class="mb-4">
 
-<h3>Are you sure you want to delete this?</h3>
+    <h1 class="dashboard-title">
+        Xóa đơn bán hàng
+    </h1>
 
-<div>
-    <h4>DonBH</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDBH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaDBH)
-        </dd>
+    <p class="dashboard-subtitle">
+        Kiểm tra thông tin đơn hàng trước khi xác nhận xóa.
+    </p>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.NgayDat)
-        </dt>
-        <dd class="col-sm-10">
-            @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
-        </dd>
+</div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.NgayGiao)
-        </dt>
-        <dd class="col-sm-10">
-            @(Model.NgayGiao?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa giao hàng")
-        </dd>
+<div class="row justify-content-center">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DCGH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DCGH)
-        </dd>
+    <div class="col-12 col-xl-9">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.TenXP)
-        </dd>
+        <div class="dashboard-panel">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dd>
+            @* CẢNH BÁO XÓA *@
 
-        <dt class="col-sm-2">
-            Họ tên nhân viên
-        </dt>
-        <dd class="col-sm-10">
-            @Model.NhanVien.HoNV @Model.NhanVien.TenNV
-        </dd>
+            <div class="alert alert-danger d-flex gap-3">
 
-        <dt class="col-sm-2">
-            Họ tên khách hàng
-        </dt>
-        <dd class="col-sm-10">
-            @Model.KhachHang.HoKH @Model.KhachHang.TenKH
-        </dd>
-    </dl>
+                <div class="fs-4">
+                    ⚠
+                </div>
 
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="MaDBH" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+                <div>
+
+                    <h5 class="alert-heading mb-1">
+                        Xác nhận xóa đơn bán hàng?
+                    </h5>
+
+                    <p class="mb-0">
+                        Bạn đang chuẩn bị xóa đơn bán hàng này.
+                        Thao tác sau khi thực hiện sẽ không thể hoàn tác.
+                    </p>
+
+                </div>
+
+            </div>
+
+            @* THÔNG TIN ĐƠN HÀNG *@
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin đơn bán hàng
+                </h5>
+
+                <span class="badge bg-warning text-dark p-2">
+                    Chờ giao hàng
+                </span>
+
+            </div>
+
+            <div class="bg-light rounded p-4 mb-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã đơn bán hàng
+                        </div>
+
+                        <div class="fs-4 fw-bold text-primary">
+                            #@Model.MaDBH.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Ngày đặt
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Nhân viên phụ trách
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.NhanVien.HoNV
+                            @Model.NhanVien.TenNV
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Khách hàng
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.KhachHang.HoKH
+                            @Model.KhachHang.TenKH
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Địa chỉ giao hàng
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.DCGH,
+                            @Model.XaPhuong.TenXP,
+                            @Model.XaPhuong.Tinh.TenTinh
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Ngày giao hàng
+                        </div>
+
+                        <div class="fw-semibold">
+                            @(Model.NgayGiao?.ToString("dd/MM/yyyy HH:mm")
+                                ?? "Chưa giao hàng")
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="alert alert-warning">
+
+                <strong>Lưu ý trước khi xóa:</strong>
+
+                <ul class="mb-0 mt-2">
+
+                    <li>
+                        Chỉ được xóa đơn bán hàng chưa giao hàng.
+                    </li>
+
+                    <li>
+                        Đơn đã có sản phẩm chi tiết không được xóa
+                        theo quy định hiện tại của hệ thống.
+                    </li>
+
+                    <li>
+                        Hãy kiểm tra mã đơn và khách hàng trước khi
+                        xác nhận.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            @* NÚT XÁC NHẬN *@
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="MaDBH" />
+
+                <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mt-4">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Hủy và quay lại
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-danger px-4">
+                        Xác nhận xóa đơn
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>

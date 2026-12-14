@@ -1,65 +1,204 @@
-﻿@model WebQLBH.Models.CTBH
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa chi tiết bán hàng";
 }
 
-<h1>Delete</h1>
+<div class="mb-4">
 
-<h3>Are you sure you want to delete this?</h3>
+    <h1 class="dashboard-title">
+        Xóa chi tiết bán hàng
+    </h1>
 
-<div>
-    <h4>CTBH</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDBH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaDBH)
-        </dd>
+    <p class="dashboard-subtitle">
+        Kiểm tra thông tin sản phẩm trước khi xóa khỏi đơn bán hàng.
+    </p>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaSP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaSP)
-        </dd>
+</div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SanPham.TenSP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SanPham.TenSP)
-        </dd>
+<div class="row justify-content-center">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SLB)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SLB)
-        </dd>
+    <div class="col-12 col-xl-9">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DGB)
-        </dt>
-        <dd class="col-sm-10">
-            @Model.DGB.ToString("N0") đ
-        </dd>
+        <div class="dashboard-panel">
 
-        <dt class="col-sm-2">
-            Thành tiền
-        </dt>
-        <dd class="col-sm-10">
-            @((Model.SLB * Model.DGB).ToString("N0")) đ
-        </dd>
-    </dl>
+            @* CẢNH BÁO *@
 
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="MaDBH" />
-        <input type="hidden" asp-for="MaSP" />
+            <div class="alert alert-danger">
 
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+                <h5 class="alert-heading">
+                    Xác nhận xóa sản phẩm?
+                </h5>
+
+                <p class="mb-0">
+                    Bạn đang thực hiện xóa sản phẩm khỏi đơn bán hàng.
+                    Thao tác này không thể hoàn tác.
+                </p>
+
+            </div>
+
+            @* THÔNG TIN ĐƠN HÀNG *@
+
+            <h5 class="panel-title mt-4">
+                Thông tin đơn bán hàng
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        Mã đơn bán hàng
+                    </div>
+
+                    <div class="fw-semibold text-primary fs-5">
+                        #@Model.MaDBH.Trim()
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="text-muted small">
+                        Trạng thái đơn
+                    </div>
+
+                    <span class="badge bg-warning text-dark">
+                        Chờ giao hàng
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            @* THÔNG TIN SẢN PHẨM *@
+
+            <h5 class="panel-title mt-4">
+                Thông tin sản phẩm cần xóa
+            </h5>
+
+            <div class="bg-light rounded p-3 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.MaSP.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Tên sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.SanPham.TenSP
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* THÔNG TIN SỐ LƯỢNG VÀ GIÁ *@
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Số lượng bán</th>
+                            <th>Đơn giá bán</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+
+                            <td class="fw-semibold">
+                                @Model.SLB
+                            </td>
+
+                            <td>
+                                @Model.DGB.ToString("N0") đ
+                            </td>
+
+                            <td class="fw-semibold text-primary">
+                                @((Model.SLB * Model.DGB).ToString("N0")) đ
+                            </td>
+
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="alert alert-warning mt-4">
+
+                <strong>Lưu ý:</strong>
+
+                <ul class="mb-0 mt-2">
+
+                    <li>
+                        Chỉ xóa dòng chi tiết sản phẩm này,
+                        không xóa toàn bộ đơn bán hàng.
+                    </li>
+
+                    <li>
+                        Tổng tiền đơn bán hàng sẽ giảm tương ứng,
+                        số lượng sản phẩm được trả lại tồn kho.
+                    </li>
+
+                    <li>
+                        Sau khi xóa, bạn sẽ quay lại chi tiết đơn bán hàng.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            @* NÚT XÓA VÀ HỦY *@
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="MaDBH" />
+
+                <input type="hidden" asp-for="MaSP" />
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Xác nhận xóa sản phẩm
+                    </button>
+
+                    <a asp-controller="DonBHs"
+                       asp-action="Details"
+                       asp-route-MaDBH="@Model.MaDBH"
+                       class="btn btn-outline-secondary">
+                        Hủy và quay lại chi tiết đơn hàng
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>

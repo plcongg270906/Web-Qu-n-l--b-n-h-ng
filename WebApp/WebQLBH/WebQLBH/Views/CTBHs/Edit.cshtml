@@ -1,56 +1,211 @@
-﻿@model WebQLBH.Models.CTBH
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa chi tiết bán hàng";
+
+    // Số lượng tối đa có thể bán (tồn kho cộng lại số lượng đang giữ)
+    int conBan = (int)ViewBag.ConBan;
+    int toiDa = Math.Max(1, Math.Min(255, conBan));
 }
 
-<h1>Edit</h1>
+<div class="mb-4">
 
-<h4>CTBH</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <h1 class="dashboard-title">
+        Chỉnh sửa chi tiết bán hàng
+    </h1>
 
-            <input type="hidden" asp-for="MaDBH" />
-            <input type="hidden" asp-for="MaSP" />
+    <p class="dashboard-subtitle">
+        Cập nhật số lượng và đơn giá của sản phẩm trong đơn bán hàng.
+    </p>
 
-            <div class="form-group">
-                <label>Đơn bán hàng</label>
-                <p>@Model.MaDBH</p>
-            </div>
-
-            <div class="form-group">
-                <label>Sản phẩm</label>
-                <p>@Model.SanPham.TenSP</p>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="SLB" class="control-label"></label>
-                <input asp-for="SLB" class="form-control" />
-                <span asp-validation-for="SLB" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="DGB" class="control-label"></label>
-                <input asp-for="DGB" class="form-control" />
-                <span asp-validation-for="DGB" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
+
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin chi tiết
+                </h5>
+
+                <span class="badge bg-warning text-dark">
+                    Chỉnh sửa
+                </span>
+
+            </div>
+
+            @* THÔNG TIN ĐƠN BÁN HÀNG *@
+
+            <div class="p-3 rounded bg-light mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã đơn bán hàng
+                        </div>
+
+                        <div class="fw-semibold text-primary">
+                            #@Model.MaDBH.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã sản phẩm
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.MaSP.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="text-muted small mb-1">
+                            Tên sản phẩm
+                        </div>
+
+                        <div class="fw-semibold fs-5">
+                            @Model.SanPham.TenSP
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* FORM CHỈNH SỬA *@
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="MaDBH" />
+
+                <input type="hidden" asp-for="MaSP" />
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="SLB"
+                               class="form-label fw-semibold">
+                            Số lượng bán
+                        </label>
+
+                        <input asp-for="SLB"
+                               type="number"
+                               min="1"
+                               max="@toiDa"
+                               step="1"
+                               class="form-control form-control-lg" />
+
+                        <span asp-validation-for="SLB"
+                              class="text-danger"></span>
+
+                        <div class="form-text">
+                            Có thể bán tối đa @conBan sản phẩm (tính cả
+                            số lượng đang giữ trong đơn này).
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DGB"
+                               class="form-label fw-semibold">
+                            Đơn giá bán (đ)
+                        </label>
+
+                        <input asp-for="DGB"
+                               type="number"
+                               asp-format="{0:0.####}"
+                               min="0"
+                               step="0.0001"
+                               class="form-control form-control-lg" />
+
+                        <span asp-validation-for="DGB"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                @* XEM TRƯỚC THÀNH TIỀN *@
+
+                <div class="bg-light rounded p-3 mt-4">
+
+                    <div class="text-muted small mb-1">
+                        Thành tiền tạm tính
+                    </div>
+
+                    <div class="fs-3 fw-bold text-primary"
+                         id="thanhTienTamTinh">
+                        @((Model.SLB * Model.DGB).ToString("N0")) đ
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info mt-4 mb-4">
+
+                    <strong>Lưu ý:</strong>
+
+                    Chỉ được chỉnh sửa số lượng và đơn giá bán.
+                    Mã đơn bán hàng và sản phẩm không thể thay đổi.
+
+                </div>
+
+                @* CÁC NÚT CHỨC NĂNG *@
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Lưu thay đổi
+                    </button>
+
+                    <a asp-controller="DonBHs"
+                       asp-action="Details"
+                       asp-route-MaDBH="@Model.MaDBH"
+                       class="btn btn-outline-secondary">
+                        Quay lại chi tiết đơn bán hàng
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {
+
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script src="~/js/ctbh-edit.js" asp-append-version="true"></script>
+
 }

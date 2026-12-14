@@ -1,67 +1,276 @@
-﻿@model IEnumerable<WebQLBH.Models.CTBH>
+@model IEnumerable<WebQLBH.Models.CTBH>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Chi tiết bán hàng";
+
+    var dsCTBH = Model.ToList();
+
+    int tongDong = dsCTBH.Count;
+
+    int soSanPham = dsCTBH
+        .Select(x => x.MaSP)
+        .Distinct()
+        .Count();
+
+    int tongSoLuong = dsCTBH.Sum(x => (int)x.SLB);
+
+    decimal tongTien = dsCTBH.Sum(
+        x => (decimal)x.SLB * x.DGB);
+}
+<div class="ctmh-index-page">
+<div class="d-flex justify-content-between align-items-center
+    flex-wrap gap-3 mb-4">
+
+    <div>
+        <h1 class="dashboard-title"><i class="bi bi-list-check text-primary me-2"></i>Chi tiết bán hàng</h1>
+
+        <p class="dashboard-subtitle mb-0">
+            Quản lý danh sách sản phẩm trong các đơn bán hàng.
+        </p>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+
+        <a asp-controller="DonBHs"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Danh sách đơn bán hàng
+        </a>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            Thêm chi tiết bán hàng
+        </a>
+
+    </div>
+
+</div>
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ThanhCong"]
+    </div>
 }
 
-<h1>Index</h1>
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+@* CÁC THẺ THỐNG KÊ *@
 
-<div class="table-responsive">
-    <table class="table text-nowrap">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaDBH)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaSP)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.SanPham.TenSP)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.SLB)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.DGB)
-                </th>
-                <th>Thành tiền</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(model => item.MaDBH)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.MaSP)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.SanPham.TenSP)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.SLB)
-                    </td>
-                    <td>
-                        @item.DGB.ToString("N0") đ
-                    </td>
-                    <td>
-                        @((item.SLB * item.DGB).ToString("N0")) đ
-                    </td>
-                    <td>
-                        @Html.ActionLink("Sửa", "Edit", new { MaDBH = item.MaDBH, MaSP = item.MaSP }) |
-                        @Html.ActionLink("Chi tiết", "Details", new { MaDBH = item.MaDBH, MaSP = item.MaSP }) |
-                        @Html.ActionLink("Xóa", "Delete", new { MaDBH = item.MaDBH, MaSP = item.MaSP })
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-blue">
+            <div class="stat-label">Tổng số dòng chi tiết</div>
+
+            <div class="stat-value text-primary">
+                @tongDong
+            </div>
+
+            <span class="stat-link">Chi tiết bán hàng</span>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-green">
+            <div class="stat-label">Số loại sản phẩm</div>
+
+            <div class="stat-value text-success">
+                @soSanPham
+            </div>
+
+            <span class="stat-link">Sản phẩm đã bán</span>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-orange">
+            <div class="stat-label">Tổng số lượng bán</div>
+
+            <div class="stat-value" style="color:#d97706">
+                @tongSoLuong
+            </div>
+
+            <span class="stat-link">Tổng sản phẩm</span>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card stat-purple">
+            <div class="stat-label">Tổng giá trị bán</div>
+
+            <div class="stat-value"
+                 style="color:#7c3aed;font-size:25px">
+                @tongTien.ToString("N0") đ
+            </div>
+
+            <span class="stat-link">Tổng tiền các chi tiết</span>
+        </div>
+    </div>
+
 </div>
+
+@* BẢNG CHI TIẾT BÁN HÀNG *@
+
+<div class="dashboard-panel">
+
+    <h5 class="panel-title">
+        Danh sách sản phẩm đã bán
+    </h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover
+            align-middle text-nowrap"
+               id="ctBHTable"
+               data-pagination-table="true"
+               data-page-size="5"
+               data-pagination-info="ctBHResultCount"
+               data-pagination-controls="ctBHPagination"
+               data-pagination-label="chi tiết bán hàng">
+
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Mã đơn bán hàng</th>
+                    <th>Mã sản phẩm</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Số lượng bán</th>
+                    <th>Đơn giá bán</th>
+                    <th>Thành tiền</th>
+                    <th>Trạng thái đơn</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (dsCTBH.Count > 0)
+                {
+                    int stt = 1;
+
+                    @foreach (var item in dsCTBH)
+                    {
+                        bool daGiao = item.DonBH?.NgayGiao.HasValue == true;
+
+                        <tr data-page-item="true">
+
+                            <td>@stt</td>
+
+                            <td>
+                                <a asp-controller="DonBHs"
+                                   asp-action="Details"
+                                   asp-route-MaDBH="@item.MaDBH"
+                                   class="fw-semibold text-decoration-none">
+                                    #@item.MaDBH.Trim()
+                                </a>
+                            </td>
+
+                            <td>@item.MaSP.Trim()</td>
+
+                            <td class="fw-semibold">
+                                @item.SanPham.TenSP
+                            </td>
+
+                            <td>
+                                @item.SLB
+                            </td>
+
+                            <td>
+                                @item.DGB.ToString("N0") đ
+                            </td>
+
+                            <td class="fw-semibold text-primary">
+                                @((item.SLB * item.DGB).ToString("N0")) đ
+                            </td>
+
+                            <td>
+                                @if (daGiao)
+                                {
+                                    <span class="badge bg-success">
+                                        Đã giao hàng
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Chờ giao hàng
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-2 flex-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaDBH = item.MaDBH, MaSP = item.MaSP },
+                                        new { @class = "btn btn-sm btn-outline-info" })
+
+                                    @if (!daGiao)
+                                    {
+                                        @Html.ActionLink(
+                                            "Sửa",
+                                            "Edit",
+                                            new { MaDBH = item.MaDBH, MaSP = item.MaSP },
+                                            new { @class = "btn btn-sm btn-outline-primary" })
+
+                                        @Html.ActionLink(
+                                            "Xóa",
+                                            "Delete",
+                                            new { MaDBH = item.MaDBH, MaSP = item.MaSP },
+                                            new { @class = "btn btn-sm btn-outline-danger" })
+                                    }
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        stt++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9"
+                            class="text-center text-muted py-4">
+                            Chưa có dữ liệu chi tiết bán hàng.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Phân trang -->
+    <div class="purchase-pagination-footer">
+
+        <span id="ctBHResultCount">
+            Hiển thị @Math.Min(5, tongDong) / @tongDong chi tiết bán hàng
+        </span>
+
+        <nav aria-label="Phân trang chi tiết bán hàng">
+            <ul class="pagination purchase-pagination mb-0"
+                id="ctBHPagination">
+            </ul>
+        </nav>
+
+    </div>
+
+</div>
+</div>
+@section Scripts {
+    <script src="~/js/table-pagination.js"
+            asp-append-version="true"></script>
+}

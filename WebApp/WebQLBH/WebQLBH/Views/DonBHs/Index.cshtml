@@ -1,95 +1,172 @@
 @model IEnumerable<WebQLBH.Models.DonBH>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Danh sách đơn bán hàng";
+
+    var tongDon = Model?.Count() ?? 0;
 }
 
-<h1>Index</h1>
+<h1><i class="bi bi-receipt text-primary me-2"></i>Danh sách đơn bán hàng</h1>
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ThanhCong"]
+    </div>
+}
+
+@if (TempData["ThatBai"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ThatBai"]
+    </div>
+}
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-primary">
+        Tạo đơn bán hàng
+    </a>
 </p>
 
 <div class="table-responsive">
-    <table class="table text-nowrap">
+
+    <table class="table table-bordered table-hover text-nowrap"
+           id="donBHTable"
+           data-pagination-table="true"
+           data-page-size="5"
+           data-pagination-info="donBHResultCount"
+           data-pagination-controls="donBHPagination"
+           data-pagination-label="đơn bán hàng">
+
         <thead>
             <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaDBH)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.NgayDat)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.NgayGiao)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.DCGH)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaXP)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaNV)
-                </th>
-                <th>Họ tên nhân viên</th>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaKH)
-                </th>
-                <th>Họ tên khách hàng</th>
-                <th></th>
+                <th>Mã đơn</th>
+                <th>Ngày đặt</th>
+                <th>Ngày giao hàng</th>
+                <th>Trạng thái</th>
+                <th>Nhân viên</th>
+                <th>Khách hàng</th>
+                <th>Địa chỉ giao hàng</th>
+                <th>Thao tác</th>
             </tr>
         </thead>
+
         <tbody>
+
             @foreach (var item in Model)
             {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(model => item.MaDBH)
-                    </td>
+                <tr data-page-item="true">
+
+                    <td>@item.MaDBH</td>
+
                     <td>
                         @item.NgayDat.ToString("dd/MM/yyyy HH:mm")
                     </td>
+
                     <td>
-                        @(item.NgayGiao?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa giao hàng")
+                        @(item.NgayGiao?.ToString("dd/MM/yyyy HH:mm")
+                            ?? "Chưa giao")
                     </td>
+
                     <td>
-                        @Html.DisplayFor(model => item.DCGH)
+                        @if (item.NgayGiao.HasValue)
+                        {
+                            <span class="badge bg-success">
+                                Đã giao hàng
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Chờ giao hàng
+                            </span>
+                        }
                     </td>
-                    <td>
-                        @Html.DisplayFor(model => item.MaXP)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.XaPhuong.TenXP)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.XaPhuong.Tinh.TenTinh)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.MaNV)
-                    </td>
+
                     <td>
                         @item.NhanVien.HoNV @item.NhanVien.TenNV
                     </td>
-                    <td>
-                        @Html.DisplayFor(model => item.MaKH)
-                    </td>
+
                     <td>
                         @item.KhachHang.HoKH @item.KhachHang.TenKH
                     </td>
+
                     <td>
-                        @Html.ActionLink("Sửa", "Edit", new { MaDBH = item.MaDBH }) |
-                        @Html.ActionLink("Chi tiết", "Details", new { MaDBH = item.MaDBH }) |
-                        @Html.ActionLink("Xóa", "Delete", new { MaDBH = item.MaDBH })
+                        <div>@item.DCGH</div>
+                        <div class="small text-muted">
+                            @item.XaPhuong.TenXP, @item.XaPhuong.Tinh.TenTinh
+                        </div>
                     </td>
+
+                    <td>
+                        <div class="d-flex align-items-center gap-2 flex-nowrap">
+
+                            @Html.ActionLink(
+                                "Chi tiết",
+                                "Details",
+                                new { MaDBH = item.MaDBH },
+                                new { @class = "btn btn-sm btn-outline-info" })
+
+                            @if (!item.NgayGiao.HasValue)
+                            {
+                                @Html.ActionLink(
+                                    "Sửa",
+                                    "Edit",
+                                    new { MaDBH = item.MaDBH },
+                                    new { @class = "btn btn-sm btn-outline-primary" })
+
+                                @Html.ActionLink(
+                                    "Xóa",
+                                    "Delete",
+                                    new { MaDBH = item.MaDBH },
+                                    new { @class = "btn btn-sm btn-outline-danger" })
+
+                                <form asp-action="XacNhanGiao"
+                                      method="post"
+                                      class="m-0"
+                                      onsubmit="return confirm('Bạn xác nhận đã giao đơn hàng này cho khách?');">
+
+                                    <input type="hidden"
+                                           name="MaDBH"
+                                           value="@item.MaDBH" />
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-success">
+                                        Xác nhận giao
+                                    </button>
+
+                                </form>
+                            }
+
+                        </div>
+                    </td>
+
                 </tr>
             }
+
         </tbody>
+
     </table>
+
 </div>
+
+<!-- Phân trang -->
+<div class="purchase-pagination-footer">
+
+    <span id="donBHResultCount">
+        Hiển thị @Math.Min(5, tongDon) / @tongDon đơn bán hàng
+    </span>
+
+    <nav aria-label="Phân trang đơn bán hàng">
+        <ul class="pagination purchase-pagination mb-0"
+            id="donBHPagination">
+        </ul>
+    </nav>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/table-pagination.js"
+            asp-append-version="true"></script>
+}

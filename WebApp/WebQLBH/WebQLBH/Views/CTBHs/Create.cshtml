@@ -1,53 +1,242 @@
-﻿@model WebQLBH.Models.CTBH
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm sản phẩm bán hàng";
 }
 
-<h1>Create</h1>
+<div class="mb-4">
 
-<h4>CTBH</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <h1 class="dashboard-title">
+        Thêm sản phẩm bán hàng
+    </h1>
 
-            <div class="form-group">
-                <label>Đơn bán hàng</label>
-                <select asp-for="MaDBH" asp-items="ViewBag.DonBHs"></select>
-            </div>
+    <p class="dashboard-subtitle">
+        Chọn đơn bán hàng và sản phẩm cần bán cho khách hàng.
+    </p>
 
-            <div class="form-group">
-                <label>Sản phẩm</label>
-                <select asp-for="MaSP" asp-items="ViewBag.SanPhams"></select>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="SLB" class="control-label"></label>
-                <input asp-for="SLB" class="form-control" />
-                <span asp-validation-for="SLB" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="DGB" class="control-label"></label>
-                <input asp-for="DGB" class="form-control" />
-                <span asp-validation-for="DGB" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin chi tiết bán hàng
+                </h5>
+
+                <span class="badge bg-primary p-2">
+                    Thêm sản phẩm
+                </span>
+
+            </div>
+
+            @if (TempData["ThatBai"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ThatBai"]
+                </div>
+            }
+
+            <div class="alert alert-info mb-4">
+
+                <strong>Hướng dẫn:</strong>
+
+                <div class="small mt-1">
+                    Chọn đơn bán hàng chưa giao, sau đó chọn sản phẩm
+                    và nhập số lượng bán. Đơn giá được tự điền theo giá
+                    niêm yết của sản phẩm, bạn có thể sửa lại nếu muốn
+                    giảm giá. Số lượng bán không được vượt tồn kho.
+                </div>
+
+            </div>
+
+            <form asp-action="Create"
+                  method="post"
+                  data-gia="@ViewBag.GiaSP">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                @* THÔNG TIN ĐƠN BÁN HÀNG *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin đơn bán hàng
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Lựa chọn đơn bán hàng cần thêm sản phẩm.
+                </p>
+
+                <div class="mb-4">
+
+                    <label asp-for="MaDBH"
+                           class="form-label fw-semibold">
+                        Mã đơn bán hàng
+                    </label>
+
+                    <select asp-for="MaDBH"
+                            asp-items="ViewBag.DonBHs"
+                            class="form-select form-select-lg"
+                            required>
+
+                        <option value="">
+                            -- Chọn đơn bán hàng --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="MaDBH"
+                          class="text-danger"></span>
+
+                    <div class="form-text">
+                        Chỉ hiển thị các đơn bán hàng đang chờ giao hàng.
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* THÔNG TIN SẢN PHẨM *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin sản phẩm
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Chọn sản phẩm cần bán vào đơn hàng.
+                </p>
+
+                <div class="mb-4">
+
+                    <label asp-for="MaSP"
+                           class="form-label fw-semibold">
+                        Sản phẩm
+                    </label>
+
+                    <select asp-for="MaSP"
+                            asp-items="ViewBag.SanPhams"
+                            class="form-select form-select-lg"
+                            required>
+
+                        <option value="">
+                            -- Chọn sản phẩm --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="MaSP"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="SLB"
+                               class="form-label fw-semibold">
+                            Số lượng bán
+                        </label>
+
+                        <input asp-for="SLB"
+                               type="number"
+                               min="1"
+                               max="255"
+                               step="1"
+                               class="form-control form-control-lg"
+                               placeholder="Nhập số lượng bán"
+                               required />
+
+                        <span asp-validation-for="SLB"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DGB"
+                               class="form-label fw-semibold">
+                            Đơn giá bán (đ)
+                        </label>
+
+                        <input asp-for="DGB"
+                               type="number"
+                               asp-format="{0:0.####}"
+                               min="0"
+                               step="0.0001"
+                               class="form-control form-control-lg"
+                               placeholder="Tự điền theo sản phẩm"
+                               required />
+
+                        <span asp-validation-for="DGB"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-warning mt-4 mb-0">
+
+                    <strong>Lưu ý:</strong>
+
+                    <div class="small mt-1">
+                        Mỗi sản phẩm chỉ được xuất hiện một lần trong cùng
+                        một đơn bán hàng. Nếu sản phẩm đã tồn tại,
+                        hãy chỉnh sửa số lượng và đơn giá tại trang chi tiết.
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* CÁC NÚT THAO TÁC *@
+
+                <div class="d-flex justify-content-between
+                            align-items-center flex-wrap gap-2">
+
+                    @if (ViewBag.MaDBH != null)
+                    {
+                        @Html.ActionLink(
+                            "Quay lại chi tiết đơn bán hàng",
+                            "Details",
+                            "DonBHs",
+                            new { MaDBH = ViewBag.MaDBH },
+                            new { @class = "btn btn-outline-secondary" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink(
+                            "Quay lại danh sách",
+                            "Index",
+                            "CTBHs",
+                            null,
+                            new { @class = "btn btn-outline-secondary" })
+                    }
+
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Thêm sản phẩm
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script src="~/js/ctbh-create.js" asp-append-version="true"></script>
 }

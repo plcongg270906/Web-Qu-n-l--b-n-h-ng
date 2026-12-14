@@ -1,60 +1,219 @@
 @model WebQLBH.Models.DonBH
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Tạo đơn bán hàng";
 }
 
-<h1>Create</h1>
+<div class="mb-4">
 
-<h4>DonBH</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <h1 class="dashboard-title">
+        Tạo đơn bán hàng
+    </h1>
 
-            <div class="form-group">
-                <label asp-for="NgayDat" class="control-label"></label>
-                <input asp-for="NgayDat" type="datetime-local" class="form-control" required />
-                <span asp-validation-for="NgayDat" class="text-danger"></span>
-            </div>
+    <p class="dashboard-subtitle">
+        Tạo đơn bán hàng mới cho khách hàng.
+    </p>
 
-            <div class="form-group">
-                <label asp-for="NgayGiao" class="control-label"></label>
-                <input asp-for="NgayGiao" type="datetime-local" class="form-control" />
-                <span asp-validation-for="NgayGiao" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="DCGH" class="control-label"></label>
-                <input asp-for="DCGH" class="form-control" />
-                <span asp-validation-for="DCGH" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label>Thuộc xã phường</label>
-                <select asp-for="MaXP" asp-items="ViewBag.XaPhuongs"></select>
-            </div>
-
-            <div class="form-group">
-                <label>Nhân viên</label>
-                <select asp-for="MaNV" asp-items="ViewBag.NhanViens"></select>
-            </div>
-
-            <div class="form-group">
-                <label>Khách hàng</label>
-                <select asp-for="MaKH" asp-items="ViewBag.KhachHangs"></select>
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin đơn bán hàng
+                </h5>
+
+                <span class="badge bg-warning text-dark p-2">
+                    Chờ giao hàng
+                </span>
+
+            </div>
+
+            <div class="alert alert-info mb-4">
+
+                <strong>Hướng dẫn:</strong>
+
+                <div class="small mt-1">
+                    Sau khi tạo đơn bán hàng, bạn có thể vào phần Chi tiết
+                    để thêm các sản phẩm cần bán. Ngày giao hàng sẽ được
+                    cập nhật khi xác nhận đã giao hàng.
+                </div>
+
+            </div>
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                @* THÔNG TIN THỜI GIAN *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin thời gian
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Xác định thời điểm lập đơn bán hàng.
+                </p>
+
+                <div class="mb-4">
+
+                    <label asp-for="NgayDat"
+                           class="form-label fw-semibold">
+                        Ngày đặt hàng
+                    </label>
+
+                    <input asp-for="NgayDat"
+                           type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}"
+                           class="form-control form-control-lg"
+                           required />
+
+                    <span asp-validation-for="NgayDat"
+                          class="text-danger"></span>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* THÔNG TIN KHÁCH HÀNG VÀ GIAO HÀNG *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin khách hàng và giao hàng
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Chọn khách hàng và nhập địa chỉ nhận hàng.
+                </p>
+
+                <div class="mb-3">
+
+                    <label asp-for="MaKH"
+                           class="form-label fw-semibold">
+                        Khách hàng
+                    </label>
+
+                    <select asp-for="MaKH"
+                            asp-items="ViewBag.KhachHangs"
+                            class="form-select form-select-lg"
+                            required>
+                        <option value="">
+                            -- Chọn khách hàng --
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="MaKH"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DCGH"
+                               class="form-label fw-semibold">
+                            Địa chỉ giao hàng
+                        </label>
+
+                        <input asp-for="DCGH"
+                               maxlength="50"
+                               class="form-control form-control-lg"
+                               placeholder="Số nhà, tên đường..."
+                               required />
+
+                        <span asp-validation-for="DCGH"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="MaXP"
+                               class="form-label fw-semibold">
+                            Xã phường
+                        </label>
+
+                        <select asp-for="MaXP"
+                                asp-items="ViewBag.XaPhuongs"
+                                class="form-select form-select-lg"
+                                required>
+                            <option value="">
+                                -- Chọn xã phường --
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="MaXP"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* THÔNG TIN PHỤ TRÁCH *@
+
+                <h6 class="fw-bold mb-1">
+                    Thông tin phụ trách
+                </h6>
+
+                <p class="text-muted small mb-3">
+                    Lựa chọn nhân viên phụ trách đơn bán hàng.
+                </p>
+
+                <div class="mb-2">
+
+                    <label asp-for="MaNV"
+                           class="form-label fw-semibold">
+                        Nhân viên phụ trách
+                    </label>
+
+                    <select asp-for="MaNV"
+                            asp-items="ViewBag.NhanViens"
+                            class="form-select form-select-lg"
+                            required>
+                        <option value="">
+                            -- Chọn nhân viên --
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="MaNV"
+                          class="text-danger"></span>
+
+                </div>
+
+                <hr class="my-4" />
+
+                @* CÁC NÚT THAO TÁC *@
+
+                <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Quay lại danh sách
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        Tạo đơn bán hàng
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {

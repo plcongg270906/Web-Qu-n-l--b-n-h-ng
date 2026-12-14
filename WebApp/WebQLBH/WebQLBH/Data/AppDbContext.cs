@@ -1177,6 +1177,38 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        public int SanPham_TonKho(string MaSP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = @"
+                SELECT
+                    ISNULL((SELECT SUM(ct.SLM)
+                            FROM CTMH ct
+                            INNER JOIN DonMH dm ON ct.MaDMH = dm.MaDMH
+                            WHERE ct.MaSP = @MaSP AND dm.NgayGiao IS NOT NULL), 0)
+                  - ISNULL((SELECT SUM(ct.SLB)
+                            FROM CTBH ct
+                            WHERE ct.MaSP = @MaSP), 0)";
+            cmd.Parameters.Add(new SqlParameter("@MaSP", MaSP));
+            Database.OpenConnection();
+            var kq = Convert.ToInt32(cmd.ExecuteScalar());
+            Database.CloseConnection();
+            return kq;
+        }
+        public List<CTBH> CTBH_DS_TheoDon(string MaDBH)
+        {
+            var dsCTBH = CTBHs.FromSqlRaw("EXEC CTBH_DS").ToList()
+                .Where(ct => ct.MaDBH.Trim() == MaDBH.Trim())
+                .OrderBy(ct => ct.MaSP)
+                .ToList();
+
+            foreach (var item in dsCTBH)
+            {
+                item.SanPham = SanPham_CT(item.MaSP);
+            }
+
+            return dsCTBH;
+        }
         //17. Thống kê Dashboard
         public DashboardViewModel Dashboard_ThongKe()
         {

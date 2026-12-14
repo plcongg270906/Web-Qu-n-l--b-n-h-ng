@@ -18,6 +18,28 @@
     //Kiem tra co phai quan tri vien khong
     bool laQuanTri = dsQuyen.Contains((byte)1);
 
+    //Icon Bootstrap Icons cho tung muc menu (theo ten Controller)
+    var icons = new Dictionary<string, string>
+    {
+        ["Dashboard"] = "speedometer2",
+        ["SanPhams"] = "box-seam",
+        ["NhomSPs"] = "collection",
+        ["LoaiSPs"] = "tags",
+        ["DonViTinhs"] = "rulers",
+        ["NhaCCs"] = "truck",
+        ["DonMHs"] = "cart-plus",
+        ["CTMHs"] = "card-list",
+        ["KhachHangs"] = "people",
+        ["DonBHs"] = "receipt",
+        ["CTBHs"] = "list-check",
+        ["NhanViens"] = "person-badge",
+        ["PhongBans"] = "building",
+        ["Tinhs"] = "geo-alt",
+        ["XaPhuongs"] = "pin-map",
+        ["Quyens"] = "key",
+        ["PhanQuyens"] = "shield-lock"
+    };
+
     //Khai bao menu va quyen truy cap
     var menu = new (string Title,
         (string Controller, string Label, byte[] Quyen)[] Items)[]
@@ -77,6 +99,9 @@
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
     <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
 
@@ -110,7 +135,7 @@
                     <a asp-controller="Dashboard"
                        asp-action="Index"
                        class="admin-link @(controllerHienTai == "Dashboard" ? "active" : "")">
-                        Tổng quan
+                        <i class="bi bi-@icons["Dashboard"] me-2"></i>Tổng quan
                     </a>
 
                     @foreach (var group in menu)
@@ -134,7 +159,7 @@
                                 <a asp-controller="@item.Controller"
                                    asp-action="Index"
                                    class="admin-link @(controllerHienTai == item.Controller ? "active" : "")">
-                                    @item.Label
+                                    <i class="bi bi-@icons[item.Controller] me-2"></i>@item.Label
                                 </a>
                             }
                         }

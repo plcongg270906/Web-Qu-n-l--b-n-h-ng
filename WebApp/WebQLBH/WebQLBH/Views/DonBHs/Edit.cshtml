@@ -1,64 +1,251 @@
 @model WebQLBH.Models.DonBH
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa đơn bán hàng";
 }
 
-<h1>Edit</h1>
+<div class="mb-4">
+    <h1 class="dashboard-title">
+        Chỉnh sửa đơn bán hàng
+    </h1>
 
-<h4>DonBH</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <input type="hidden" asp-for="MaDBH" />
-
-            <div class="form-group">
-                <label asp-for="NgayDat" class="control-label"></label>
-                <input asp-for="NgayDat" type="datetime-local"
-                       asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" required />
-                <span asp-validation-for="NgayDat" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="NgayGiao" class="control-label"></label>
-                <input asp-for="NgayGiao" type="datetime-local"
-                       asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
-                <span asp-validation-for="NgayGiao" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="DCGH" class="control-label"></label>
-                <input asp-for="DCGH" class="form-control" />
-                <span asp-validation-for="DCGH" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label>Thuộc xã phường</label>
-                <select asp-for="MaXP" asp-items="ViewBag.XaPhuongs"></select>
-            </div>
-
-            <div class="form-group">
-                <label>Nhân viên</label>
-                <select asp-for="MaNV" asp-items="ViewBag.NhanViens"></select>
-            </div>
-
-            <div class="form-group">
-                <label>Khách hàng</label>
-                <select asp-for="MaKH" asp-items="ViewBag.KhachHangs"></select>
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+    <p class="dashboard-subtitle">
+        Cập nhật thông tin đơn bán hàng và khách hàng.
+    </p>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="row justify-content-center">
+
+    <div class="col-12 col-xl-9">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="panel-title mb-0">
+                    Thông tin đơn bán hàng
+                </h5>
+
+                <span class="badge bg-warning text-dark p-2">
+                    Chờ giao hàng
+                </span>
+
+            </div>
+
+            @* THÔNG TIN MÃ ĐƠN *@
+
+            <div class="bg-light rounded p-3 mb-4">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Mã đơn bán hàng
+                        </div>
+
+                        <div class="fw-bold fs-5 text-primary">
+                            #@Model.MaDBH.Trim()
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="text-muted small mb-1">
+                            Ngày giao hàng
+                        </div>
+
+                        <div class="fw-semibold">
+                            Chưa giao hàng
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @* FORM CHỈNH SỬA *@
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="MaDBH" />
+
+                <div class="row g-4">
+
+                    <div class="col-12">
+
+                        <h6 class="fw-bold mb-1">
+                            Thông tin thời gian
+                        </h6>
+
+                        <div class="text-muted small mb-3">
+                            Điều chỉnh ngày đặt đơn bán hàng.
+                        </div>
+
+                        <label asp-for="NgayDat"
+                               class="form-label fw-semibold">
+                            Ngày đặt hàng
+                        </label>
+
+                        <input asp-for="NgayDat"
+                               type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}"
+                               class="form-control form-control-lg"
+                               required />
+
+                        <span asp-validation-for="NgayDat"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="alert alert-info mb-0">
+
+                            <strong>Thông tin ngày giao hàng</strong>
+
+                            <div class="small mt-1">
+                                Ngày giao hàng sẽ được hệ thống tự động
+                                cập nhật khi xác nhận đã giao hàng.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <hr />
+
+                        <h6 class="fw-bold mb-1">
+                            Thông tin khách hàng và giao hàng
+                        </h6>
+
+                        <div class="text-muted small mb-3">
+                            Chọn khách hàng và địa chỉ nhận hàng.
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="MaKH"
+                               class="form-label fw-semibold">
+                            Khách hàng
+                        </label>
+
+                        <select asp-for="MaKH"
+                                asp-items="ViewBag.KhachHangs"
+                                class="form-select form-select-lg">
+                        </select>
+
+                        <span asp-validation-for="MaKH"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DCGH"
+                               class="form-label fw-semibold">
+                            Địa chỉ giao hàng
+                        </label>
+
+                        <input asp-for="DCGH"
+                               maxlength="50"
+                               class="form-control form-control-lg"
+                               required />
+
+                        <span asp-validation-for="DCGH"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="MaXP"
+                               class="form-label fw-semibold">
+                            Xã phường
+                        </label>
+
+                        <select asp-for="MaXP"
+                                asp-items="ViewBag.XaPhuongs"
+                                class="form-select form-select-lg">
+                        </select>
+
+                        <span asp-validation-for="MaXP"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <hr />
+
+                        <h6 class="fw-bold mb-1">
+                            Thông tin phụ trách
+                        </h6>
+
+                        <div class="text-muted small mb-3">
+                            Chọn nhân viên phụ trách đơn hàng.
+                        </div>
+
+                        <label asp-for="MaNV"
+                               class="form-label fw-semibold">
+                            Nhân viên phụ trách
+                        </label>
+
+                        <select asp-for="MaNV"
+                                asp-items="ViewBag.NhanViens"
+                                class="form-select form-select-lg">
+                        </select>
+
+                        <span asp-validation-for="MaNV"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Quay lại danh sách
+                    </a>
+
+                    <div class="d-flex gap-2">
+
+                        <a asp-action="Details"
+                           asp-route-MaDBH="@Model.MaDBH"
+                           class="btn btn-light border">
+                            Hủy
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary px-4">
+                            Lưu thay đổi
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {
