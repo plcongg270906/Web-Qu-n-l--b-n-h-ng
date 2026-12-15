@@ -1,30 +1,103 @@
 @model WebQLBH.Models.PhongBan
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết phòng ban";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenPB)
+        ? "?"
+        : char.ToUpper(Model.TenPB.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>PhongBan</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaPB)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaPB)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TenPB)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TenPB)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-MaPB="@Model?.MaPB">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết phòng ban</h1>
+
+            <p>
+                Xem thông tin chi tiết của phòng ban trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin phòng ban</h5>
+                <p>Thông tin nhận diện và thuộc tính của phòng ban.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã phòng ban: @Model.MaPB
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã phòng ban
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaPB
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên phòng ban
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenPB
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaPB="@Model.MaPB"
+               class="btn btn-primary">
+                Chỉnh sửa phòng ban
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

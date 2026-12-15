@@ -1,41 +1,260 @@
-﻿@model IEnumerable<WebQLBH.Models.PhanQuyen>
+@model IEnumerable<WebQLBH.Models.PhanQuyen>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý phân quyền";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.PhanQuyen>();
+
+    int tong = danhSach.Count;
+
+    var danhSachQuyen = danhSach
+        .Select(x => x.Quyen?.TenQuyen)
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
 }
 
-<h1>Index</h1>
+<div class="sp-page">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Quyen.TenQuyen)
-            </th>
-            <th>Họ tên nhân viên</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(model => item.Quyen.TenQuyen)
-                </td>
-                <td>
-                    @item.NhanVien.HoNV @item.NhanVien.TenNV
-                </td>
-                <td>
-                    @Html.ActionLink("Sửa", "Edit", new { MaQuyen = item.MaQuyen, MaNV = item.MaNV }) |
-                    @Html.ActionLink("Chi tiết", "Details", new { MaQuyen = item.MaQuyen, MaNV = item.MaNV }) |
-                    @Html.ActionLink("Xóa", "Delete", new { MaQuyen = item.MaQuyen, MaNV = item.MaNV })
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">◇</span>
+            <h1>Quản lý phân quyền</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm phân quyền
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm -->
+            <div class="col-lg-5 col-md-6">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Họ tên nhân viên hoặc quyền..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Phân loại -->
+            <div class="col-lg-4 col-md-6">
+
+                <label for="dmCategory" class="sp-filter-label">
+                    Phân loại (Quyền)
+                </label>
+
+                <select id="dmCategory"
+                        class="form-select sp-filter-control">
+
+                    <option value="">Tất cả quyền</option>
+
+                    @foreach (var quyen in danhSachQuyen)
+                    {
+                        <option value="@quyen">
+                            @quyen
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-12">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng phân quyền -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách phân quyền</h5>
+                <p>Thông tin các phân quyền hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong phân quyền
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="phân quyền">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Nhân viên</th>
+                        <th>Quyền</th>
+                        <th class="text-center dm-col-actions">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.NhanVien.HoNV @item.NhanVien.TenNV @(item.Quyen?.TenQuyen)"
+                                data-category="@(item.Quyen?.TenQuyen)">
+
+                                <!-- Nhân viên -->
+                                <td>
+
+                                    <div class="dm-user">
+
+                                        <div class="dm-user-avatar">
+                                            @(string.IsNullOrWhiteSpace(item.NhanVien?.TenNV) ? "?" : char.ToUpper(item.NhanVien.TenNV.Trim()[0]).ToString())
+                                        </div>
+
+                                        <div>
+
+                                            <div class="dm-name">
+                                                @item.NhanVien.HoNV @item.NhanVien.TenNV
+                                            </div>
+
+                                            <small class="text-muted">
+                                                Mã NV: @item.MaNV
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- Quyền -->
+                                <td>
+                                    <span class="dm-chip">
+                                        @(item.Quyen?.TenQuyen ?? "Chưa có")
+                                    </span>
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaQuyen = item.MaQuyen, MaNV = item.MaNV },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaQuyen = item.MaQuyen, MaNV = item.MaNV },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaQuyen = item.MaQuyen, MaNV = item.MaNV },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có phân quyền nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm phân quyền để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm phân quyền
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="3" class="text-center text-muted py-4">
+                            Không tìm thấy phân quyền phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong phân quyền
+            </span>
+
+            <nav aria-label="Phân trang phân quyền">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
+}

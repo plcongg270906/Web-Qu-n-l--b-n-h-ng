@@ -251,6 +251,6 @@ D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\ax6zi
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\dd5hlstros-{0}-01xv05vq5y-01xv05vq5y.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\WebQLBH.sourcelink.json
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\wvukj5tygd-{0}-03p4jvzdn7-03p4jvzdn7.gz
-D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\0bnizgx2u8-{0}-zv8jqicvfz-zv8jqicvfz.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\7yqukn5pvq-{0}-eg3i00i5w0-eg3i00i5w0.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\pxpjrxtig6-{0}-hku7m8iwke-hku7m8iwke.gz
+D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\0bnizgx2u8-{0}-wgc5kwpny3-wgc5kwpny3.gz

@@ -1,30 +1,117 @@
 @model WebQLBH.Models.Tinh
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm tỉnh";
 }
 
-<h1>Create</h1>
+<div class="sp-create-page">
 
-<h4>Tinh</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
 
-            <div class="form-group">
-                <label asp-for="TenTinh" class="control-label"></label>
-                <input asp-for="TenTinh" class="form-control" />
-                <span asp-validation-for="TenTinh" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        <div>
+
+            <h1>Thêm tỉnh</h1>
+
+            <p>
+                Nhập thông tin để thêm tỉnh mới vào hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
+
+    <!-- Form tỉnh -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin tỉnh</h5>
+                <p>Vui lòng nhập đầy đủ các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                THÊM MỚI
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin tỉnh / thành phố
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên tỉnh / thành phố -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenTinh"
+                                       class="control-label sp-create-field-label">
+                                    Tên tỉnh / thành phố
+                                </label>
+
+                                <input asp-for="TenTinh"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên tỉnh hoặc thành phố..." />
+
+                                <small class="text-muted">
+                                    Tối đa 15 ký tự.
+                                </small>
+
+                                <span asp-validation-for="TenTinh"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Thêm tỉnh
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

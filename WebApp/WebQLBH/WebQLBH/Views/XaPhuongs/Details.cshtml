@@ -1,42 +1,139 @@
 @model WebQLBH.Models.XaPhuong
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết xã phường";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenXP)
+        ? "?"
+        : char.ToUpper(Model.TenXP.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>XaPhuong</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaXP)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TenXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TenXP)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaTinh)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Tinh.TenTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Tinh.TenTinh)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-MaXP="@Model?.MaXP">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết xã phường</h1>
+
+            <p>
+                Xem thông tin chi tiết của xã phường trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin xã phường</h5>
+                <p>Thông tin nhận diện và thuộc tính của xã phường.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã xã phường: @Model.MaXP
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã xã phường
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaXP
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên xã phường
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenXP
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thuộc địa phận
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tỉnh / thành phố
+                            </span>
+                            <span class="sp-details-field-value">
+                                @(Model.Tinh?.TenTinh ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã tỉnh
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaTinh
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaXP="@Model.MaXP"
+               class="btn btn-primary">
+                Chỉnh sửa xã phường
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

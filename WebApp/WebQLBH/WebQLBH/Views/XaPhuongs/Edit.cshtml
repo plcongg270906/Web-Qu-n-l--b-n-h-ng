@@ -1,36 +1,143 @@
 @model WebQLBH.Models.XaPhuong
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa xã phường";
 }
 
-<h1>Edit</h1>
+<div class="sp-create-page">
 
-<h4>XaPhuong</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MaXP" />
-            <div class="form-group">
-                <label asp-for="TenXP" class="control-label"></label>
-                <input asp-for="TenXP" class="form-control" />
-                <span asp-validation-for="TenXP" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label>Thuộc tỉnh</label>
-                <select asp-for="MaTinh" asp-items="ViewBag.Tinhs"></select>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
+
+        <div>
+
+            <h1>Chỉnh sửa xã phường</h1>
+
+            <p>
+                Cập nhật thông tin xã phường trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+    <!-- Form xã phường -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin xã phường</h5>
+                <p>Kiểm tra và cập nhật các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                CHỈNH SỬA
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <input type="hidden" asp-for="MaXP" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin xã phường
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên xã phường -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenXP"
+                                       class="control-label sp-create-field-label">
+                                    Tên xã phường
+                                </label>
+
+                                <input asp-for="TenXP"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên xã phường..." />
+
+                                <small class="text-muted">
+                                    Tối đa 30 ký tự.
+                                </small>
+
+                                <span asp-validation-for="TenXP"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Thuộc tỉnh / thành phố -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="MaTinh"
+                                       class="control-label sp-create-field-label">
+                                    Thuộc tỉnh / thành phố
+                                </label>
+
+                                <select asp-for="MaTinh"
+                                        class="form-select sp-create-input"
+                                        asp-items="ViewBag.Tinhs">
+
+                                    <option value="">
+                                        -- Chọn tỉnh / thành phố --
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="MaTinh"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {

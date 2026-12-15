@@ -1,34 +1,166 @@
 @model WebQLBH.Models.Quyen
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa quyền";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenQuyen)
+        ? "?"
+        : char.ToUpper(Model.TenQuyen.Trim()[0]).ToString();
 }
 
-<h1>Delete</h1>
+<div class="sp-delete-page">
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>WebQLBH.Models.Quyen</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenQuyen)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenQuyen)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MoTa)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MoTa)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="MaQuyen" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+    <!-- Tiêu đề -->
+    <div class="sp-delete-header">
+
+        <div>
+            <span class="sp-delete-subtitle">QUẢN TRỊ HỆ THỐNG</span>
+
+            <h1>Xóa quyền</h1>
+
+            <p>
+                Kiểm tra thông tin trước khi xác nhận xóa quyền.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Khung xác nhận xóa -->
+    <div class="sp-delete-card">
+
+        <div class="sp-delete-card-header">
+
+            <div>
+                <h5>Thông tin quyền</h5>
+                <p>Thông tin quyền sẽ được xóa khỏi hệ thống.</p>
+            </div>
+
+            <span class="sp-delete-code">
+                Mã quyền: @Model.MaQuyen
+            </span>
+
+        </div>
+
+        <div class="sp-delete-card-body">
+
+            <!-- Cảnh báo -->
+            <div class="sp-delete-warning">
+
+                <div class="sp-delete-warning-icon">
+                    !
+                </div>
+
+                <div>
+                    <h6>Xác nhận xóa quyền?</h6>
+
+                    <p>
+                        Bạn có chắc chắn muốn xóa quyền này không?
+                        Quyền đang được gán cho nhân viên sẽ không thể xóa. Mã quyền được dùng để kiểm soát truy cập các chức năng của hệ thống.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero dm-hero-danger">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.TenQuyen</h5>
+                    <span class="dm-hero-tag">Quyền truy cập</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Mã quyền
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.MaQuyen
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Tên quyền
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.TenQuyen
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Mô tả
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Mô tả quyền
+                            </span>
+                            <span class="sp-delete-field-value @(string.IsNullOrWhiteSpace(Model.MoTa) ? "dm-field-empty" : "") dm-multiline">@(string.IsNullOrWhiteSpace(Model.MoTa) ? "Chưa có mô tả" : Model.MoTa)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút xác nhận -->
+        <div class="sp-delete-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Hủy
+            </a>
+
+            <form asp-action="Delete">
+
+                <input type="hidden" asp-for="MaQuyen" />
+
+                <button type="submit" class="btn btn-danger">
+                    Xác nhận xóa
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>

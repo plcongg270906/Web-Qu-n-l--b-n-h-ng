@@ -1,42 +1,248 @@
 @model IEnumerable<WebQLBH.Models.XaPhuong>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý xã phường";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.XaPhuong>();
+
+    int tong = danhSach.Count;
+
+    var danhSachTinh = danhSach
+        .Select(x => x.Tinh?.TenTinh)
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
 }
 
-<h1>Index</h1>
+<div class="sp-page">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.TenXP)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Tinh.TenTinh)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(model => item.TenXP)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.Tinh.TenTinh)
-                </td>
-                <td>
-                    @Html.ActionLink("Sửa", "Edit", new { MaXP = item.MaXP }) |
-                    @Html.ActionLink("Chi tiết", "Details", new { MaXP = item.MaXP }) |
-                    @Html.ActionLink("Xóa", "Delete", new { MaXP = item.MaXP })
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
+
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">◍</span>
+            <h1>Quản lý xã phường</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm xã phường
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm -->
+            <div class="col-lg-5 col-md-6">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên xã phường hoặc tỉnh..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Phân loại -->
+            <div class="col-lg-4 col-md-6">
+
+                <label for="dmCategory" class="sp-filter-label">
+                    Phân loại (Tỉnh / thành phố)
+                </label>
+
+                <select id="dmCategory"
+                        class="form-select sp-filter-control">
+
+                    <option value="">Tất cả tỉnh / thành phố</option>
+
+                    @foreach (var tinh in danhSachTinh)
+                    {
+                        <option value="@tinh">
+                            @tinh
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-12">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng xã phường -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách xã phường</h5>
+                <p>Thông tin các xã phường hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong xã phường
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="xã phường">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="dm-col-code">Mã XP</th>
+                        <th>Tên xã phường</th>
+                        <th>Tỉnh / thành phố</th>
+                        <th class="text-center dm-col-actions">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.TenXP @(item.Tinh?.TenTinh)"
+                                data-category="@(item.Tinh?.TenTinh)">
+
+                                <!-- Mã -->
+                                <td>
+                                    <span class="dm-code">@item.MaXP</span>
+                                </td>
+
+                                <!-- Tên xã phường -->
+                                <td>
+                                    <div class="dm-name">
+                                        @item.TenXP
+                                    </div>
+                                </td>
+
+                                <!-- Tỉnh / thành phố -->
+                                <td>
+                                    <span class="dm-chip">
+                                        @(item.Tinh?.TenTinh ?? "Chưa có")
+                                    </span>
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaXP = item.MaXP },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaXP = item.MaXP },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaXP = item.MaXP },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có xã phường nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm xã phường để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm xã phường
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="4" class="text-center text-muted py-4">
+                            Không tìm thấy xã phường phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong xã phường
+            </span>
+
+            <nav aria-label="Phân trang xã phường">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
+}

@@ -1,48 +1,160 @@
-﻿@model WebQLBH.Models.PhanQuyen
+@model WebQLBH.Models.PhanQuyen
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết phân quyền";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.NhanVien?.TenNV)
+        ? "?"
+        : char.ToUpper(Model.NhanVien.TenNV.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>PhanQuyen</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaQuyen)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaQuyen)
-        </dd>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Quyen.TenQuyen)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Quyen.TenQuyen)
-        </dd>
+        <div>
+            <h1>Chi tiết phân quyền</h1>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaNV)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaNV)
-        </dd>
+            <p>
+                Xem thông tin chi tiết của phân quyền trong hệ thống.
+            </p>
+        </div>
 
-        <dt class="col-sm-2">
-            Họ tên nhân viên
-        </dt>
-        <dd class="col-sm-10">
-            @Model.NhanVien.HoNV @Model.NhanVien.TenNV
-        </dd>
-    </dl>
-</div>
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
 
-<div>
-    <a asp-action="Edit"
-       asp-route-MaQuyen="@Model.MaQuyen"
-       asp-route-MaNV="@Model.MaNV">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin phân quyền</h5>
+                <p>Thông tin nhận diện và thuộc tính của phân quyền.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã NV: @Model.MaNV · Mã quyền: @Model.MaQuyen
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Nhân viên
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Họ tên nhân viên
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.NhanVien.HoNV @Model.NhanVien.TenNV
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã nhân viên
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaNV
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Phòng ban
+                            </span>
+                            <span class="sp-details-field-value">
+                                @(Model.NhanVien?.PhongBan?.TenPB ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Quyền được gán
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên quyền
+                            </span>
+                            <span class="sp-details-field-value">
+                                @(Model.Quyen?.TenQuyen ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã quyền
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaQuyen
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mô tả quyền
+                            </span>
+                            <span class="sp-details-field-value @(string.IsNullOrWhiteSpace(Model.Quyen.MoTa) ? "text-muted" : "") dm-multiline">@(string.IsNullOrWhiteSpace(Model.Quyen.MoTa) ? "Chưa có mô tả" : Model.Quyen.MoTa)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaQuyen="@Model.MaQuyen"
+               asp-route-MaNV="@Model.MaNV"
+               class="btn btn-primary">
+                Chỉnh sửa phân quyền
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

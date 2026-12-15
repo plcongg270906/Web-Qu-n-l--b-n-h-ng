@@ -2182,3 +2182,67 @@ body.admin-page {
         text-align: center;
     }
 }
+.dm-chip {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 13px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Nhân viên: ô tròn chữ cái đầu + họ tên */
+
+.dm-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dm-user-avatar {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Mô tả dài: tối đa 2 dòng trong bảng */
+
+.dm-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 520px;
+    white-space: normal;
+}
+
+/* Ô thông tin có nhiều dòng (mô tả quyền) */
+
+.dm-multiline {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+    .dm-multiline.dm-field-empty {
+        font-size: 16px;
+    }
+
+/* Ô nhập mô tả */
+
+.dm-textarea {
+    min-height: 140px;
+    resize: vertical;
+}

@@ -1,31 +1,126 @@
 @model WebQLBH.Models.Quyen
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết quyền";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenQuyen)
+        ? "?"
+        : char.ToUpper(Model.TenQuyen.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>Quyen</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenQuyen)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenQuyen)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MoTa)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MoTa)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-MaQuyen="@Model?.MaQuyen">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết quyền</h1>
+
+            <p>
+                Xem thông tin chi tiết của quyền trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin quyền</h5>
+                <p>Thông tin nhận diện và thuộc tính của quyền.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã quyền: @Model.MaQuyen
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã quyền
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaQuyen
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên quyền
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenQuyen
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Mô tả
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mô tả quyền
+                            </span>
+                            <span class="sp-details-field-value @(string.IsNullOrWhiteSpace(Model.MoTa) ? "text-muted" : "") dm-multiline">@(string.IsNullOrWhiteSpace(Model.MoTa) ? "Chưa có mô tả" : Model.MoTa)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaQuyen="@Model.MaQuyen"
+               class="btn btn-primary">
+                Chỉnh sửa quyền
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

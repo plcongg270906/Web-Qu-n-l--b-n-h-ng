@@ -1,26 +1,143 @@
 @model WebQLBH.Models.Tinh
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa tỉnh";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenTinh)
+        ? "?"
+        : char.ToUpper(Model.TenTinh.Trim()[0]).ToString();
 }
 
-<h1>Delete</h1>
+<div class="sp-delete-page">
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>WebQLBH.Models.Tinh</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenTinh)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenTinh)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="MaTinh" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+    <!-- Tiêu đề -->
+    <div class="sp-delete-header">
+
+        <div>
+            <span class="sp-delete-subtitle">QUẢN LÝ ĐỊA DANH</span>
+
+            <h1>Xóa tỉnh</h1>
+
+            <p>
+                Kiểm tra thông tin trước khi xác nhận xóa tỉnh.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Khung xác nhận xóa -->
+    <div class="sp-delete-card">
+
+        <div class="sp-delete-card-header">
+
+            <div>
+                <h5>Thông tin tỉnh</h5>
+                <p>Thông tin tỉnh sẽ được xóa khỏi hệ thống.</p>
+            </div>
+
+            <span class="sp-delete-code">
+                Mã tỉnh: @Model.MaTinh
+            </span>
+
+        </div>
+
+        <div class="sp-delete-card-body">
+
+            <!-- Cảnh báo -->
+            <div class="sp-delete-warning">
+
+                <div class="sp-delete-warning-icon">
+                    !
+                </div>
+
+                <div>
+                    <h6>Xác nhận xóa tỉnh?</h6>
+
+                    <p>
+                        Bạn có chắc chắn muốn xóa tỉnh này không?
+                        Tỉnh đang có xã phường sẽ không thể xóa.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero dm-hero-danger">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.TenTinh</h5>
+                    <span class="dm-hero-tag">Tỉnh / thành phố</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Mã tỉnh
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.MaTinh
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Tên tỉnh / thành phố
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.TenTinh
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút xác nhận -->
+        <div class="sp-delete-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Hủy
+            </a>
+
+            <form asp-action="Delete">
+
+                <input type="hidden" asp-for="MaTinh" />
+
+                <button type="submit" class="btn btn-danger">
+                    Xác nhận xóa
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>

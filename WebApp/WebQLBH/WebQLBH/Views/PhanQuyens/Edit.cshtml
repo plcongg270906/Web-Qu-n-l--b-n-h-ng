@@ -1,40 +1,146 @@
-﻿@model WebQLBH.Models.PhanQuyen
+@model WebQLBH.Models.PhanQuyen
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa phân quyền";
 }
 
-<h1>Edit</h1>
+<div class="sp-create-page">
 
-<h4>PhanQuyen</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
 
-            <input type="hidden" name="MaQuyenCu" value="@Model.MaQuyen" />
-            <input type="hidden" name="MaNVCu" value="@Model.MaNV" />
+        <div>
 
-            <div class="form-group">
-                <label>Quyền</label>
-                <select asp-for="MaQuyen" asp-items="ViewBag.Quyens"></select>
-            </div>
+            <h1>Chỉnh sửa phân quyền</h1>
 
-            <div class="form-group">
-                <label>Nhân viên</label>
-                <select asp-for="MaNV" asp-items="ViewBag.NhanViens"></select>
-            </div>
+            <p>
+                Cập nhật thông tin phân quyền trong hệ thống.
+            </p>
+        </div>
 
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+    <!-- Form phân quyền -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin phân quyền</h5>
+                <p>Kiểm tra và cập nhật các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                CHỈNH SỬA
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <input type="hidden" name="MaQuyenCu" value="@Model.MaQuyen" />
+                <input type="hidden" name="MaNVCu" value="@Model.MaNV" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Nhân viên được phân quyền
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Nhân viên -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="MaNV"
+                                       class="control-label sp-create-field-label">
+                                    Nhân viên
+                                </label>
+
+                                <select asp-for="MaNV"
+                                        class="form-select sp-create-input"
+                                        asp-items="ViewBag.NhanViens">
+
+                                    <option value="">
+                                        -- Chọn nhân viên --
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="MaNV"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Quyền được gán -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="MaQuyen"
+                                       class="control-label sp-create-field-label">
+                                    Quyền được gán
+                                </label>
+
+                                <select asp-for="MaQuyen"
+                                        class="form-select sp-create-input"
+                                        asp-items="ViewBag.Quyens">
+
+                                    <option value="">
+                                        -- Chọn quyền --
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="MaQuyen"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {

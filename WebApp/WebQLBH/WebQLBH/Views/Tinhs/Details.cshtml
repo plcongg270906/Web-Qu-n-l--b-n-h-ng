@@ -1,30 +1,103 @@
 @model WebQLBH.Models.Tinh
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết tỉnh";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenTinh)
+        ? "?"
+        : char.ToUpper(Model.TenTinh.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>Tinh</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaTinh)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenTinh)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenTinh)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaTinh">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết tỉnh</h1>
+
+            <p>
+                Xem thông tin chi tiết của tỉnh trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin tỉnh</h5>
+                <p>Thông tin nhận diện và thuộc tính của tỉnh.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã tỉnh: @Model.MaTinh
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cơ bản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã tỉnh
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaTinh
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên tỉnh / thành phố
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenTinh
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaTinh="@Model.MaTinh"
+               class="btn btn-primary">
+                Chỉnh sửa tỉnh
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

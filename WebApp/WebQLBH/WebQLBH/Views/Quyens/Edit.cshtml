@@ -1,39 +1,146 @@
 @model WebQLBH.Models.Quyen
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa quyền";
 }
 
-<h1>Edit</h1>
+<div class="sp-create-page">
 
-<h4>Quyen</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MaQuyen" />
-            <div class="form-group">
-                <label asp-for="TenQuyen" class="control-label"></label>
-                <input asp-for="TenQuyen" class="form-control" />
-                <span asp-validation-for="TenQuyen" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MoTa" class="control-label"></label>
-                <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
-                <span asp-validation-for="MoTa" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
+
+        <div>
+
+            <h1>Chỉnh sửa quyền</h1>
+
+            <p>
+                Cập nhật thông tin quyền trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+    <!-- Form quyền -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin quyền</h5>
+                <p>Kiểm tra và cập nhật các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                CHỈNH SỬA
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <input type="hidden" asp-for="MaQuyen" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin quyền
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên quyền -->
+                        <div class="col-md-12">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenQuyen"
+                                       class="control-label sp-create-field-label">
+                                    Tên quyền
+                                </label>
+
+                                <input asp-for="TenQuyen"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên quyền..." />
+
+                                <small class="text-muted">
+                                    Tối đa 50 ký tự.
+                                </small>
+
+                                <span asp-validation-for="TenQuyen"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Mô tả quyền -->
+                        <div class="col-md-12">
+
+                            <div class="form-group">
+
+                                <label asp-for="MoTa"
+                                       class="control-label sp-create-field-label">
+                                    Mô tả quyền
+                                </label>
+
+                                <textarea asp-for="MoTa"
+                                          rows="5"
+                                          class="form-control sp-create-input dm-textarea"
+                                          placeholder="Mô tả phạm vi chức năng mà quyền này được truy cập..."></textarea>
+
+                                <small class="text-muted">
+                                    Không bắt buộc.
+                                </small>
+
+                                <span asp-validation-for="MoTa"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
