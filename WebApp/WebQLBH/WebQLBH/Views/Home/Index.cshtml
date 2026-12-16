@@ -1,8 +1,165 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Trang chủ";
+
+    bool daDangNhap =
+        !string.IsNullOrEmpty(Context.Session.GetString("Username"));
+
+    //Lay danh sach quyen cua nhan vien
+    var dsQuyen = (Context.Session.GetString("DanhSachQuyen") ?? "")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries)
+        .Select(int.Parse)
+        .ToHashSet();
+
+    //Kiem tra co phai quan tri vien khong
+    bool laQuanTri = dsQuyen.Contains(1);
+
+    //Cac loi tat nhanh: Controller, Ten, Mo ta, Icon, Quyen can co
+    var loiTat = new (string Controller, string Ten, string MoTa,
+                      string Icon, int Quyen)[]
+    {
+        ("SanPhams", "Sản phẩm", "Danh mục, giá bán và tồn kho", "box-seam", 2),
+        ("DonMHs", "Đơn mua hàng", "Nhập hàng từ nhà cung cấp", "cart-plus", 4),
+        ("DonBHs", "Đơn bán hàng", "Lập đơn và xác nhận giao hàng", "receipt", 5),
+        ("KhachHangs", "Khách hàng", "Thông tin khách hàng", "people", 5),
+        ("NhanViens", "Nhân viên", "Hồ sơ và tài khoản nhân viên", "person-badge", 3),
+        ("PhanQuyens", "Phân quyền", "Cấp quyền sử dụng cho nhân viên", "shield-lock", 1)
+    };
+
+    var loiTatDuocPhep = loiTat
+        .Where(x => laQuanTri || dsQuyen.Contains(x.Quyen))
+        .ToList();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@if (daDangNhap)
+{
+    <div class="home-hero">
+
+        <div>
+            <span class="home-hero-label">TRANG CHỦ</span>
+            <h1>Xin chào, @Context.Session.GetString("DisplayName")</h1>
+            <p>
+                Chọn nhanh một chức năng bên dưới hoặc vào trang tổng quan
+                để xem số liệu của hệ thống.
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-light btn-lg home-hero-btn">
+            <i class="bi bi-speedometer2 me-2"></i>Vào trang tổng quan
+        </a>
+
+    </div>
+
+    <h2 class="home-section-title">Chức năng thường dùng</h2>
+
+    @if (loiTatDuocPhep.Count > 0)
+    {
+        <div class="row g-3">
+
+            @foreach (var muc in loiTatDuocPhep)
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <a asp-controller="@muc.Controller"
+                       asp-action="Index"
+                       class="home-card">
+
+                        <div class="home-card-icon">
+                            <i class="bi bi-@muc.Icon"></i>
+                        </div>
+
+                        <h5>@muc.Ten</h5>
+
+                        <p>@muc.MoTa</p>
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Tài khoản của bạn chưa được cấp quyền sử dụng chức năng nào.
+            Vui lòng liên hệ quản trị viên.
+        </div>
+    }
+}
+else
+{
+    <div class="home-hero">
+
+        <div>
+            <span class="home-hero-label">WEBQLBH</span>
+            <h1>Hệ thống quản lý bán hàng</h1>
+            <p>
+                Quản lý sản phẩm, mua hàng, bán hàng và nhân sự trong một hệ thống.
+                Vui lòng đăng nhập để bắt đầu làm việc.
+            </p>
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Login"
+           class="btn btn-light btn-lg home-hero-btn">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+        </a>
+
+    </div>
+
+    <h2 class="home-section-title">Hệ thống cho phép bạn</h2>
+
+    <div class="row g-3">
+
+        <div class="col-12 col-md-4">
+
+            <div class="home-card home-card-static">
+
+                <div class="home-card-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <h5>Sản phẩm và tồn kho</h5>
+
+                <p>Theo dõi giá bán, nhóm loại và số lượng tồn kho của từng sản phẩm.</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="home-card home-card-static">
+
+                <div class="home-card-icon">
+                    <i class="bi bi-cart-check"></i>
+                </div>
+
+                <h5>Mua hàng và bán hàng</h5>
+
+                <p>Lập đơn, xác nhận nhận hoặc giao hàng và tính tổng tiền tự động.</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="home-card home-card-static">
+
+                <div class="home-card-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <h5>Phân quyền nhân viên</h5>
+
+                <p>Mỗi nhân viên chỉ thấy và dùng được các chức năng được cấp quyền.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+}
