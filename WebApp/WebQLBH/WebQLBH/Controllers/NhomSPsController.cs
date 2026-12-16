@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
 using WebQLBH.Data;
@@ -71,7 +72,17 @@ public class NhomSPsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(NhomSP nsp)
     {
-        _context.NhomSP_Xoa(nsp.MaNSP);
+        try
+        {
+            _context.NhomSP_Xoa(nsp.MaNSP);
+            TempData["ThanhCong"] = "Xóa nhóm sản phẩm thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa nhóm sản phẩm này vì còn loại sản phẩm thuộc nhóm này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

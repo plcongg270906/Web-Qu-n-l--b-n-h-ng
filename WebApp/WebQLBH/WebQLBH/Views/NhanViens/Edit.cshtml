@@ -1,63 +1,305 @@
 @model WebQLBH.Models.NhanVien
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa nhân viên";
 }
 
-<h1>Edit</h1>
+<div class="sp-create-page">
 
-<h4>NhanVien</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MaNV" />
-            <div class="form-group">
-                <label asp-for="HoNV" class="control-label"></label>
-                <input asp-for="HoNV" class="form-control" />
-                <span asp-validation-for="HoNV" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="TenNV" class="control-label"></label>
-                <input asp-for="TenNV" class="form-control" />
-                <span asp-validation-for="TenNV" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DienThoai" class="control-label"></label>
-                <input asp-for="DienThoai" class="form-control" />
-                <span asp-validation-for="DienThoai" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="TenDN" class="control-label"></label>
-                <input asp-for="TenDN" class="form-control" />
-                <span asp-validation-for="TenDN" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="AnhNV" class="control-label"></label>
-                <input asp-for="AnhNV" class="form-control" />
-                <span asp-validation-for="AnhNV" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label>Thuộc phòng ban</label>
-                <select asp-for="MaPB" asp-items="ViewBag.PhongBans"></select>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+    <!-- Tiêu đề -->
+    <div class="sp-create-header">
+
+        <div>
+
+            <h1>Chỉnh sửa nhân viên</h1>
+
+            <p>
+                Cập nhật thông tin nhân viên trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+    <!-- Form nhân viên -->
+    <div class="sp-create-card">
+
+        <div class="sp-create-card-header">
+
+            <div>
+                <h5>Thông tin nhân viên</h5>
+                <p>Kiểm tra và cập nhật các thông tin bên dưới.</p>
+            </div>
+
+            <span class="sp-create-label">
+                CHỈNH SỬA
+            </span>
+
+        </div>
+
+        <div class="sp-create-card-body">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <input type="hidden" asp-for="MaNV" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Thông tin cá nhân
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Họ nhân viên -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="HoNV"
+                                       class="control-label sp-create-field-label">
+                                    Họ nhân viên
+                                </label>
+
+                                <input asp-for="HoNV"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập họ và tên đệm..." />
+
+                                <small class="text-muted">
+                                    Tối đa 30 ký tự.
+                                </small>
+
+                                <span asp-validation-for="HoNV"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Tên nhân viên -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenNV"
+                                       class="control-label sp-create-field-label">
+                                    Tên nhân viên
+                                </label>
+
+                                <input asp-for="TenNV"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên..." />
+
+                                <small class="text-muted">
+                                    Tối đa 20 ký tự.
+                                </small>
+
+                                <span asp-validation-for="TenNV"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Điện thoại -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="DienThoai"
+                                       class="control-label sp-create-field-label">
+                                    Điện thoại
+                                </label>
+
+                                <input asp-for="DienThoai"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập số điện thoại..." />
+
+                                <small class="text-muted">
+                                    Tối đa 11 ký tự.
+                                </small>
+
+                                <span asp-validation-for="DienThoai"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="Email"
+                                       class="control-label sp-create-field-label">
+                                    Email
+                                </label>
+
+                                <input asp-for="Email"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập địa chỉ email..." />
+
+                                <small class="text-muted">
+                                    Tối đa 40 ký tự.
+                                </small>
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="sp-create-divider" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Công việc
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Thuộc phòng ban -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="MaPB"
+                                       class="control-label sp-create-field-label">
+                                    Thuộc phòng ban
+                                </label>
+
+                                <select asp-for="MaPB"
+                                        class="form-select sp-create-input"
+                                        asp-items="ViewBag.PhongBans">
+
+                                    <option value="">
+                                        -- Chọn phòng ban --
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="MaPB"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="sp-create-divider" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Tài khoản đăng nhập
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Tên đăng nhập -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="TenDN"
+                                       class="control-label sp-create-field-label">
+                                    Tên đăng nhập
+                                </label>
+
+                                <input asp-for="TenDN"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên đăng nhập..." />
+
+                                <small class="text-muted">
+                                    Đổi tên đăng nhập không làm thay đổi mật khẩu hiện tại.
+                                </small>
+
+                                <span asp-validation-for="TenDN"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Ảnh đại diện -->
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label asp-for="AnhNV"
+                                       class="control-label sp-create-field-label">
+                                    Ảnh đại diện
+                                </label>
+
+                                <input asp-for="AnhNV"
+                                       class="form-control sp-create-input"
+                                       placeholder="Nhập tên tệp hoặc đường dẫn ảnh..." />
+
+                                <small class="text-muted">
+                                    Không bắt buộc. Tối đa 250 ký tự.
+                                </small>
+
+                                <span asp-validation-for="AnhNV"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Nút chức năng -->
+                <div class="sp-create-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary sp-create-back">
+                        Hủy
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary sp-create-submit">
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

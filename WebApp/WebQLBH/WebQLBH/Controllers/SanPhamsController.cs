@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
@@ -412,7 +413,17 @@ public class SanPhamsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(SanPham sp)
     {
-        _context.SanPham_Xoa(sp.MaSP);
+        try
+        {
+            _context.SanPham_Xoa(sp.MaSP);
+            TempData["ThanhCong"] = "Xóa sản phẩm thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa sản phẩm này vì sản phẩm đã phát sinh trong đơn mua hoặc đơn bán.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

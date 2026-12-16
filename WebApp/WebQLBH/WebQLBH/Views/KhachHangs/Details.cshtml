@@ -1,88 +1,208 @@
 @model WebQLBH.Models.KhachHang
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết khách hàng";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenKH)
+        ? "?"
+        : char.ToUpper(Model.TenKH.Trim()[0]).ToString();
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>KhachHang</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaKH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaKH)
-        </dd>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.HoKH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.HoKH)
-        </dd>
+        <div>
+            <h1>Chi tiết khách hàng</h1>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TenKH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TenKH)
-        </dd>
+            <p>
+                Xem thông tin chi tiết của khách hàng trong hệ thống.
+            </p>
+        </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DienThoai)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DienThoai)
-        </dd>
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
+    </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DiaChi)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DiaChi)
-        </dd>
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaXP)
-        </dd>
+        <div class="sp-details-card-header">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.TenXP)
-        </dd>
+            <div>
+                <h5>Thông tin khách hàng</h5>
+                <p>Thông tin nhận diện và thuộc tính của khách hàng.</p>
+            </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dd>
+            <span class="sp-details-code">
+                Mã khách hàng: @Model.MaKH
+            </span>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TenDN)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TenDN)
-        </dd>
-    </dl>
-</div>
+        </div>
 
-<div>
-    <a asp-action="Edit" asp-route-MaKH="@Model?.MaKH">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cá nhân
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Họ khách hàng
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.HoKH
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên khách hàng
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenKH
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Điện thoại
+                            </span>
+                            <span class="sp-details-field-value @(string.IsNullOrWhiteSpace(Model.DienThoai) ? "text-muted" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.DienThoai) ? "Chưa có" : Model.DienThoai)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Email
+                            </span>
+                            <span class="sp-details-field-value @(string.IsNullOrWhiteSpace(Model.Email) ? "text-muted" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.Email) ? "Chưa có" : Model.Email)
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Địa chỉ liên hệ
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Địa chỉ
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.DiaChi
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Xã phường
+                            </span>
+                            <span class="sp-details-field-value">
+                                @(Model.XaPhuong?.TenXP ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tỉnh / thành phố
+                            </span>
+                            <span class="sp-details-field-value">
+                                @(Model.XaPhuong?.Tinh?.TenTinh ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Tài khoản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã khách hàng
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaKH
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên đăng nhập
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenDN
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-MaKH="@Model.MaKH"
+               class="btn btn-primary">
+                Chỉnh sửa khách hàng
+            </a>
+
+        </div>
+
+    </div>
+
 </div>

@@ -1,4 +1,3 @@
-wwwroot\css\admin.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\images\products\airpods-5.jpg
@@ -95,6 +94,7 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\css\admin.css
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\css\site.css
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\favicon.ico
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\wwwroot\js\ctbh-create.js

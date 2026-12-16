@@ -2246,3 +2246,6 @@ body.admin-page {
     min-height: 140px;
     resize: vertical;
 }
+.dm-col-actions-wide {
+    width: 370px;
+}

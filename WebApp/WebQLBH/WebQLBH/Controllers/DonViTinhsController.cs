@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
 using WebQLBH.Data;
@@ -66,7 +67,17 @@ public class DonViTinhsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(DonViTinh dvt)
     {
-        _context.DonViTinh_Xoa(dvt.MaDVT);
+        try
+        {
+            _context.DonViTinh_Xoa(dvt.MaDVT);
+            TempData["ThanhCong"] = "Xóa đơn vị tính thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa đơn vị tính này vì còn sản phẩm đang dùng đơn vị tính này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

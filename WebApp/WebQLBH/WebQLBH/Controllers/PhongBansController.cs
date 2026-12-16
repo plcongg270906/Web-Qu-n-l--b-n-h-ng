@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
 using WebQLBH.Data;
@@ -66,7 +67,17 @@ public class PhongBansController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(PhongBan pb)
     {
-        _context.PhongBan_Xoa(pb.MaPB);
+        try
+        {
+            _context.PhongBan_Xoa(pb.MaPB);
+            TempData["ThanhCong"] = "Xóa phòng ban thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa phòng ban này vì còn nhân viên thuộc phòng ban này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

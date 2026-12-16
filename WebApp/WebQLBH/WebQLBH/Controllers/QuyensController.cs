@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
 using WebQLBH.Data;
@@ -66,7 +67,17 @@ public class QuyensController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(Quyen q)
     {
-        _context.Quyen_Xoa(q.MaQuyen);
+        try
+        {
+            _context.Quyen_Xoa(q.MaQuyen);
+            TempData["ThanhCong"] = "Xóa quyền thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa quyền này vì còn nhân viên đang được phân quyền này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

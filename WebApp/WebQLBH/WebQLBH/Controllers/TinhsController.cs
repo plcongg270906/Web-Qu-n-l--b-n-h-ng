@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
 using WebQLBH.Data;
@@ -66,7 +67,17 @@ public class TinhsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(Tinh t)
     {
-        _context.Tinh_Xoa(t.MaTinh);
+        try
+        {
+            _context.Tinh_Xoa(t.MaTinh);
+            TempData["ThanhCong"] = "Xóa tỉnh thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa tỉnh này vì còn xã phường thuộc tỉnh này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

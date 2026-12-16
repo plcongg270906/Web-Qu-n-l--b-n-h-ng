@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Data;
@@ -83,7 +84,17 @@ public class LoaiSPsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(LoaiSP lsp)
     {
-        _context.LoaiSP_Xoa(lsp.MaLSP);
+        try
+        {
+            _context.LoaiSP_Xoa(lsp.MaLSP);
+            TempData["ThanhCong"] = "Xóa loại sản phẩm thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa loại sản phẩm này vì còn sản phẩm thuộc loại này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

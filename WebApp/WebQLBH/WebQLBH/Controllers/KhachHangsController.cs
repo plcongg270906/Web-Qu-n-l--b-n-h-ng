@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
@@ -73,7 +74,17 @@ public class KhachHangsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(KhachHang kh)
     {
-        _context.KhachHang_Xoa(kh.MaKH);
+        try
+        {
+            _context.KhachHang_Xoa(kh.MaKH);
+            TempData["ThanhCong"] = "Xóa khách hàng thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa khách hàng này vì đã có đơn bán hàng của khách hàng này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

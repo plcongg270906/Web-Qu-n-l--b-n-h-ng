@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Data;
@@ -74,7 +75,17 @@ public class XaPhuongsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(XaPhuong xp)
     {
-        _context.XaPhuong_Xoa(xp.MaXP);
+        try
+        {
+            _context.XaPhuong_Xoa(xp.MaXP);
+            TempData["ThanhCong"] = "Xóa xã phường thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa xã phường này vì còn khách hàng, nhà cung cấp hoặc đơn bán hàng dùng xã phường này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

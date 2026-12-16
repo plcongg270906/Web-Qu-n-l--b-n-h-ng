@@ -1,92 +1,302 @@
 @model IEnumerable<WebQLBH.Models.KhachHang>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý khách hàng";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.KhachHang>();
+
+    int tong = danhSach.Count;
+
+    var danhSachTinh = danhSach
+        .Select(x => x.XaPhuong?.Tinh?.TenTinh)
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
 }
 
-<h1>Index</h1>
+<div class="sp-page">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<div class="table-responsive">
-    <table class="table text-nowrap">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaKH)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.HoKH)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.TenKH)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.DienThoai)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Email)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.DiaChi)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.MaXP)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.TenDN)
-                </th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(model => item.MaKH)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.HoKH)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.TenKH)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.DienThoai)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.Email)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.DiaChi)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.MaXP)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.XaPhuong.TenXP)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.XaPhuong.Tinh.TenTinh)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(model => item.TenDN)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Sửa", "Edit", new { MaKH = item.MaKH }) |
-                        @Html.ActionLink("Chi tiết", "Details", new { MaKH = item.MaKH }) |
-                        @Html.ActionLink("Xóa", "Delete", new { MaKH = item.MaKH })
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ThanhCong"]
+        </div>
+    }
+
+    @if (TempData["ThatBai"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ThatBai"]
+        </div>
+    }
+
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
+
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">◎</span>
+            <h1>Quản lý khách hàng</h1>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary sp-add-btn">
+            <span>＋</span> Thêm khách hàng
+        </a>
+
+    </div>
+
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Tìm kiếm -->
+            <div class="col-lg-5 col-md-6">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên, điện thoại, email, địa chỉ hoặc tài khoản..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Phân loại -->
+            <div class="col-lg-4 col-md-6">
+
+                <label for="dmCategory" class="sp-filter-label">
+                    Phân loại (Tỉnh / thành phố)
+                </label>
+
+                <select id="dmCategory"
+                        class="form-select sp-filter-control">
+
+                    <option value="">Tất cả tỉnh / thành phố</option>
+
+                    @foreach (var tinh in danhSachTinh)
+                    {
+                        <option value="@tinh">
+                            @tinh
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-12">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng khách hàng -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách khách hàng</h5>
+                <p>Thông tin các khách hàng hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong khách hàng
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="khách hàng">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Khách hàng</th>
+                        <th>Liên hệ</th>
+                        <th>Địa chỉ</th>
+                        <th>Tài khoản</th>
+                        <th class="text-center dm-col-actions">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.HoKH @item.TenKH @item.DienThoai @item.Email @item.DiaChi @(item.XaPhuong?.TenXP) @(item.XaPhuong?.Tinh?.TenTinh) @item.TenDN"
+                                data-category="@(item.XaPhuong?.Tinh?.TenTinh)">
+
+                                <!-- Họ tên -->
+                                <td>
+
+                                    <div class="dm-user">
+
+                                        <div class="dm-user-avatar">
+                                            @(string.IsNullOrWhiteSpace(item.TenKH) ? "?" : char.ToUpper(item.TenKH.Trim()[0]).ToString())
+                                        </div>
+
+                                        <div>
+
+                                            <div class="dm-name">
+                                                @item.HoKH @item.TenKH
+                                            </div>
+
+                                            <small class="text-muted">
+                                                Mã KH: @item.MaKH
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- Liên hệ -->
+                                <td>
+
+                                    <span class="dm-line">
+                                        @(string.IsNullOrWhiteSpace(item.DienThoai) ? "—" : item.DienThoai)
+                                    </span>
+
+                                    <span class="dm-sub">
+                                        @(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)
+                                    </span>
+
+                                </td>
+
+                                <!-- Địa chỉ -->
+                                <td>
+
+                                    <span class="dm-line">
+                                        @item.DiaChi
+                                    </span>
+
+                                    <span class="dm-sub">
+                                        @(item.XaPhuong?.TenXP ?? "Chưa có"), @(item.XaPhuong?.Tinh?.TenTinh ?? "Chưa có")
+                                    </span>
+
+                                </td>
+
+                                <!-- Tài khoản -->
+                                <td>
+                                    <span class="dm-chip">
+                                        @item.TenDN
+                                    </span>
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaKH = item.MaKH },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Sửa",
+                                        "Edit",
+                                        new { MaKH = item.MaKH },
+                                        new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                    )
+                                    @Html.ActionLink(
+                                        "Xóa",
+                                        "Delete",
+                                        new { MaKH = item.MaKH },
+                                        new { @class = "btn btn-outline-danger btn-sm" }
+                                    )
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có khách hàng nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm khách hàng để bắt đầu quản lý.
+                                </p>
+
+                                <a asp-action="Create" class="btn btn-primary">
+                                    Thêm khách hàng
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Không tìm thấy khách hàng phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong khách hàng
+            </span>
+
+            <nav aria-label="Phân trang khách hàng">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
 </div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
+}

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
@@ -89,7 +90,17 @@ public class NhanViensController : Controller
     [SessionAuthorize(1)]
     public IActionResult DeleteConfirmed(NhanVien nv)
     {
-        _context.NhanVien_Xoa(nv.MaNV);
+        try
+        {
+            _context.NhanVien_Xoa(nv.MaNV);
+            TempData["ThanhCong"] = "Xóa nhân viên thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa nhân viên này vì đã có đơn hàng do nhân viên này lập hoặc nhân viên đang được phân quyền.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

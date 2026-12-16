@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
@@ -73,7 +74,17 @@ public class NhaCCsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(NhaCC ncc)
     {
-        _context.NhaCC_Xoa(ncc.MaNCC);
+        try
+        {
+            _context.NhaCC_Xoa(ncc.MaNCC);
+            TempData["ThanhCong"] = "Xóa nhà cung cấp thành công.";
+        }
+        catch (SqlException ex) when (ex.Number == 547)
+        {
+            TempData["ThatBai"] =
+                "Không thể xóa nhà cung cấp này vì đã có đơn mua hàng của nhà cung cấp này.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

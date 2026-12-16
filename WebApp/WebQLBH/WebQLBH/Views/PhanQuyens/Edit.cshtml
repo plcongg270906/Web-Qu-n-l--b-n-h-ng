@@ -49,8 +49,8 @@
                      class="text-danger mb-3">
                 </div>
 
-                <input type="hidden" name="MaQuyenCu" value="@Model.MaQuyen" />
-                <input type="hidden" name="MaNVCu" value="@Model.MaNV" />
+                <input type="hidden" name="MaQuyenCu" value="@(ViewBag.MaQuyenCu ?? Model.MaQuyen)" />
+                <input type="hidden" name="MaNVCu" value="@(ViewBag.MaNVCu ?? Model.MaNV)" />
 
                 <div class="sp-create-section">
 

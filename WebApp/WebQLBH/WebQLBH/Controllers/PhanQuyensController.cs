@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Models;
 using WebQLBH.Data;
@@ -29,15 +30,7 @@ public class PhanQuyensController : Controller
     // GET: PHANQUYENS/Create
     public IActionResult Create()
     {
-        ViewBag.Quyens = new SelectList(
-            _context.Quyen_DS(), "MaQuyen", "TenQuyen");
-
-        ViewBag.NhanViens = new SelectList(
-            _context.NhanVien_DS().Select(nv => new
-            {
-                nv.MaNV,
-                HoTen = nv.HoNV + " " + nv.TenNV
-            }), "MaNV", "HoTen");
+        NapDanhSach();
 
         return View();
     }
@@ -47,22 +40,29 @@ public class PhanQuyensController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Create([Bind("MaQuyen,MaNV")] PhanQuyen phanquyen)
     {
-        _context.PhanQuyen_Them(phanquyen);
+        try
+        {
+            _context.PhanQuyen_Them(phanquyen);
+        }
+        catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+        {
+            ModelState.AddModelError("",
+                "Nhân viên này đã có quyền này rồi.");
+
+            NapDanhSach();
+
+            return View(phanquyen);
+        }
+
+        TempData["ThanhCong"] = "Thêm phân quyền thành công.";
+
         return RedirectToAction(nameof(Index));
     }
 
     // GET: PHANQUYENS/Edit
     public async Task<IActionResult> Edit(PhanQuyen pq)
     {
-        ViewBag.Quyens = new SelectList(
-            _context.Quyen_DS(), "MaQuyen", "TenQuyen");
-
-        ViewBag.NhanViens = new SelectList(
-            _context.NhanVien_DS().Select(nv => new
-            {
-                nv.MaNV,
-                HoTen = nv.HoNV + " " + nv.TenNV
-            }), "MaNV", "HoTen");
+        NapDanhSach();
 
         return View(_context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV));
     }
@@ -73,7 +73,26 @@ public class PhanQuyensController : Controller
     public IActionResult Edit(byte MaQuyenCu, byte MaNVCu,
         [Bind("MaQuyen,MaNV")] PhanQuyen phanquyen)
     {
-        _context.PhanQuyen_Sua(MaQuyenCu, MaNVCu, phanquyen);
+        try
+        {
+            _context.PhanQuyen_Sua(MaQuyenCu, MaNVCu, phanquyen);
+        }
+        catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+        {
+            ModelState.AddModelError("",
+                "Nhân viên này đã có quyền này rồi.");
+
+            NapDanhSach();
+
+            // Giữ lại khóa cũ để lần lưu sau vẫn sửa đúng dòng
+            ViewBag.MaQuyenCu = MaQuyenCu;
+            ViewBag.MaNVCu = MaNVCu;
+
+            return View(phanquyen);
+        }
+
+        TempData["ThanhCong"] = "Cập nhật phân quyền thành công.";
+
         return RedirectToAction(nameof(Index));
     }
 
@@ -89,7 +108,24 @@ public class PhanQuyensController : Controller
     public IActionResult DeleteConfirmed(PhanQuyen pq)
     {
         _context.PhanQuyen_Xoa(pq.MaQuyen, pq.MaNV);
+
+        TempData["ThanhCong"] = "Xóa phân quyền thành công.";
+
         return RedirectToAction(nameof(Index));
+    }
+
+    // Nạp danh sách quyền và nhân viên cho các ô chọn
+    private void NapDanhSach()
+    {
+        ViewBag.Quyens = new SelectList(
+            _context.Quyen_DS(), "MaQuyen", "TenQuyen");
+
+        ViewBag.NhanViens = new SelectList(
+            _context.NhanVien_DS().Select(nv => new
+            {
+                nv.MaNV,
+                HoTen = nv.HoNV + " " + nv.TenNV
+            }), "MaNV", "HoTen");
     }
 
     private bool PhanQuyenExists(byte MaQuyen, byte MaNV)

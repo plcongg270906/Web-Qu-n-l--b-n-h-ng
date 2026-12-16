@@ -1,60 +1,204 @@
 @model WebQLBH.Models.NhanVien
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết nhân viên";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenNV)
+        ? "?"
+        : char.ToUpper(Model.TenNV.Trim()[0]).ToString();
+
+    var laQuanTri = (Context.Session.GetString("DanhSachQuyen") ?? "")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries)
+        .Contains("1");
 }
 
-<h1>Details</h1>
+<div class="sp-details-page">
 
-<div>
-    <h4>NhanVien</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HoNV)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HoNV)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenNV)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenNV)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DienThoai)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DienThoai)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenDN)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenDN)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AnhNV)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AnhNV)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.PhongBan.TenPB)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PhongBan.TenPB)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-MaNV="@Model?.MaNV">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- Tiêu đề -->
+    <div class="sp-details-header">
+
+        <div>
+            <h1>Chi tiết nhân viên</h1>
+
+            <p>
+                Xem thông tin chi tiết của nhân viên trong hệ thống.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
+
+    </div>
+
+    <!-- Nội dung chi tiết -->
+    <div class="sp-details-card">
+
+        <div class="sp-details-card-header">
+
+            <div>
+                <h5>Thông tin nhân viên</h5>
+                <p>Thông tin nhận diện và thuộc tính của nhân viên.</p>
+            </div>
+
+            <span class="sp-details-code">
+                Mã nhân viên: @Model.MaNV
+            </span>
+
+        </div>
+
+        <div class="sp-details-card-body">
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Thông tin cá nhân
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Họ nhân viên
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.HoNV
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên nhân viên
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenNV
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Điện thoại
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.DienThoai
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Email
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.Email
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Công việc
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Mã nhân viên
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.MaNV
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Phòng ban
+                            </span>
+                            <span class="sp-details-field-value">
+                                @(Model.PhongBan?.TenPB ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-details-divider" />
+
+            <div class="sp-details-section">
+
+                <h6 class="sp-details-section-title">
+                    Tài khoản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Tên đăng nhập
+                            </span>
+                            <span class="sp-details-field-value">
+                                @Model.TenDN
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-details-field">
+                            <span class="sp-details-field-label">
+                                Ảnh đại diện
+                            </span>
+                            <span class="sp-details-field-value @(string.IsNullOrWhiteSpace(Model.AnhNV) ? "text-muted" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.AnhNV) ? "Chưa có ảnh" : Model.AnhNV)
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút chức năng -->
+        <div class="sp-details-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Quay lại
+            </a>
+
+            @if (laQuanTri)
+            {
+                <a asp-action="Edit"
+                   asp-route-MaNV="@Model.MaNV"
+                   class="btn btn-primary">
+                    Chỉnh sửa nhân viên
+                </a>
+            }
+
+        </div>
+
+    </div>
+
 </div>

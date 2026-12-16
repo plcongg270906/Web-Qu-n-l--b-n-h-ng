@@ -1,116 +1,317 @@
 @model IEnumerable<WebQLBH.Models.NhanVien>
+@using System.Linq
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý nhân viên";
+
+    var danhSach = Model?.ToList()
+        ?? new List<WebQLBH.Models.NhanVien>();
+
+    int tong = danhSach.Count;
+
+    var danhSachPB = danhSach
+        .Select(x => x.PhongBan?.TenPB)
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
 }
 
-<h1>Index</h1>
-@if (TempData["ThanhCong"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["ThanhCong"]
+<div class="sp-page">
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ThanhCong"]
+        </div>
+    }
+
+    @if (TempData["ThatBai"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ThatBai"]
+        </div>
+    }
+
+    <!-- Tiêu đề và nút thêm -->
+    <div class="sp-heading">
+
+        <div class="sp-heading-title">
+            <span class="sp-title-icon">☻</span>
+            <h1>Quản lý nhân viên</h1>
+        </div>
+
+        @if (ViewBag.CoQuyenQuanTri == true)
+        {
+            <a asp-action="Create" class="btn btn-primary sp-add-btn">
+                <span>＋</span> Thêm nhân viên
+            </a>
+        }
+
     </div>
-}
 
-@if (TempData["ThatBai"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["ThatBai"]
-    </div>
-}
+    <!-- Khu vực tìm kiếm -->
+    <div class="sp-filter-card">
 
-@if (ViewBag.CoQuyenQuanTri == true)
-{
-    <p>
-        <a asp-action="Create">Create New</a>
-    </p>
-}
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.HoNV)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TenNV)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DienThoai)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Email)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TenDN)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.AnhNV)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PhongBan.TenPB)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.HoNV)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TenNV)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.DienThoai)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TenDN)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.AnhNV)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.PhongBan.TenPB)
-            </td>
-                <td>
-                    @Html.ActionLink("Chi tiết", "Details",
-                        new { MaNV = item.MaNV })
+        <div class="row g-3 align-items-end">
 
-                    @if (ViewBag.CoQuyenQuanTri == true)
+            <!-- Tìm kiếm -->
+            <div class="col-lg-5 col-md-6">
+
+                <label for="dmSearch" class="sp-filter-label">
+                    Tìm kiếm
+                </label>
+
+                <input type="text"
+                       id="dmSearch"
+                       class="form-control sp-filter-control"
+                       placeholder="Tên, điện thoại, email, tài khoản hoặc phòng ban..."
+                       autocomplete="off" />
+
+            </div>
+
+            <!-- Phân loại -->
+            <div class="col-lg-4 col-md-6">
+
+                <label for="dmCategory" class="sp-filter-label">
+                    Phân loại (Phòng ban)
+                </label>
+
+                <select id="dmCategory"
+                        class="form-select sp-filter-control">
+
+                    <option value="">Tất cả phòng ban</option>
+
+                    @foreach (var pb in danhSachPB)
                     {
-                        <span> | </span>
-
-                        @Html.ActionLink("Sửa", "Edit",
-                            new { MaNV = item.MaNV })
-
-                        <span> | </span>
-
-                        @Html.ActionLink("Xóa", "Delete",
-                            new { MaNV = item.MaNV })
-
-                        <span> | </span>
-
-                        <form asp-action="ResetMatKhau"
-                              method="post"
-                              class="d-inline"
-                              onsubmit="return confirm('Bạn có chắc muốn reset mật khẩu nhân viên này không?');">
-
-                            <input type="hidden"
-                                   name="MaNV"
-                                   value="@item.MaNV" />
-
-                            <button type="submit"
-                                    class="btn btn-warning btn-sm">
-                                Reset mật khẩu
-                            </button>
-                        </form>
+                        <option value="@pb">
+                            @pb
+                        </option>
                     }
-                </td>
-        </tr>
+
+                </select>
+
+            </div>
+
+            <!-- Nút lọc và đặt lại -->
+            <div class="col-lg-3 col-md-12">
+
+                <div class="sp-filter-actions">
+
+                    <button type="button"
+                            id="dmFilterBtn"
+                            class="btn btn-primary sp-filter-btn">
+                        Lọc
+                    </button>
+
+                    <button type="button"
+                            id="dmResetBtn"
+                            class="btn btn-outline-secondary sp-reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bảng nhân viên -->
+    <div class="sp-table-card">
+
+        <div class="sp-table-header">
+
+            <div>
+                <h5>Danh sách nhân viên</h5>
+                <p>Thông tin các nhân viên hiện có trong hệ thống.</p>
+            </div>
+
+            <span class="sp-total-label">
+                @tong nhân viên
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle mb-0 dm-table"
+                   id="dmTable"
+                   data-label="nhân viên">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Nhân viên</th>
+                        <th>Liên hệ</th>
+                        <th>Tài khoản</th>
+                        <th>Phòng ban</th>
+                        <th class="text-center dm-col-actions-wide">Thao tác</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (danhSach.Count > 0)
+                    {
+                        foreach (var item in danhSach)
+                        {
+                            <tr data-search="@item.HoNV @item.TenNV @item.DienThoai @item.Email @item.TenDN @(item.PhongBan?.TenPB)"
+                                data-category="@(item.PhongBan?.TenPB)">
+
+                                <!-- Họ tên -->
+                                <td>
+
+                                    <div class="dm-user">
+
+                                        <div class="dm-user-avatar">
+                                            @(string.IsNullOrWhiteSpace(item.TenNV) ? "?" : char.ToUpper(item.TenNV.Trim()[0]).ToString())
+                                        </div>
+
+                                        <div>
+
+                                            <div class="dm-name">
+                                                @item.HoNV @item.TenNV
+                                            </div>
+
+                                            <small class="text-muted">
+                                                Mã NV: @item.MaNV
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- Liên hệ -->
+                                <td>
+
+                                    <span class="dm-line">
+                                        @(string.IsNullOrWhiteSpace(item.DienThoai) ? "—" : item.DienThoai)
+                                    </span>
+
+                                    <span class="dm-sub">
+                                        @(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)
+                                    </span>
+
+                                </td>
+
+                                <!-- Tài khoản -->
+                                <td>
+                                    <span class="dm-chip">
+                                        @item.TenDN
+                                    </span>
+                                </td>
+
+                                <!-- Phòng ban -->
+                                <td>
+                                    @(item.PhongBan?.TenPB ?? "Chưa có")
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-center text-nowrap">
+
+                                    @Html.ActionLink(
+                                        "Chi tiết",
+                                        "Details",
+                                        new { MaNV = item.MaNV },
+                                        new { @class = "btn btn-outline-info btn-sm me-1" }
+                                    )
+
+                                    @if (ViewBag.CoQuyenQuanTri == true)
+                                    {
+                                        @Html.ActionLink(
+                                            "Sửa",
+                                            "Edit",
+                                            new { MaNV = item.MaNV },
+                                            new { @class = "btn btn-outline-primary btn-sm me-1" }
+                                        )
+
+                                        @Html.ActionLink(
+                                            "Xóa",
+                                            "Delete",
+                                            new { MaNV = item.MaNV },
+                                            new { @class = "btn btn-outline-danger btn-sm me-1" }
+                                        )
+
+                                        <form asp-action="ResetMatKhau"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Bạn có chắc muốn reset mật khẩu nhân viên này không?');">
+
+                                            <input type="hidden" name="MaNV" value="@item.MaNV" />
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-warning btn-sm">
+                                                Reset mật khẩu
+                                            </button>
+
+                                        </form>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    Chưa có nhân viên nào
+                                </h5>
+
+                                <p class="text-muted mb-3">
+                                    Hãy thêm nhân viên để bắt đầu quản lý.
+                                </p>
+
+                                @if (ViewBag.CoQuyenQuanTri == true)
+                                {
+                                    <a asp-action="Create" class="btn btn-primary">Thêm nhân viên</a>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Không tìm thấy kết quả -->
+                    <tr id="dmNoResult" style="display: none;">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Không tìm thấy nhân viên phù hợp.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Chân bảng và phân trang -->
+        <div class="sp-table-footer">
+
+            <span id="dmResultCount">
+                Hiển thị @Math.Min(5, tong) / @tong nhân viên
+            </span>
+
+            <nav aria-label="Phân trang nhân viên">
+                <ul class="pagination sp-pagination mb-0"
+                    id="dmPagination">
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
 }
-    </tbody>
-</table>

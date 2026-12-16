@@ -1,84 +1,248 @@
 @model WebQLBH.Models.KhachHang
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa khách hàng";
+
+    var chuCai = string.IsNullOrWhiteSpace(Model.TenKH)
+        ? "?"
+        : char.ToUpper(Model.TenKH.Trim()[0]).ToString();
 }
 
-<h1>Delete</h1>
+<div class="sp-delete-page">
 
-<h3>Are you sure you want to delete this?</h3>
+    <!-- Tiêu đề -->
+    <div class="sp-delete-header">
 
-<div>
-    <h4>KhachHang</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaKH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaKH)
-        </dd>
+        <div>
+            <span class="sp-delete-subtitle">QUẢN LÝ BÁN HÀNG</span>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.HoKH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.HoKH)
-        </dd>
+            <h1>Xóa khách hàng</h1>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TenKH)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TenKH)
-        </dd>
+            <p>
+                Kiểm tra thông tin trước khi xác nhận xóa khách hàng.
+            </p>
+        </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DienThoai)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DienThoai)
-        </dd>
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quay lại danh sách
+        </a>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
+    </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DiaChi)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DiaChi)
-        </dd>
+    <!-- Khung xác nhận xóa -->
+    <div class="sp-delete-card">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.TenXP)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.TenXP)
-        </dd>
+        <div class="sp-delete-card-header">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong.Tinh.TenTinh)
-        </dd>
+            <div>
+                <h5>Thông tin khách hàng</h5>
+                <p>Thông tin khách hàng sẽ được xóa khỏi hệ thống.</p>
+            </div>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TenDN)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TenDN)
-        </dd>
-    </dl>
+            <span class="sp-delete-code">
+                Mã khách hàng: @Model.MaKH
+            </span>
 
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="MaKH" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+        </div>
+
+        <div class="sp-delete-card-body">
+
+            <!-- Cảnh báo -->
+            <div class="sp-delete-warning">
+
+                <div class="sp-delete-warning-icon">
+                    !
+                </div>
+
+                <div>
+                    <h6>Xác nhận xóa khách hàng?</h6>
+
+                    <p>
+                        Bạn có chắc chắn muốn xóa khách hàng này không?
+                        Khách hàng đã có đơn bán hàng sẽ không thể xóa.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Khối nhận diện -->
+            <div class="dm-hero dm-hero-danger">
+
+                <div class="dm-hero-avatar">
+                    @chuCai
+                </div>
+
+                <div class="dm-hero-info">
+                    <h5>@Model.HoKH @Model.TenKH</h5>
+                    <span class="dm-hero-tag">Tài khoản: @Model.TenDN</span>
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Thông tin cá nhân
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Họ khách hàng
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.HoKH
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Tên khách hàng
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.TenKH
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Điện thoại
+                            </span>
+                            <span class="sp-delete-field-value @(string.IsNullOrWhiteSpace(Model.DienThoai) ? "dm-field-empty" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.DienThoai) ? "Chưa có" : Model.DienThoai)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Email
+                            </span>
+                            <span class="sp-delete-field-value @(string.IsNullOrWhiteSpace(Model.Email) ? "dm-field-empty" : "")">
+                                @(string.IsNullOrWhiteSpace(Model.Email) ? "Chưa có" : Model.Email)
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Địa chỉ liên hệ
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Địa chỉ
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.DiaChi
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Xã phường
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @(Model.XaPhuong?.TenXP ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Tỉnh / thành phố
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @(Model.XaPhuong?.Tinh?.TenTinh ?? "Chưa có")
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="sp-delete-divider" />
+
+            <div class="sp-delete-section">
+
+                <h6 class="sp-delete-section-title">
+                    Tài khoản
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Mã khách hàng
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.MaKH
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="sp-delete-field">
+                            <span class="sp-delete-field-label">
+                                Tên đăng nhập
+                            </span>
+                            <span class="sp-delete-field-value">
+                                @Model.TenDN
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nút xác nhận -->
+        <div class="sp-delete-actions">
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Hủy
+            </a>
+
+            <form asp-action="Delete">
+
+                <input type="hidden" asp-for="MaKH" />
+
+                <button type="submit" class="btn btn-danger">
+                    Xác nhận xóa
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
