@@ -167,7 +167,15 @@
                                     <div class="dm-user">
 
                                         <div class="dm-user-avatar">
-                                            @(string.IsNullOrWhiteSpace(item.TenNV) ? "?" : char.ToUpper(item.TenNV.Trim()[0]).ToString())
+                                            @if (!string.IsNullOrEmpty(item.AnhNV))
+                                            {
+                                                <img src="@Url.Content("~/images/employees/" + item.AnhNV)"
+                                                     alt="@item.TenNV" />
+                                            }
+                                            else
+                                            {
+                                                @(string.IsNullOrWhiteSpace(item.TenNV) ? "?" : char.ToUpper(item.TenNV.Trim()[0]).ToString())
+                                            }
                                         </div>
 
                                         <div>
@@ -237,19 +245,14 @@
                                             new { @class = "btn btn-outline-danger btn-sm me-1" }
                                         )
 
-                                        <form asp-action="ResetMatKhau"
-                                              method="post"
-                                              class="d-inline"
-                                              onsubmit="return confirm('Bạn có chắc muốn reset mật khẩu nhân viên này không?');">
-
-                                            <input type="hidden" name="MaNV" value="@item.MaNV" />
-
-                                            <button type="submit"
-                                                    class="btn btn-outline-warning btn-sm">
-                                                Reset mật khẩu
-                                            </button>
-
-                                        </form>
+                                        <button type="button"
+                                                class="btn btn-outline-warning btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#resetMatKhauModal"
+                                                data-ma="@item.MaNV"
+                                                data-ten="@item.HoNV @item.TenNV">
+                                            Reset mật khẩu
+                                        </button>
                                     }
 
                                 </td>
@@ -311,7 +314,72 @@
 
 </div>
 
+<!-- Hộp thoại xác nhận reset mật khẩu -->
+<div class="modal fade"
+     id="resetMatKhauModal"
+     tabindex="-1"
+     aria-labelledby="resetMatKhauTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form asp-action="ResetMatKhau" method="post">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="resetMatKhauTitle">
+                        Xác nhận reset mật khẩu
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Đóng"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" name="MaNV" id="resetMaNV" />
+
+                    <p class="mb-2">
+                        Bạn có chắc muốn reset mật khẩu của nhân viên
+                        <strong id="resetTenNV"></strong> không?
+                    </p>
+
+                    <p class="text-muted small mb-0">
+                        Mật khẩu sẽ được đặt lại về đúng tên đăng nhập của nhân viên.
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Hủy
+                    </button>
+
+                    <button type="submit" class="btn btn-warning">
+                        Xác nhận reset
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
 @section Scripts {
     <script src="~/js/danhmuc-index.js"
+            asp-append-version="true"></script>
+    <script src="~/js/nhanvien-index.js"
             asp-append-version="true"></script>
 }

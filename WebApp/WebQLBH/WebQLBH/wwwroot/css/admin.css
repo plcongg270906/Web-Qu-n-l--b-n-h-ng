@@ -2249,3 +2249,14 @@ body.admin-page {
 .dm-col-actions-wide {
     width: 370px;
 }
+
+/* Ảnh đại diện nhân viên trong danh sách */
+.dm-user-avatar {
+    overflow: hidden;
+}
+
+    .dm-user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }

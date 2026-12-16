@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,10 +11,14 @@ using WebQLBH.Data;
 public class NhanViensController : Controller
 {
     private readonly AppDbContext _context;
+    private readonly IWebHostEnvironment _environment;
 
-    public NhanViensController(AppDbContext context)
+    public NhanViensController(
+        AppDbContext context,
+        IWebHostEnvironment environment)
     {
         _context = context;
+        _environment = environment;
     }
 
     // GET: NHANVIENS
@@ -50,8 +56,33 @@ public class NhanViensController : Controller
     [ValidateAntiForgeryToken]
     [SessionAuthorize(1)]
     public async Task<IActionResult> Create(
-        [Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,AnhNV,MaPB")] NhanVien nhanvien)
+        [Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,AnhNV,MaPB")] NhanVien nhanvien,
+        IFormFile? AnhFile)
     {
+        // Kiểm tra tệp ảnh
+        if (AnhFile != null && AnhFile.Length > 0)
+        {
+            string? loi = KiemTraAnh(AnhFile);
+
+            // Nếu ảnh không hợp lệ thì quay lại form
+            if (loi != null)
+            {
+                ModelState.AddModelError(string.Empty, loi);
+
+                ViewBag.PhongBans = new SelectList(
+                    _context.PhongBan_DS(), "MaPB", "TenPB", nhanvien.MaPB);
+
+                return View(nhanvien);
+            }
+
+            // Lưu ảnh vào thư mục nhân viên, gán tên file vào AnhNV
+            nhanvien.AnhNV = await LuuAnh(AnhFile);
+        }
+        else
+        {
+            nhanvien.AnhNV = "";
+        }
+
         _context.NhanVien_Them(nhanvien);
         return RedirectToAction(nameof(Index));
     }
@@ -71,8 +102,44 @@ public class NhanViensController : Controller
     [ValidateAntiForgeryToken]
     [SessionAuthorize(1)]
     public async Task<IActionResult> Edit(byte? manv,
-        [Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,AnhNV,MaPB")] NhanVien nhanvien)
+        [Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,AnhNV,MaPB")] NhanVien nhanvien,
+        IFormFile? AnhFile)
     {
+        // Lấy thông tin nhân viên hiện tại để giữ ảnh cũ
+        var nhanVienHienTai = _context.NhanVien_CT(nhanvien.MaNV);
+
+        if (nhanVienHienTai == null)
+        {
+            return NotFound();
+        }
+
+        // Kiểm tra ảnh mới nếu người dùng chọn
+        if (AnhFile != null && AnhFile.Length > 0)
+        {
+            string? loi = KiemTraAnh(AnhFile);
+
+            // Nếu ảnh không hợp lệ thì quay lại trang Edit
+            if (loi != null)
+            {
+                ModelState.AddModelError(string.Empty, loi);
+
+                ViewBag.PhongBans = new SelectList(
+                    _context.PhongBan_DS(), "MaPB", "TenPB", nhanvien.MaPB);
+
+                nhanvien.AnhNV = nhanVienHienTai.AnhNV;
+
+                return View(nhanvien);
+            }
+
+            // Lưu ảnh mới, cập nhật tên ảnh
+            nhanvien.AnhNV = await LuuAnh(AnhFile);
+        }
+        else
+        {
+            // Không chọn ảnh mới thì giữ ảnh hiện tại
+            nhanvien.AnhNV = nhanVienHienTai.AnhNV;
+        }
+
         _context.NhanVien_Sua(nhanvien);
         return RedirectToAction(nameof(Index));
     }
@@ -102,6 +169,59 @@ public class NhanViensController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    // Kiểm tra định dạng và dung lượng ảnh, trả về nội dung lỗi (null nếu hợp lệ)
+    private string? KiemTraAnh(IFormFile anhFile)
+    {
+        string[] dinhDangAnh =
+        {
+            ".jpg", ".jpeg", ".png", ".webp", ".gif"
+        };
+
+        string extension = Path.GetExtension(
+            Path.GetFileName(anhFile.FileName)
+        ).ToLowerInvariant();
+
+        if (!dinhDangAnh.Contains(extension))
+        {
+            return "Chỉ chấp nhận ảnh JPG, JPEG, PNG, WEBP hoặc GIF.";
+        }
+
+        if (anhFile.Length > 5 * 1024 * 1024)
+        {
+            return "Dung lượng ảnh không được vượt quá 5 MB.";
+        }
+
+        return null;
+    }
+
+    // Lưu ảnh vào wwwroot/images/employees, trả về tên file mới
+    private async Task<string> LuuAnh(IFormFile anhFile)
+    {
+        string extension = Path.GetExtension(
+            Path.GetFileName(anhFile.FileName)
+        ).ToLowerInvariant();
+
+        string folderPath = Path.Combine(
+            _environment.WebRootPath,
+            "images",
+            "employees"
+        );
+
+        Directory.CreateDirectory(folderPath);
+
+        // Tạo tên file mới để tránh trùng ảnh
+        string fileName = Guid.NewGuid().ToString("N") + extension;
+
+        string filePath = Path.Combine(folderPath, fileName);
+
+        using (var stream = new FileStream(filePath, FileMode.Create))
+        {
+            await anhFile.CopyToAsync(stream);
+        }
+
+        return fileName;
     }
 
     private bool NhanVienExists(byte? manv)

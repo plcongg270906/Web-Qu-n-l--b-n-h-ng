@@ -50,128 +50,159 @@
 
         <div class="sp-details-card-body">
 
-            <div class="sp-details-section">
+            <div class="row g-4">
 
-                <h6 class="sp-details-section-title">
-                    Thông tin cá nhân
-                </h6>
+                <!-- Hình ảnh -->
+                <div class="col-lg-4">
 
-                <div class="row g-3">
+                    <div class="sp-details-image-section">
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Họ nhân viên
-                            </span>
-                            <span class="sp-details-field-value">
-                                @Model.HoNV
-                            </span>
+                        <div class="sp-details-image">
+
+                            @if (!string.IsNullOrEmpty(Model.AnhNV))
+                            {
+                                <img src="@Url.Content("~/images/employees/" + Model.AnhNV)"
+                                     alt="@Model.HoNV @Model.TenNV" />
+                            }
+                            else
+                            {
+                                <div class="sp-details-no-image">
+                                    Không có hình ảnh
+                                </div>
+                            }
+
                         </div>
-                    </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Tên nhân viên
-                            </span>
-                            <span class="sp-details-field-value">
-                                @Model.TenNV
-                            </span>
-                        </div>
-                    </div>
+                        <h5>
+                            @Model.HoNV @Model.TenNV
+                        </h5>
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Điện thoại
-                            </span>
-                            <span class="sp-details-field-value">
-                                @Model.DienThoai
-                            </span>
-                        </div>
-                    </div>
+                        <p>
+                            @(Model.PhongBan?.TenPB ?? "Chưa có")
+                        </p>
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Email
-                            </span>
-                            <span class="sp-details-field-value">
-                                @Model.Email
-                            </span>
-                        </div>
                     </div>
 
                 </div>
 
-            </div>
+                <!-- Thông tin chi tiết -->
+                <div class="col-lg-8">
 
-            <hr class="sp-details-divider" />
+                    <div class="sp-details-section">
 
-            <div class="sp-details-section">
+                        <h6 class="sp-details-section-title">
+                            Thông tin cá nhân
+                        </h6>
 
-                <h6 class="sp-details-section-title">
-                    Công việc
-                </h6>
+                        <div class="row g-3">
 
-                <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Họ nhân viên
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Model.HoNV
+                                    </span>
+                                </div>
+                            </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Mã nhân viên
-                            </span>
-                            <span class="sp-details-field-value">
-                                @Model.MaNV
-                            </span>
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Tên nhân viên
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Model.TenNV
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Điện thoại
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Model.DienThoai
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Email
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Model.Email
+                                    </span>
+                                </div>
+                            </div>
+
                         </div>
+
                     </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Phòng ban
-                            </span>
-                            <span class="sp-details-field-value">
-                                @(Model.PhongBan?.TenPB ?? "Chưa có")
-                            </span>
+                    <hr class="sp-details-divider" />
+
+                    <div class="sp-details-section">
+
+                        <h6 class="sp-details-section-title">
+                            Công việc
+                        </h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Mã nhân viên
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Model.MaNV
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Phòng ban
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @(Model.PhongBan?.TenPB ?? "Chưa có")
+                                    </span>
+                                </div>
+                            </div>
+
                         </div>
+
                     </div>
 
-                </div>
+                    <hr class="sp-details-divider" />
 
-            </div>
+                    <div class="sp-details-section">
 
-            <hr class="sp-details-divider" />
+                        <h6 class="sp-details-section-title">
+                            Tài khoản
+                        </h6>
 
-            <div class="sp-details-section">
+                        <div class="row g-3">
 
-                <h6 class="sp-details-section-title">
-                    Tài khoản
-                </h6>
+                            <div class="col-md-6">
+                                <div class="sp-details-field">
+                                    <span class="sp-details-field-label">
+                                        Tên đăng nhập
+                                    </span>
+                                    <span class="sp-details-field-value">
+                                        @Model.TenDN
+                                    </span>
+                                </div>
+                            </div>
 
-                <div class="row g-3">
-
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Tên đăng nhập
-                            </span>
-                            <span class="sp-details-field-value">
-                                @Model.TenDN
-                            </span>
                         </div>
-                    </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-details-field">
-                            <span class="sp-details-field-label">
-                                Ảnh đại diện
-                            </span>
-                            <span class="sp-details-field-value @(string.IsNullOrWhiteSpace(Model.AnhNV) ? "text-muted" : "")">
-                                @(string.IsNullOrWhiteSpace(Model.AnhNV) ? "Chưa có ảnh" : Model.AnhNV)
-                            </span>
-                        </div>
                     </div>
 
                 </div>

@@ -43,7 +43,7 @@
 
         <div class="sp-create-card-body">
 
-            <form asp-action="Create">
+            <form asp-action="Create" enctype="multipart/form-data">
 
                 <div asp-validation-summary="ModelOnly"
                      class="text-danger mb-3">
@@ -243,27 +243,57 @@
 
                         </div>
 
-                        <!-- Ảnh đại diện -->
+                    </div>
+
+                </div>
+
+                <hr class="sp-create-divider" />
+
+                <div class="sp-create-section">
+
+                    <h6 class="sp-create-section-title">
+                        Ảnh đại diện
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <!-- Ảnh nhân viên -->
                         <div class="col-md-6">
 
                             <div class="form-group">
 
-                                <label asp-for="AnhNV"
+                                <label for="AnhFile"
                                        class="control-label sp-create-field-label">
-                                    Ảnh đại diện
+                                    Ảnh nhân viên
                                 </label>
 
-                                <input asp-for="AnhNV"
+                                <input type="file"
+                                       id="AnhFile"
+                                       name="AnhFile"
                                        class="form-control sp-create-input"
-                                       placeholder="Nhập tên tệp hoặc đường dẫn ảnh..." />
+                                       accept=".jpg,.jpeg,.png,.webp,.gif" />
 
                                 <small class="text-muted">
-                                    Không bắt buộc. Tối đa 250 ký tự.
+                                    Chọn ảnh JPG, PNG, WEBP hoặc GIF (tối đa 5 MB).
                                 </small>
 
-                                <span asp-validation-for="AnhNV"
-                                      class="text-danger">
-                                </span>
+                                <span id="spImageError" class="text-danger"></span>
+
+                                <!-- Xem trước ảnh -->
+                                <div id="spImagePreviewContainer"
+                                     class="sp-image-preview-container"
+                                     style="display:none;">
+
+                                    <img id="spImagePreview"
+                                         src=""
+                                         alt="Ảnh xem trước" />
+
+                                    <div id="spImageFileName"
+                                         class="text-muted small mt-2">
+
+                                    </div>
+
+                                </div>
 
                             </div>
 
@@ -300,4 +330,7 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script src="~/js/sanphams-create.js"
+            asp-append-version="true"></script>
 }

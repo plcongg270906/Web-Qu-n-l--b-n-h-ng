@@ -66,144 +66,159 @@
 
             </div>
 
-            <!-- Khối nhận diện -->
-            <div class="dm-hero dm-hero-danger">
+            <div class="row g-4">
 
-                <div class="dm-hero-avatar">
-                    @chuCai
-                </div>
+                <!-- Hình ảnh -->
+                <div class="col-lg-4">
 
-                <div class="dm-hero-info">
-                    <h5>@Model.HoNV @Model.TenNV</h5>
-                    <span class="dm-hero-tag">Phòng ban: @(Model.PhongBan?.TenPB ?? "Chưa có")</span>
-                </div>
+                    <div class="sp-delete-image-section">
 
-            </div>
+                        <div class="sp-delete-image">
 
-            <hr class="sp-delete-divider" />
+                            @if (!string.IsNullOrEmpty(Model.AnhNV))
+                            {
+                                <img src="@Url.Content("~/images/employees/" + Model.AnhNV)"
+                                     alt="@Model.HoNV @Model.TenNV" />
+                            }
+                            else
+                            {
+                                <div class="sp-delete-no-image">
+                                    Không có hình ảnh
+                                </div>
+                            }
 
-            <div class="sp-delete-section">
-
-                <h6 class="sp-delete-section-title">
-                    Thông tin cá nhân
-                </h6>
-
-                <div class="row g-3">
-
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Họ nhân viên
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @Model.HoNV
-                            </span>
                         </div>
-                    </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Tên nhân viên
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @Model.TenNV
-                            </span>
-                        </div>
-                    </div>
+                        <h5>
+                            @Model.HoNV @Model.TenNV
+                        </h5>
 
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Điện thoại
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @Model.DienThoai
-                            </span>
-                        </div>
-                    </div>
+                        <p>
+                            @(Model.PhongBan?.TenPB ?? "Chưa có")
+                        </p>
 
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Email
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @Model.Email
-                            </span>
-                        </div>
                     </div>
 
                 </div>
 
-            </div>
+                <!-- Thông tin chi tiết -->
+                <div class="col-lg-8">
 
-            <hr class="sp-delete-divider" />
+                    <div class="sp-delete-section">
 
-            <div class="sp-delete-section">
+                        <h6 class="sp-delete-section-title">
+                            Thông tin cá nhân
+                        </h6>
 
-                <h6 class="sp-delete-section-title">
-                    Công việc
-                </h6>
+                        <div class="row g-3">
 
-                <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Họ nhân viên
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Model.HoNV
+                                    </span>
+                                </div>
+                            </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Mã nhân viên
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @Model.MaNV
-                            </span>
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Tên nhân viên
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Model.TenNV
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Điện thoại
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Model.DienThoai
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Email
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Model.Email
+                                    </span>
+                                </div>
+                            </div>
+
                         </div>
+
                     </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Phòng ban
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @(Model.PhongBan?.TenPB ?? "Chưa có")
-                            </span>
+                    <hr class="sp-delete-divider" />
+
+                    <div class="sp-delete-section">
+
+                        <h6 class="sp-delete-section-title">
+                            Công việc
+                        </h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Mã nhân viên
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Model.MaNV
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Phòng ban
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @(Model.PhongBan?.TenPB ?? "Chưa có")
+                                    </span>
+                                </div>
+                            </div>
+
                         </div>
+
                     </div>
 
-                </div>
+                    <hr class="sp-delete-divider" />
 
-            </div>
+                    <div class="sp-delete-section">
 
-            <hr class="sp-delete-divider" />
+                        <h6 class="sp-delete-section-title">
+                            Tài khoản
+                        </h6>
 
-            <div class="sp-delete-section">
+                        <div class="row g-3">
 
-                <h6 class="sp-delete-section-title">
-                    Tài khoản
-                </h6>
+                            <div class="col-md-6">
+                                <div class="sp-delete-field">
+                                    <span class="sp-delete-field-label">
+                                        Tên đăng nhập
+                                    </span>
+                                    <span class="sp-delete-field-value">
+                                        @Model.TenDN
+                                    </span>
+                                </div>
+                            </div>
 
-                <div class="row g-3">
-
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Tên đăng nhập
-                            </span>
-                            <span class="sp-delete-field-value">
-                                @Model.TenDN
-                            </span>
                         </div>
-                    </div>
 
-                    <div class="col-md-6">
-                        <div class="sp-delete-field">
-                            <span class="sp-delete-field-label">
-                                Ảnh đại diện
-                            </span>
-                            <span class="sp-delete-field-value @(string.IsNullOrWhiteSpace(Model.AnhNV) ? "dm-field-empty" : "")">
-                                @(string.IsNullOrWhiteSpace(Model.AnhNV) ? "Chưa có ảnh" : Model.AnhNV)
-                            </span>
-                        </div>
                     </div>
 
                 </div>
