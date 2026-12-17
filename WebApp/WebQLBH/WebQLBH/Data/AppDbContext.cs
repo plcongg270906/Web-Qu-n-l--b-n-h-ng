@@ -3,6 +3,7 @@ using WebQLBH.Models;
 using System.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Identity;
+using System.Text.Json;
 
 namespace WebQLBH.Data
 {
@@ -1233,6 +1234,33 @@ namespace WebQLBH.Data
 
             return dsCTBH;
         }
+        //Khách đặt hàng: tạo đơn và toàn bộ chi tiết trong một giao dịch
+        //dsMua: danh sách (mã sản phẩm, số lượng). Trả về mã đơn mới
+        public string DonBH_DatHang(short MaKH, byte MaNV, string DCGH,
+            string MaXP, List<KeyValuePair<string, int>> dsMua)
+        {
+            var chiTiet = JsonSerializer.Serialize(
+                dsMua.Select(x => new { MaSP = x.Key, SLB = x.Value }));
+
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "DonBH_DatHang";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new SqlParameter("@MaKH", MaKH));
+            cmd.Parameters.Add(new SqlParameter("@MaNV", MaNV));
+            cmd.Parameters.Add(new SqlParameter("@DCGH", DCGH));
+            cmd.Parameters.Add(new SqlParameter("@MaXP", MaXP));
+            cmd.Parameters.Add(new SqlParameter("@ChiTiet", chiTiet));
+            Database.OpenConnection();
+            try
+            {
+                return Convert.ToString(cmd.ExecuteScalar())!.Trim();
+            }
+            finally
+            {
+                Database.CloseConnection();
+            }
+        }
+
         //17. Thống kê Dashboard
         public DashboardViewModel Dashboard_ThongKe()
         {

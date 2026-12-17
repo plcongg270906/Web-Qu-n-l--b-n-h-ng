@@ -1,0 +1,103 @@
+@model WebQLBH.Models.DonBH
+
+@{
+    Layout = "_LayoutShop";
+    ViewData["Title"] = "Đơn hàng #" + Model.MaDBH.Trim();
+
+    var dsChiTiet = (List<WebQLBH.Models.CTBH>)ViewBag.ChiTiet;
+    bool daGiao = Model.NgayGiao != null;
+    decimal tongTien = dsChiTiet.Sum(x => x.SLB * x.DGB);
+}
+
+<div class="shop-page-title">
+    <h1>Đơn hàng #@Model.MaDBH.Trim()</h1>
+    <a asp-action="Index">
+        <i class="bi bi-arrow-left me-1"></i>Danh sách đơn hàng
+    </a>
+</div>
+
+<div class="shop-cart">
+
+    <div class="shop-box">
+
+        <h2><i class="bi bi-box-seam me-2"></i>Sản phẩm đã đặt</h2>
+
+        @foreach (var ct in dsChiTiet)
+        {
+            <div class="shop-order-line">
+
+                <a asp-controller="Home"
+                   asp-action="ChiTiet"
+                   asp-route-id="@ct.MaSP.Trim()"
+                   class="shop-cart-image shop-order-line-image">
+
+                    @if (!string.IsNullOrEmpty(ct.SanPham.AnhSP))
+                    {
+                        <img src="@Url.Content("~/images/products/" + ct.SanPham.AnhSP)"
+                             alt="@ct.SanPham.TenSP" />
+                    }
+                    else
+                    {
+                        <span class="shop-no-image">Không có ảnh</span>
+                    }
+
+                </a>
+
+                <div class="shop-cart-info">
+                    <div class="shop-card-name">@ct.SanPham.TenSP</div>
+                    <div class="shop-card-type">
+                        @ct.DGB.ToString("N0") đ x @ct.SLB
+                    </div>
+                </div>
+
+                <div class="shop-cart-total">
+                    @((ct.SLB * ct.DGB).ToString("N0")) đ
+                </div>
+
+            </div>
+        }
+
+        <div class="shop-summary-row shop-summary-total mt-3">
+            <span>Tổng cộng</span>
+            <b>@tongTien.ToString("N0") đ</b>
+        </div>
+
+    </div>
+
+    <aside class="shop-summary">
+
+        <h2>Thông tin đơn hàng</h2>
+
+        <div class="shop-summary-row">
+            <span>Trạng thái</span>
+            <span class="shop-status @(daGiao ? "shop-status-done" : "shop-status-wait")">
+                @(daGiao ? "Đã giao" : "Chờ giao")
+            </span>
+        </div>
+
+        <div class="shop-summary-row">
+            <span>Ngày đặt</span>
+            <b>@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</b>
+        </div>
+
+        @if (daGiao)
+        {
+            <div class="shop-summary-row">
+                <span>Ngày giao</span>
+                <b>@Model.NgayGiao.Value.ToString("dd/MM/yyyy HH:mm")</b>
+            </div>
+        }
+
+        <div class="shop-summary-row">
+            <span>Thanh toán</span>
+            <b>Khi nhận hàng</b>
+        </div>
+
+        <div class="shop-summary-address">
+            <span>Giao đến</span>
+            <b>@Model.DCGH, @Model.XaPhuong.TenXP</b>
+        </div>
+
+    </aside>
+
+</div>

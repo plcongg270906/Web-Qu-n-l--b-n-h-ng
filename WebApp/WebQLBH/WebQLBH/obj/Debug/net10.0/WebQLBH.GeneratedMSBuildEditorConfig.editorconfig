@@ -111,6 +111,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uQkhzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/DonHang/ChiTiet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uSGFuZ1xDaGlUaWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/DonHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uSGFuZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/DonMHs/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uTUhzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -149,6 +157,18 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/DonViTinhs/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uVmlUaW5oc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/GioHang/DatHang.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lvSGFuZ1xEYXRIYW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/GioHang/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lvSGFuZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/GioHang/ThanhCong.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2lvSGFuZ1xUaGFuaENvbmcuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/CongPhanLap66130353/WebApp/WebQLBH/WebQLBH/Views/Home/ChiTiet.cshtml]

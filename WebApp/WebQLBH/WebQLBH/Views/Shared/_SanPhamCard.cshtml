@@ -1,41 +1,79 @@
 @model WebQLBH.Models.SanPham
 
-<a asp-controller="Home"
-   asp-action="ChiTiet"
-   asp-route-id="@Model.MaSP.Trim()"
-   class="shop-card">
+@{
+    bool laNhanVien =
+        !string.IsNullOrEmpty(Context.Session.GetString("Username"));
 
-    <div class="shop-card-image">
+    string duongDanHienTai = Context.Request.Path + Context.Request.QueryString;
+}
 
-        @if (!string.IsNullOrEmpty(Model.AnhSP))
-        {
-            <img src="@Url.Content("~/images/products/" + Model.AnhSP)"
-                 alt="@Model.TenSP" />
-        }
-        else
-        {
-            <span class="shop-no-image">Không có ảnh</span>
-        }
+<div class="shop-card">
 
-        @if (Model.TonKho <= 0)
-        {
-            <span class="shop-badge shop-badge-out">Hết hàng</span>
-        }
-        else if (Model.TonKho <= 5)
-        {
-            <span class="shop-badge shop-badge-low">Sắp hết</span>
-        }
+    <a asp-controller="Home"
+       asp-action="ChiTiet"
+       asp-route-id="@Model.MaSP.Trim()"
+       class="shop-card-link">
 
-    </div>
+        <div class="shop-card-image">
 
-    <div class="shop-card-body">
+            @if (!string.IsNullOrEmpty(Model.AnhSP))
+            {
+                <img src="@Url.Content("~/images/products/" + Model.AnhSP)"
+                     alt="@Model.TenSP" />
+            }
+            else
+            {
+                <span class="shop-no-image">Không có ảnh</span>
+            }
 
-        <div class="shop-card-type">@Model.LoaiSP.TenLSP</div>
+            @if (Model.TonKho <= 0)
+            {
+                <span class="shop-badge shop-badge-out">Hết hàng</span>
+            }
+            else if (Model.TonKho <= 5)
+            {
+                <span class="shop-badge shop-badge-low">Sắp hết</span>
+            }
 
-        <div class="shop-card-name">@Model.TenSP</div>
+        </div>
 
-        <div class="shop-price">@Model.DonGia.ToString("N0") đ</div>
+        <div class="shop-card-body">
 
-    </div>
+            <div class="shop-card-type">@Model.LoaiSP.TenLSP</div>
 
-</a>
+            <div class="shop-card-name">@Model.TenSP</div>
+
+            <div class="shop-price">@Model.DonGia.ToString("N0") đ</div>
+
+        </div>
+
+    </a>
+
+    @if (!laNhanVien)
+    {
+        <form asp-controller="GioHang"
+              asp-action="Them"
+              method="post"
+              class="shop-card-add">
+
+            <input type="hidden" name="maSP" value="@Model.MaSP.Trim()" />
+            <input type="hidden" name="soLuong" value="1" />
+            <input type="hidden" name="returnUrl" value="@duongDanHienTai" />
+
+            @if (Model.TonKho <= 0)
+            {
+                <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled>
+                    Hết hàng
+                </button>
+            }
+            else
+            {
+                <button type="submit" class="btn btn-primary btn-sm w-100">
+                    <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ
+                </button>
+            }
+
+        </form>
+    }
+
+</div>

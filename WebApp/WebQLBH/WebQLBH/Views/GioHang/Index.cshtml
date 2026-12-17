@@ -1,0 +1,169 @@
+@model List<WebQLBH.Models.GioHangDong>
+
+@{
+    Layout = "_LayoutShop";
+    ViewData["Title"] = "Giỏ hàng";
+
+    decimal tongTien = Model.Sum(x => x.ThanhTien);
+    int tongSoLuong = Model.Sum(x => x.SoLuong);
+
+    //Có sản phẩm trong giỏ đã hết hàng hoặc vượt tồn kho thì chưa đặt được
+    bool coLoiTonKho = Model.Any(x => x.SoLuong > x.SanPham.TonKho);
+}
+
+<div class="shop-page-title">
+    <h1>Giỏ hàng của bạn</h1>
+    <a asp-controller="Home" asp-action="SanPham">
+        <i class="bi bi-arrow-left me-1"></i>Tiếp tục mua sắm
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="shop-empty">
+        <i class="bi bi-cart-x"></i>
+        Giỏ hàng của bạn đang trống.
+        <div class="mt-3">
+            <a asp-controller="Home"
+               asp-action="SanPham"
+               class="btn btn-primary btn-sm">
+                Xem sản phẩm
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="shop-cart">
+
+        <div class="shop-cart-list">
+
+            @foreach (var dong in Model)
+            {
+                var sp = dong.SanPham;
+                bool vuotTon = dong.SoLuong > sp.TonKho;
+
+                <div class="shop-cart-item">
+
+                    <a asp-controller="Home"
+                       asp-action="ChiTiet"
+                       asp-route-id="@sp.MaSP.Trim()"
+                       class="shop-cart-image">
+
+                        @if (!string.IsNullOrEmpty(sp.AnhSP))
+                        {
+                            <img src="@Url.Content("~/images/products/" + sp.AnhSP)"
+                                 alt="@sp.TenSP" />
+                        }
+                        else
+                        {
+                            <span class="shop-no-image">Không có ảnh</span>
+                        }
+
+                    </a>
+
+                    <div class="shop-cart-info">
+
+                        <a asp-controller="Home"
+                           asp-action="ChiTiet"
+                           asp-route-id="@sp.MaSP.Trim()"
+                           class="shop-card-name">
+                            @sp.TenSP
+                        </a>
+
+                        <div class="shop-card-type">@sp.LoaiSP.TenLSP</div>
+
+                        <div class="shop-cart-unit">
+                            @sp.DonGia.ToString("N0") đ
+                        </div>
+
+                        @if (vuotTon)
+                        {
+                            <div class="shop-cart-warning">
+                                @(sp.TonKho <= 0
+                                    ? "Sản phẩm đã hết hàng, vui lòng xóa khỏi giỏ."
+                                    : "Chỉ còn " + sp.TonKho + " trong kho, vui lòng giảm số lượng.")
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="shop-cart-qty">
+
+                        <form asp-action="CapNhat" method="post">
+                            <input type="hidden" name="maSP" value="@sp.MaSP.Trim()" />
+                            <input type="hidden" name="soLuong" value="@(dong.SoLuong - 1)" />
+                            <button type="submit"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    @(dong.SoLuong <= 1 ? "disabled" : "")>
+                                <i class="bi bi-dash"></i>
+                            </button>
+                        </form>
+
+                        <span class="shop-cart-qty-value">@dong.SoLuong</span>
+
+                        <form asp-action="CapNhat" method="post">
+                            <input type="hidden" name="maSP" value="@sp.MaSP.Trim()" />
+                            <input type="hidden" name="soLuong" value="@(dong.SoLuong + 1)" />
+                            <button type="submit"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    @(dong.SoLuong >= sp.TonKho ? "disabled" : "")>
+                                <i class="bi bi-plus"></i>
+                            </button>
+                        </form>
+
+                    </div>
+
+                    <div class="shop-cart-total">
+                        @dong.ThanhTien.ToString("N0") đ
+                    </div>
+
+                    <form asp-action="Xoa" method="post" class="shop-cart-remove">
+                        <input type="hidden" name="maSP" value="@sp.MaSP.Trim()" />
+                        <button type="submit"
+                                class="btn btn-link text-danger"
+                                title="Xóa khỏi giỏ hàng">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+
+                </div>
+            }
+
+        </div>
+
+        <aside class="shop-summary">
+
+            <h2>Tóm tắt đơn hàng</h2>
+
+            <div class="shop-summary-row">
+                <span>Số sản phẩm</span>
+                <b>@tongSoLuong</b>
+            </div>
+
+            <div class="shop-summary-row shop-summary-total">
+                <span>Tổng cộng</span>
+                <b>@tongTien.ToString("N0") đ</b>
+            </div>
+
+            @if (coLoiTonKho)
+            {
+                <button type="button" class="btn btn-primary w-100" disabled>
+                    Tiến hành đặt hàng
+                </button>
+
+                <div class="shop-hint mt-2">
+                    Vui lòng điều chỉnh các sản phẩm được cảnh báo.
+                </div>
+            }
+            else
+            {
+                <a asp-action="DatHang" class="btn btn-primary w-100">
+                    Tiến hành đặt hàng
+                </a>
+            }
+
+        </aside>
+
+    </div>
+}

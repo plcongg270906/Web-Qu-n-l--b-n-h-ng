@@ -1,0 +1,142 @@
+@model List<WebQLBH.Models.GioHangDong>
+
+@{
+    Layout = "_LayoutShop";
+    ViewData["Title"] = "Đặt hàng";
+
+    var kh = (WebQLBH.Models.KhachHang)ViewBag.KhachHang;
+    string diaChi = ViewBag.DiaChi ?? "";
+
+    decimal tongTien = Model.Sum(x => x.ThanhTien);
+}
+
+<div class="shop-page-title">
+    <h1>Đặt hàng</h1>
+    <a asp-action="Index">
+        <i class="bi bi-arrow-left me-1"></i>Quay lại giỏ hàng
+    </a>
+</div>
+
+<form asp-controller="GioHang" asp-action="DatHang" method="post">
+
+    <div class="shop-cart">
+
+        <div>
+
+            <div asp-validation-summary="ModelOnly" class="auth-error"></div>
+
+            <div class="shop-box">
+
+                <h2><i class="bi bi-geo-alt me-2"></i>Thông tin giao hàng</h2>
+
+                <div class="shop-receiver">
+                    <b>@kh.HoKH @kh.TenKH</b>
+                    @if (!string.IsNullOrEmpty(kh.DienThoai))
+                    {
+                        <span> - @kh.DienThoai</span>
+                    }
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+
+                        <label class="auth-label" for="DCGH">
+                            Địa chỉ giao hàng
+                        </label>
+
+                        <input type="text"
+                               id="DCGH"
+                               name="DCGH"
+                               value="@diaChi"
+                               class="form-control sp-create-input"
+                               placeholder="Số nhà, tên đường..."
+                               maxlength="50"
+                               required />
+
+                        <div class="shop-hint">Tối đa 50 ký tự.</div>
+
+                    </div>
+
+                    <div class="col-md-12">
+
+                        <label class="auth-label" for="MaXP">
+                            Xã phường
+                        </label>
+
+                        <select id="MaXP"
+                                name="MaXP"
+                                class="form-select sp-create-input"
+                                asp-items="ViewBag.XaPhuongs"
+                                required>
+
+                            <option value="">-- Chọn xã phường --</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="shop-box">
+
+                <h2><i class="bi bi-credit-card me-2"></i>Phương thức thanh toán</h2>
+
+                <label class="shop-pay shop-pay-active">
+                    <input type="radio" name="PhuongThuc" value="COD" checked />
+                    <span>
+                        <b>Thanh toán khi nhận hàng</b>
+                        <small>Thanh toán bằng tiền mặt khi nhận được hàng.</small>
+                    </span>
+                </label>
+
+                <label class="shop-pay shop-pay-disabled">
+                    <input type="radio" name="PhuongThuc" value="BANK" disabled />
+                    <span>
+                        <b>Thanh toán ngay bằng ngân hàng</b>
+                        <small>Chức năng sẽ được cập nhật sau.</small>
+                    </span>
+                </label>
+
+            </div>
+
+        </div>
+
+        <aside class="shop-summary">
+
+            <h2>Đơn hàng của bạn</h2>
+
+            <div class="shop-summary-items">
+
+                @foreach (var dong in Model)
+                {
+                    <div class="shop-summary-item">
+
+                        <div class="shop-summary-name">
+                            @dong.SanPham.TenSP
+                            <small>x @dong.SoLuong</small>
+                        </div>
+
+                        <b>@dong.ThanhTien.ToString("N0") đ</b>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="shop-summary-row shop-summary-total">
+                <span>Tổng cộng</span>
+                <b>@tongTien.ToString("N0") đ</b>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Xác nhận đặt hàng
+            </button>
+
+        </aside>
+
+    </div>
+
+</form>

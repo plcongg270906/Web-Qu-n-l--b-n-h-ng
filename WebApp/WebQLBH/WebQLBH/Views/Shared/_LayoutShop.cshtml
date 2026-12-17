@@ -17,6 +17,21 @@
 
     bool dangOTrangSanPham =
         actionHienTai == "SanPham" || actionHienTai == "ChiTiet";
+
+    //Số lượng sản phẩm trong giỏ hàng (giỏ lưu trong Session dạng JSON)
+    int soLuongGio = 0;
+    var jsonGio = Context.Session.GetString("GioHang");
+
+    if (!string.IsNullOrEmpty(jsonGio))
+    {
+        var gio = System.Text.Json.JsonSerializer
+            .Deserialize<Dictionary<string, int>>(jsonGio);
+
+        if (gio != null)
+        {
+            soLuongGio = gio.Values.Sum();
+        }
+    }
 }
 
 <!DOCTYPE html>
@@ -81,6 +96,21 @@
 
             <div class="shop-actions">
 
+                @if (!nhanVienDaDangNhap)
+                {
+                    <a asp-controller="GioHang"
+                       asp-action="Index"
+                       class="shop-cart-btn"
+                       aria-label="Giỏ hàng">
+                        <i class="bi bi-cart3"></i>
+
+                        @if (soLuongGio > 0)
+                        {
+                            <span class="shop-cart-count">@soLuongGio</span>
+                        }
+                    </a>
+                }
+
                 @if (nhanVienDaDangNhap || khachDaDangNhap)
                 {
                     <div class="dropdown">
@@ -102,6 +132,18 @@
                                        asp-controller="Account"
                                        asp-action="DoiMatKhau">
                                         <i class="bi bi-key me-2"></i>Đổi mật khẩu
+                                    </a>
+                                </li>
+
+                                <li><hr class="dropdown-divider" /></li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="DonHang"
+                                       asp-action="Index">
+                                        <i class="bi bi-receipt me-2"></i>Đơn hàng của tôi
                                     </a>
                                 </li>
 
@@ -147,6 +189,21 @@
 
     <main class="shop-main">
         <div class="shop-container">
+
+            @if (TempData["ThanhCong"] != null)
+            {
+                <div class="alert alert-success shop-alert">
+                    @TempData["ThanhCong"]
+                </div>
+            }
+
+            @if (TempData["ThatBai"] != null)
+            {
+                <div class="alert alert-danger shop-alert">
+                    @TempData["ThatBai"]
+                </div>
+            }
+
             @RenderBody()
         </div>
     </main>
