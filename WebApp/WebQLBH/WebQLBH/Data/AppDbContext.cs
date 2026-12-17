@@ -1036,6 +1036,30 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        //Khách hàng tự đăng ký tài khoản, trả về mã khách hàng mới
+        public short KhachHang_DangKy(KhachHang kh, string MatKhau)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "KhachHang_DangKy";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new SqlParameter("@HoKH", kh.HoKH));
+            cmd.Parameters.Add(new SqlParameter("@TenKH", kh.TenKH));
+            cmd.Parameters.Add(new SqlParameter("@DienThoai", kh.DienThoai ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new SqlParameter("@Email", kh.Email ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new SqlParameter("@DiaChi", kh.DiaChi));
+            cmd.Parameters.Add(new SqlParameter("@MaXP", kh.MaXP));
+            cmd.Parameters.Add(new SqlParameter("@TenDN", kh.TenDN));
+            cmd.Parameters.Add(new SqlParameter("@MatKhau", MatKhau));
+            Database.OpenConnection();
+            try
+            {
+                return Convert.ToInt16(cmd.ExecuteScalar());
+            }
+            finally
+            {
+                Database.CloseConnection();
+            }
+        }
         //15. Thao tác trên bảng DonBH
         public DbSet<DonBH> DonBHs { get; set; }
         public List<DonBH> DonBH_DS()

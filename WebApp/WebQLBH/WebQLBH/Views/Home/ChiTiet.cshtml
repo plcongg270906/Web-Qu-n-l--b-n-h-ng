@@ -1,0 +1,108 @@
+@model WebQLBH.Models.SanPham
+
+@{
+    Layout = "_LayoutShop";
+    ViewData["Title"] = Model.TenSP;
+
+    var lienQuan = (List<WebQLBH.Models.SanPham>)ViewBag.LienQuan;
+}
+
+<div class="shop-breadcrumb">
+    <a asp-action="CuaHang">Trang chủ</a>
+    /
+    <a asp-action="SanPham">Sản phẩm</a>
+    /
+    <a asp-action="SanPham" asp-route-maLSP="@Model.MaLSP">@Model.LoaiSP.TenLSP</a>
+    /
+    @Model.TenSP
+</div>
+
+<div class="shop-detail">
+
+    <div class="shop-detail-image">
+
+        @if (!string.IsNullOrEmpty(Model.AnhSP))
+        {
+            <img src="@Url.Content("~/images/products/" + Model.AnhSP)"
+                 alt="@Model.TenSP" />
+        }
+        else
+        {
+            <span class="shop-no-image">Không có ảnh</span>
+        }
+
+    </div>
+
+    <div class="shop-detail-info">
+
+        <div class="shop-card-type">@Model.LoaiSP.TenLSP</div>
+
+        <h1>@Model.TenSP</h1>
+
+        <div class="shop-detail-price">@Model.DonGia.ToString("N0") đ</div>
+
+        <ul class="shop-detail-meta">
+
+            <li>
+                <span>Mã sản phẩm</span>
+                <b>@Model.MaSP.Trim()</b>
+            </li>
+
+            <li>
+                <span>Đơn vị tính</span>
+                <b>@Model.DonViTinh.TenDVT</b>
+            </li>
+
+            <li>
+                <span>Tình trạng</span>
+
+                @if (Model.TonKho <= 0)
+                {
+                    <b class="shop-stock-out">Hết hàng</b>
+                }
+                else if (Model.TonKho <= 5)
+                {
+                    <b class="shop-stock-low">Chỉ còn @Model.TonKho @Model.DonViTinh.TenDVT</b>
+                }
+                else
+                {
+                    <b class="shop-stock-ok">Còn hàng</b>
+                }
+            </li>
+
+        </ul>
+
+        <div class="shop-detail-desc">
+
+            <h2>Mô tả sản phẩm</h2>
+
+            @if (!string.IsNullOrWhiteSpace(Model.MoTaCT))
+            {
+                <p>@Model.MoTaCT.Trim()</p>
+            }
+            else
+            {
+                <p>Sản phẩm chưa có mô tả.</p>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+@if (lienQuan.Count > 0)
+{
+    <div class="shop-section-head mt-4">
+        <h2>Sản phẩm cùng loại</h2>
+    </div>
+
+    <div class="shop-grid">
+
+        @foreach (var sp in lienQuan)
+        {
+            <partial name="_SanPhamCard" model="sp" />
+        }
+
+    </div>
+}

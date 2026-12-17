@@ -1,0 +1,41 @@
+@model WebQLBH.Models.SanPham
+
+<a asp-controller="Home"
+   asp-action="ChiTiet"
+   asp-route-id="@Model.MaSP.Trim()"
+   class="shop-card">
+
+    <div class="shop-card-image">
+
+        @if (!string.IsNullOrEmpty(Model.AnhSP))
+        {
+            <img src="@Url.Content("~/images/products/" + Model.AnhSP)"
+                 alt="@Model.TenSP" />
+        }
+        else
+        {
+            <span class="shop-no-image">Không có ảnh</span>
+        }
+
+        @if (Model.TonKho <= 0)
+        {
+            <span class="shop-badge shop-badge-out">Hết hàng</span>
+        }
+        else if (Model.TonKho <= 5)
+        {
+            <span class="shop-badge shop-badge-low">Sắp hết</span>
+        }
+
+    </div>
+
+    <div class="shop-card-body">
+
+        <div class="shop-card-type">@Model.LoaiSP.TenLSP</div>
+
+        <div class="shop-card-name">@Model.TenSP</div>
+
+        <div class="shop-price">@Model.DonGia.ToString("N0") đ</div>
+
+    </div>
+
+</a>

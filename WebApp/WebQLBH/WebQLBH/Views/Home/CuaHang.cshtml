@@ -1,0 +1,76 @@
+@model List<WebQLBH.Models.SanPham>
+
+@{
+    Layout = "_LayoutShop";
+    ViewData["Title"] = "Trang chủ";
+}
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success shop-alert">
+        @TempData["ThanhCong"]
+    </div>
+}
+
+<div class="shop-hero">
+
+    <div class="shop-hero-content">
+
+        <span class="shop-hero-label">WEBQLBH SHOP</span>
+
+        <h1>Mua sắm tiện lợi, giao hàng tận nơi</h1>
+
+        <p>
+            Chọn sản phẩm bạn cần, thêm vào giỏ hàng và đặt hàng ngay
+            trong vài bước đơn giản.
+        </p>
+
+        <form asp-controller="Home"
+              asp-action="SanPham"
+              method="get"
+              class="shop-search">
+
+            <input type="text"
+                   name="tuKhoa"
+                   class="form-control"
+                   placeholder="Tìm sản phẩm theo tên..."
+                   maxlength="50" />
+
+            <button type="submit" class="btn btn-warning">
+                <i class="bi bi-search me-1"></i>Tìm kiếm
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="shop-section-head">
+
+    <h2>Sản phẩm nổi bật</h2>
+
+    <a asp-action="SanPham" class="shop-see-more">
+        Xem thêm <i class="bi bi-arrow-right"></i>
+    </a>
+
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="shop-empty">
+        <i class="bi bi-box-seam"></i>
+        Cửa hàng chưa có sản phẩm nào.
+    </div>
+}
+else
+{
+    <div class="shop-grid">
+
+        @foreach (var sp in Model)
+        {
+            <partial name="_SanPhamCard" model="sp" />
+        }
+
+    </div>
+}

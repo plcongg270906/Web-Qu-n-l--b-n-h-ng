@@ -1,0 +1,241 @@
+@model WebQLBH.Models.KhachHang
+
+@{
+    Layout = "_LayoutShop";
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="auth-page">
+
+    <div class="auth-card auth-card-wide">
+
+        <div class="auth-logo">
+            <i class="bi bi-person-plus"></i>
+        </div>
+
+        <h1>Tạo tài khoản</h1>
+
+        <p class="auth-subtitle">
+            Đăng ký để đặt hàng nhanh hơn và theo dõi đơn hàng của bạn.
+        </p>
+
+        <form asp-controller="Account" asp-action="DangKy" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="auth-error"></div>
+
+                <div class="shop-section-title">Thông tin cá nhân</div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="HoKH" class="auth-label">
+                            Họ và tên đệm
+                        </label>
+
+                        <input asp-for="HoKH"
+                               class="form-control sp-create-input"
+                               placeholder="Ví dụ: Nguyễn Văn"
+                               maxlength="30"
+                               required />
+
+                        <div class="shop-hint">Tối đa 30 ký tự.</div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label asp-for="TenKH" class="auth-label">
+                            Tên
+                        </label>
+
+                        <input asp-for="TenKH"
+                               class="form-control sp-create-input"
+                               placeholder="Ví dụ: An"
+                               maxlength="20"
+                               required />
+
+                        <div class="shop-hint">Tối đa 20 ký tự.</div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label asp-for="DienThoai" class="auth-label">
+                            Điện thoại
+                        </label>
+
+                        <input asp-for="DienThoai"
+                               class="form-control sp-create-input"
+                               placeholder="Không bắt buộc"
+                               maxlength="11"
+                               inputmode="numeric" />
+
+                        <div class="shop-hint">9 đến 11 chữ số.</div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label asp-for="Email" class="auth-label">
+                            Email
+                        </label>
+
+                        <input asp-for="Email"
+                               class="form-control sp-create-input"
+                               placeholder="Không bắt buộc"
+                               maxlength="40"
+                               type="email" />
+
+                        <div class="shop-hint">Tối đa 40 ký tự.</div>
+
+                    </div>
+
+                </div>
+
+                <div class="shop-section-title">Địa chỉ giao hàng</div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DiaChi" class="auth-label">
+                            Địa chỉ
+                        </label>
+
+                        <input asp-for="DiaChi"
+                               class="form-control sp-create-input"
+                               placeholder="Số nhà, tên đường..."
+                               maxlength="50"
+                               required />
+
+                        <div class="shop-hint">Tối đa 50 ký tự.</div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label asp-for="MaXP" class="auth-label">
+                            Xã phường
+                        </label>
+
+                        <select asp-for="MaXP"
+                                class="form-select sp-create-input"
+                                asp-items="ViewBag.XaPhuongs"
+                                required>
+
+                            <option value="">-- Chọn xã phường --</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            <div class="shop-section-title">Tài khoản đăng nhập</div>
+
+            <div class="row g-3">
+
+                <div class="col-md-12">
+
+                    <label asp-for="TenDN" class="auth-label">
+                        Tên đăng nhập
+                    </label>
+
+                    <div class="auth-input-group">
+
+                        <i class="bi bi-person auth-input-icon"></i>
+
+                        <input asp-for="TenDN"
+                               class="form-control sp-create-input auth-input"
+                               placeholder="Ví dụ: nguyenvanan"
+                               maxlength="50"
+                               autocomplete="username"
+                               required />
+
+                    </div>
+
+                    <div class="shop-hint">
+                        4 đến 50 ký tự: chữ không dấu, số, dấu chấm và gạch dưới.
+                    </div>
+
+                </div>
+
+                    <div class="col-md-6">
+
+                        <label class="auth-label" for="MatKhau">
+                            Mật khẩu
+                        </label>
+
+                        <div class="auth-input-group">
+
+                            <i class="bi bi-lock auth-input-icon"></i>
+
+                            <input type="password"
+                                   id="MatKhau"
+                                   name="MatKhau"
+                                   class="form-control sp-create-input auth-input auth-input-password"
+                                   placeholder="Ít nhất 8 ký tự"
+                                   maxlength="50"
+                                   autocomplete="new-password"
+                                   required />
+
+                            <button type="button"
+                                    class="auth-toggle"
+                                    data-toggle-password
+                                    aria-label="Hiện hoặc ẩn mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label class="auth-label" for="XacNhanMatKhau">
+                            Xác nhận mật khẩu
+                        </label>
+
+                        <div class="auth-input-group">
+
+                            <i class="bi bi-lock auth-input-icon"></i>
+
+                            <input type="password"
+                                   id="XacNhanMatKhau"
+                                   name="XacNhanMatKhau"
+                                   class="form-control sp-create-input auth-input auth-input-password"
+                                   placeholder="Nhập lại mật khẩu"
+                                   maxlength="50"
+                                   autocomplete="new-password"
+                                   required />
+
+                            <button type="button"
+                                    class="auth-toggle"
+                                    data-toggle-password
+                                    aria-label="Hiện hoặc ẩn mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary auth-submit mt-4">
+                Đăng ký
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+            Đã có tài khoản?
+            <a asp-action="DangNhap">Đăng nhập</a>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/auth.js"
+            asp-append-version="true"></script>
+}

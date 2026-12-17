@@ -257,3 +257,4 @@ D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\0bniz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\h6gia0u6vg-{0}-hi3uzlfruz-hi3uzlfruz.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\n8e6d1p2xv-{0}-wlt4kvufnr-wlt4kvufnr.gz
 D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\sgvy3k28wr-{0}-fn0bv81qh7-fn0bv81qh7.gz
+D:\CongPhanLap66130353\WebApp\WebQLBH\WebQLBH\obj\Debug\net10.0\compressed\8xwhox4tx9-{0}-o7jb8n2yxq-o7jb8n2yxq.gz
