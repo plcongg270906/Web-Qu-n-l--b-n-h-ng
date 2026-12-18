@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\account\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\account\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -43,10 +51,6 @@
       "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\views\\account\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\account\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Downloads\\Danh\\New folder\\Controllers\\AccountController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -72,10 +76,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F744D4BD-24BB-B131-EDF3-5460107E7292}|WebQLBH\\WebQLBH.csproj|d:\\congphanlap66130353\\webapp\\webqlbh\\webqlbh\\controllers\\khachhangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -613,11 +613,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Data\\AppDbContext.cs",
@@ -631,7 +631,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "DonHangController.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonHangController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DonHangController.cs",
@@ -640,12 +640,77 @@
               "ViewState": "AgIAACIAAAAAAAAAAAAkwCoAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T16:16:13.045Z",
-              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_LayoutShop.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAAABMBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-17T04:42:31.249Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DangKy.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\DangKy.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\DangKy.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\DangKy.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Account\\DangKy.cshtml",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAnwHsAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-17T03:53:41.607Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:22:13.55Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "WebQLBH\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-07T08:18:35.174Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WebQLBH\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAALsAAAAAAAAAAAAnwM4AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:17:41.027Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "DatHang.cshtml",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\GioHang\\DatHang.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\GioHang\\DatHang.cshtml",
@@ -658,62 +723,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "_LayoutShop.cshtml",
-              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
-              "RelativeDocumentMoniker": "WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
-              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
-              "RelativeToolTip": "WebQLBH\\Views\\Shared\\_LayoutShop.cshtml",
-              "ViewState": "AgIAAHoAAAAAAAAAAAAAABMBAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-17T04:42:31.249Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "DangKy.cshtml",
-              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\DangKy.cshtml",
-              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\DangKy.cshtml",
-              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\DangKy.cshtml",
-              "RelativeToolTip": "WebQLBH\\Views\\Account\\DangKy.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-17T03:53:41.607Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "WebQLBH\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "WebQLBH\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-07T08:22:13.55Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "WebQLBH\\Views\\Account\\Login.cshtml",
-              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\Account\\Login.cshtml",
-              "RelativeToolTip": "WebQLBH\\Views\\Account\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-07T08:18:35.174Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\GioHang\\Index.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\GioHang\\Index.cshtml",
@@ -726,7 +736,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "ThanhCong.cshtml",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Views\\GioHang\\ThanhCong.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\GioHang\\ThanhCong.cshtml",
@@ -739,7 +749,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "shop.css",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\wwwroot\\css\\shop.css",
               "RelativeDocumentMoniker": "WebQLBH\\wwwroot\\css\\shop.css",
@@ -752,7 +762,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\HomeController.cs",
@@ -765,7 +775,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "AccountController.cs",
               "DocumentMoniker": "D:\\Downloads\\Danh\\New folder\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\Downloads\\Danh\\New folder\\Controllers\\AccountController.cs",
@@ -778,7 +788,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "DashboardController.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DashboardController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DashboardController.cs",
@@ -791,7 +801,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "ErrorViewModel.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Models\\ErrorViewModel.cs",
@@ -804,7 +814,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "CTBHsController.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\CTBHsController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\CTBHsController.cs",
@@ -817,7 +827,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "DonBHsController.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\DonBHsController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\DonBHsController.cs",
@@ -830,7 +840,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "DonBHChiTietViewModel.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\DonBHChiTietViewModel.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Models\\DonBHChiTietViewModel.cs",
@@ -843,7 +853,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "CTBH.cs",
               "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Models\\CTBH.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Models\\CTBH.cs",
@@ -865,19 +875,6 @@
               "ViewState": "AgIAAA8AAAAAAAAAAAAYwAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T07:49:25.102Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "WebQLBH\\Controllers\\AccountController.cs",
-              "ToolTip": "D:\\CongPhanLap66130353\\WebApp\\WebQLBH\\WebQLBH\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "WebQLBH\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAACIAAAAAAAAAAAAkwEAAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T08:17:41.027Z",
               "OwnerCaption": "%2"
             },
             {

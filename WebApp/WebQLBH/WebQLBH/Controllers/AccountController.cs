@@ -142,7 +142,7 @@ public class AccountController : Controller
         var ds = _context.XaPhuong_DS()
             .Select(x => new
             {
-                x.MaXP,
+                MaXP = x.MaXP.Trim(),
                 Ten = x.TenXP + " - " + x.Tinh.TenTinh
             })
             .ToList();
@@ -199,7 +199,7 @@ public class AccountController : Controller
                  (kh.Email.Length > 40 ||
                   !new EmailAddressAttribute().IsValid(kh.Email)))
             loi = "Email không hợp lệ (tối đa 40 ký tự).";
-        else if (!_context.XaPhuong_DS().Any(x => x.MaXP == kh.MaXP))
+        else if (!_context.XaPhuong_DS().Any(x => x.MaXP.Trim() == kh.MaXP))
             loi = "Xã phường không hợp lệ.";
         else if (!Regex.IsMatch(kh.TenDN, @"^[A-Za-z0-9._]{4,50}$"))
             loi = "Tên đăng nhập từ 4 đến 50 ký tự, chỉ gồm chữ không dấu, số, dấu chấm và gạch dưới.";
