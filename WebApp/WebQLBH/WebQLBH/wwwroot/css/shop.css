@@ -39,20 +39,43 @@ body.shop-page {
 .shop-brand {
     display: flex;
     align-items: center;
-    gap: 9px;
-    color: #1d4ed8;
-    font-size: 21px;
-    font-weight: 800;
+    gap: 10px;
     text-decoration: none;
 }
 
-    .shop-brand small {
-        color: #64748b;
-        font-weight: 600;
+    .shop-brand:hover .shop-logo-mark {
+        transform: rotate(-8deg) scale(1.06);
     }
 
-    .shop-brand i {
-        font-size: 24px;
+/* Logo TechZone: ô icon chip + chữ Tech / Zone */
+
+.shop-logo-mark {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    color: #fff;
+    font-size: 19px;
+    transition: transform 0.25s;
+}
+
+.shop-logo-text {
+    color: #0f172a;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+    .shop-logo-text em {
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-style: normal;
     }
 
 .shop-nav {
@@ -628,14 +651,20 @@ body.shop-page {
 }
 
 .shop-footer-logo {
-    margin-bottom: 10px;
-    color: #3b82f6;
-    font-size: 21px;
-    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
-    .shop-footer-logo i {
-        margin-right: 6px;
+    .shop-footer-logo .shop-logo-text {
+        color: #fff;
+    }
+
+    .shop-footer-logo .shop-logo-text em {
+        background: linear-gradient(135deg, #60a5fa, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
     }
 
 .shop-footer-brand p {
