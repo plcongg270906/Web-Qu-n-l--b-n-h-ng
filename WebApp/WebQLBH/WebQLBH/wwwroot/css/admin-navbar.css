@@ -1,0 +1,92 @@
+
+.navbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: #334155;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+    .navbar-link i {
+        font-size: 17px;
+    }
+
+    .navbar-link:hover {
+        background: #f1f5f9;
+        color: #1d4ed8;
+    }
+
+    .navbar-link.active {
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+/* Nút "Xem website" nổi bật hơn một chút */
+
+.navbar-link-web {
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+}
+
+    .navbar-link-web:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+        color: #fff;
+    }
+
+/* Khung tên người dùng */
+
+.navbar-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: 4px;
+    padding: 4px 14px 4px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+}
+
+    .navbar-user > i {
+        color: #1d4ed8;
+        font-size: 26px;
+        line-height: 1;
+    }
+
+    .navbar-user span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .navbar-user small {
+        color: #8491a2;
+        font-size: 11px;
+    }
+
+    .navbar-user strong {
+        color: #0f172a;
+        font-size: 13.5px;
+    }
+
+.navbar-btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .navbar-link {
+        padding: 7px 10px;
+        font-size: 13.5px;
+    }
+
+    .navbar-user small {
+        display: none;
+    }
+}

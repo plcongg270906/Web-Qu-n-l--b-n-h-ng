@@ -83,8 +83,8 @@
         </div>
 
         <div class="shop-detail-pricebox">
+            <span class="shop-detail-price-label">Giá bán</span>
             <span class="shop-detail-price">@Model.DonGia.ToString("N0") đ</span>
-            <span class="shop-detail-unit">/ @Model.DonViTinh.TenDVT</span>
         </div>
 
         @if (!laNhanVien)
@@ -139,13 +139,51 @@
         }
         else
         {
-            <div class="shop-detail-staff">
-                <i class="bi bi-info-circle me-1"></i>
-                Bạn đang xem website bằng tài khoản nhân viên nên không đặt hàng được.
+            <div class="shop-staff-panel">
 
-                <a asp-controller="SanPhams"
-                   asp-action="Details"
-                   asp-route-MaSP="@Model.MaSP">Quản lý sản phẩm này</a>
+                <div class="shop-staff-head">
+                    <i class="bi bi-person-badge"></i>
+                    <div>
+                        <b>Chế độ nhân viên</b>
+                        <span>
+                            Bạn đang xem website như một khách hàng.
+                            Tài khoản nhân viên không đặt hàng được.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="shop-staff-stats">
+
+                    <div>
+                        <span>Tồn kho</span>
+                        <b>@Model.TonKho @Model.DonViTinh.TenDVT</b>
+                    </div>
+
+                    <div>
+                        <span>Giá trị tồn kho</span>
+                        <b>@((Model.TonKho * Model.DonGia).ToString("N0")) đ</b>
+                    </div>
+
+                </div>
+
+                <div class="shop-staff-actions">
+
+                    <a asp-controller="SanPhams"
+                       asp-action="Details"
+                       asp-route-MaSP="@Model.MaSP"
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-eye me-1"></i>Chi tiết trong quản trị
+                    </a>
+
+                    <a asp-controller="SanPhams"
+                       asp-action="Edit"
+                       asp-route-MaSP="@Model.MaSP"
+                       class="btn btn-primary">
+                        <i class="bi bi-pencil-square me-1"></i>Sửa sản phẩm
+                    </a>
+
+                </div>
+
             </div>
         }
 
